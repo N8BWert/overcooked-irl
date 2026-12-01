@@ -7,7 +7,9 @@ import copy
 import functools
 import json
 
+import cogrid.core.pipeline.interactions as interactions
 from cogrid.backend import xp
+from cogrid.backend.array_ops import set_at
 from cogrid.core.grid import layouts
 from cogrid.core.pipeline.rewards import Reward, _compute_fwd_positions
 from cogrid.envs import registry, _make_v2_env, _v2_base_config, _v2_shaping_rewards
@@ -106,6 +108,25 @@ def read_menu_file(menu_name: str) -> dict[str, float]:
     with open(os.path.join(ASSETS_DIR, "menus", f"{menu_name}.json"), "r") as f:
         return json.load(f)
 
+cogrid_deliver = interactions.branch_place_on_consume
+
+def least_time(item):
+    """
+    Deliver a soup matching order with the least time left instead of the leftmost one.
+    """
+    delivered, changes = cogrid_deliver(item)
+    orders = item.extra.get("order_recipe")
+    timers = item.order_timer
+    is_active = xp.where(orders >= 0, True, False)
+    same_soup = item.recipe_result[xp.maximum(orders, 0)] == item.held_item
+    matching = is_active & same_soup
+    can_consume = delivered & xp.any(matching)
+    time_left = xp.where(matching, timers, 100000)
+    choose = xp.argmin(time_left)
+    changes["order_recipe"] = xp.where(can_consume, set_at(orders, choose, -1), orders)
+    changes["order_timer"] = xp.where(can_consume, set_at(timers, choose, 0), timers)
+    return delivered, changes
+
 def register_layouts(
     layout_name: str,
     menu_name: str,
@@ -123,6 +144,7 @@ def register_layouts(
         time_limit: The time limit for each order.
         tip_coefficient: The coefficient for the tip based on remaining time.
     """
+    interactions.branch_place_on_consume = least_time
     layout_contents = read_layout_file(layout_name)
     menu_probabilities = read_menu_file(menu_name)
 
