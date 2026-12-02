@@ -131,7 +131,7 @@ def register_layouts(
     layout_name: str,
     menu_name: str,
     max_orders_active: int = 3,
-    time_limit: int = 300,
+    time_limit: int = 225,
     tip_coefficient: float = 0.0,
 ):
     """
