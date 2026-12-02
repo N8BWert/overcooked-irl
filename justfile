@@ -9,3 +9,6 @@ format:
 
 run-coop layout="kitchen" menu="menu1":
     uv run human-cooperation --menu {{menu}} --layout {{layout}}
+
+train-fcp-agent:
+    uv run fcp-self-play

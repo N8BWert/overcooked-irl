@@ -137,6 +137,7 @@ def main():
                 pending.clear()
                 gameplay_log.record(env, actions)   
                 obs, rewards, terms, truncs, info = env.step(actions)
+                print(obs[0].shape)
                 score += sum(rewards.values())
                 last_tick = now
                 if not env.agents:

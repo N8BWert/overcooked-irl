@@ -285,6 +285,7 @@ def register_layouts(
     cfg["interactions"] = []
     cfg["orders"] = order_cfg
     cfg["rewards"] = [
+        *_v2_shaping_rewards,
         OrderDeliveryReward(
             coefficient=20.0,
             common_reward=True,
