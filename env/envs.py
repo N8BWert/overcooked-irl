@@ -2,17 +2,21 @@ import copy
 import functools
 
 import numpy as np
-
 from cogrid.cogrid_env import CoGridEnv
 from cogrid.core.grid import layouts
 from cogrid.envs import registry
 from cogrid.envs.overcooked.agent import OvercookedAgent
-
 from gym_cooking.envs.overcooked_environment import MapSetting, OvercookedEnvironment
 from gym_cooking.play_test import MAP_SETTINGS
 from gym_cooking.utils.core import Floor, GridSquare, Object, Rep
 
-from env.mechanics import FPS, HLATables, build_extra_state_init, build_interactions, build_tick
+from env.mechanics import (
+    FPS,
+    HLATables,
+    build_extra_state_init,
+    build_interactions,
+    build_tick,
+)
 from env.objects import SCOPE
 from env.rewards import OrderSchedulerReward
 

@@ -2,6 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+
 class GameplayLog:
     def __init__(self, layout, menu, no_record=False):
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
