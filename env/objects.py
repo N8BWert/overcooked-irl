@@ -1,7 +1,6 @@
+import gym_cooking.utils.core as core
 from cogrid.core import objects as grid_object
 from cogrid.core.objects import register_object_type
-
-import gym_cooking.utils.core as core
 from gym_cooking.utils.core import (
     ASSEMBLE_CHARRED_FOOD,
     ASSEMBLE_CHARRED_PLATE_FOOD,

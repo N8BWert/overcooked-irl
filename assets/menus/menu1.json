@@ -1,5 +1,22 @@
 {
-    "onion_soup": 0.02,
-    "tomato_soup": 0.02,
-    "soup_broccoli_onion_tomato": 0.005
+    "soup_broccoli_broccoli_broccoli": 0.0012,
+    "soup_broccoli_broccoli_mushroom": 0.0012,
+    "soup_broccoli_broccoli_onion": 0.0012,
+    "soup_broccoli_broccoli_tomato": 0.0012,
+    "soup_broccoli_mushroom_mushroom": 0.0012,
+    "soup_broccoli_mushroom_onion": 0.0012,
+    "soup_broccoli_mushroom_tomato": 0.0012,
+    "soup_broccoli_onion_onion": 0.0012,
+    "soup_broccoli_onion_tomato": 0.0012,
+    "soup_broccoli_tomato_tomato": 0.0012,
+    "soup_mushroom_mushroom_mushroom": 0.0012,
+    "soup_mushroom_mushroom_onion": 0.0012,
+    "soup_mushroom_mushroom_tomato": 0.0012,
+    "soup_mushroom_onion_onion": 0.0012,
+    "soup_mushroom_onion_tomato": 0.0012,
+    "soup_mushroom_tomato_tomato": 0.0012,
+    "onion_soup": 0.0012,
+    "soup_onion_onion_tomato": 0.0012,
+    "soup_onion_tomato_tomato": 0.0012,
+    "tomato_soup": 0.0012
 }

@@ -3,13 +3,16 @@ Play Overcooked with two human players.
 """
 
 import argparse
-import pygame
-from cogrid.envs import registry
-from cogrid.cogrid_env import CoGridEnv
-from cogrid.envs.overcooked import v2_objects
-from layouts import register_layouts
-from common.ui_utilities import draw_orders
+import random
 from dataclasses import replace
+
+import pygame
+from cogrid.cogrid_env import CoGridEnv
+from cogrid.envs import registry
+from cogrid.envs.overcooked import v2_objects
+from common.ui_utilities import draw_orders
+from layouts import register_layouts
+
 from human_cooperation.save_gameplay import GameplayLog
 
 # Player 1 action scheme
@@ -28,14 +31,14 @@ P1_ACTION_SCHEME = {
 # Player 2 action scheme
 P2_ACTION_SCHEME = {
     "move": {
-        pygame.K_UP: 0,
-        pygame.K_DOWN: 1,
-        pygame.K_LEFT: 2,
-        pygame.K_RIGHT: 3,
+        pygame.K_i: 0,
+        pygame.K_k: 1,
+        pygame.K_j: 2,
+        pygame.K_l: 3,
     },
     "act": {
-        pygame.K_RETURN: 4,
-        pygame.K_RSHIFT: 5
+        pygame.K_o: 4,
+        pygame.K_u: 5
     }
 }
 # The number of milliseconds between each game tick
@@ -46,7 +49,7 @@ ORDER_DISPLAY_HEIGHT: int = 64
 SCALE: int = 2
 
 
-def parse_args() -> tuple[str, str]:
+def parse_args() -> tuple[str, str, bool, bool]:
     """
     Parse command line arguments to get the layout name.
 
@@ -56,11 +59,16 @@ def parse_args() -> tuple[str, str]:
     parser = argparse.ArgumentParser(description="Play Overcooked with two human players.")
     parser.add_argument("--layout", type=str, help="The layout to use for the game.", default="kitchen")
     parser.add_argument("--menu", type=str, help="The menu to use for the game.", default="menu1")
+    parser.add_argument("--no-record", action="store_true", help="Set to not record the gameplay.")
+    parser.add_argument("--cont", action="store_true", help="Continuous gameplay.")
     args = parser.parse_args()
-    return args.layout, args.menu
+    return args.layout, args.menu, args.no_record, args.cont
 
 def read_action(keys: list[int], pending: set[int], scheme: dict[str, dict[int, int]], noop: int) -> int:
     for k, a in scheme["act"].items():
+        if k in pending:
+            return a
+    for k, a in scheme["move"].items():
         if k in pending:
             return a
     for k, a in scheme["move"].items():
@@ -92,10 +100,10 @@ def show_seconds(original_render):
     return pot_timer_to_seconds
 
 def main():
-    layout_name, menu_name = parse_args()
+    layout_name, menu_name, no_record, cont = parse_args()
     register_layouts(layout_name, menu_name)
     env = registry.make(f"OvercookedV2-{layout_name}-{menu_name}", render_mode="rgb_array")
-    seed = 0
+    seed = random.randrange(0, 1000000)
     obs, info = env.reset(seed=seed)
     p1, p2 = env.possible_agents[:2]
     v2_objects.OPEN_POT_RECIPES[:] = [replace(recipe, cook_time=25) for recipe in v2_objects.OPEN_POT_RECIPES]
@@ -106,7 +114,7 @@ def main():
     screen = pygame.display.set_mode((w * SCALE, h * SCALE + ORDER_DISPLAY_HEIGHT))
     clock = pygame.time.Clock()
     last_tick, pending = 0, set()
-    gameplay_log = GameplayLog(layout_name, menu_name)
+    gameplay_log = GameplayLog(layout_name, menu_name, no_record)
     gameplay_log.start_episode(seed)
     score = 0
 
@@ -132,10 +140,14 @@ def main():
                 score += sum(rewards.values())
                 last_tick = now
                 if not env.agents:
-                    gameplay_log.finish_episode()
-                    obs, info = env.reset()
-                    score = 0
-                    gameplay_log.start_episode(env.reset.__kwdefaults__["seed"])
+                    if cont:
+                        gameplay_log.finish_episode()
+                        score = 0
+                        seed = random.randrange(0, 1000000)
+                        obs, info = env.reset(seed=seed)
+                        gameplay_log.start_episode(seed)
+                    else:
+                        running = False
 
                 # Render the environment
                 draw_frame(screen, env, score)
