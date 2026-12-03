@@ -3,15 +3,17 @@ Play Overcooked with two human players.
 """
 
 import argparse
-import pygame
-from cogrid.envs import registry
-from cogrid.cogrid_env import CoGridEnv
-from cogrid.envs.overcooked import v2_objects
-from layouts import register_layouts
-from common.ui_utilities import draw_orders
-from dataclasses import replace
-from human_cooperation.save_gameplay import GameplayLog
 import random
+from dataclasses import replace
+
+import pygame
+from cogrid.cogrid_env import CoGridEnv
+from cogrid.envs import registry
+from cogrid.envs.overcooked import v2_objects
+from common.ui_utilities import draw_orders
+from layouts import register_layouts
+
+from human_cooperation.save_gameplay import GameplayLog
 
 # Player 1 action scheme
 P1_ACTION_SCHEME = {

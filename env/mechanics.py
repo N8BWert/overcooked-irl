@@ -1,26 +1,40 @@
 import dataclasses
 
 import numpy as np
-
 from cogrid.backend import xp
 from cogrid.backend._dispatch import get_backend
 from cogrid.backend.array_ops import set_at, set_at_2d
 from cogrid.core.objects.registry import get_object_names
 from cogrid.core.pipeline.context import find_facing_instance
-
 from gym_cooking.utils.agent import SimAgent
 from gym_cooking.utils.config import (
-    CHOPPING_NUM_STEPS, COOKED_BEFORE_FIRE_TIME_SECONDS, COOKING_TIME_SECONDS, FIRE_PUTOUT_TIME_SECONDS,
-    FIRE_RECOVER_GAP_TIME_SECONDS, ORDER_EXPIRE_PUNISH,
+    CHOPPING_NUM_STEPS,
+    COOKED_BEFORE_FIRE_TIME_SECONDS,
+    COOKING_TIME_SECONDS,
+    FIRE_PUTOUT_TIME_SECONDS,
+    FIRE_RECOVER_GAP_TIME_SECONDS,
+    ORDER_EXPIRE_PUNISH,
 )
 from gym_cooking.utils.core import (
-    ASSEMBLE_COOKED_FOOD, ASSEMBLE_COOKING_FOOD, CHOPPING_FOOD, Floor, Object, Rep, RepToClass,
+    ASSEMBLE_COOKED_FOOD,
+    ASSEMBLE_COOKING_FOOD,
+    CHOPPING_FOOD,
+    Floor,
+    Object,
+    Rep,
+    RepToClass,
 )
 from gym_cooking.utils.interact import interact
 from gym_cooking.utils.world import World
 
 from env.objects import (
-    ASSEMBLE_CHARRED_FIRE_FOOD, GRIDSQUARE_NAMES, GRIDSQUARE_REPS, HELD_FOOD, POT_FOOD, SCOPE, make_hla_object,
+    ASSEMBLE_CHARRED_FIRE_FOOD,
+    GRIDSQUARE_NAMES,
+    GRIDSQUARE_REPS,
+    HELD_FOOD,
+    POT_FOOD,
+    SCOPE,
+    make_hla_object,
 )
 
 FPS = 10

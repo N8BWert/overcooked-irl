@@ -1,14 +1,18 @@
 import numpy as np
-
 from cogrid.backend import xp
 from cogrid.backend.array_ops import set_at_2d
 from cogrid.core.component_registry import register_feature_type
 from cogrid.core.features import Feature
 from cogrid.core.objects.registry import get_object_names
-
 from gym_cooking.utils.config import CHOPPING_NUM_STEPS
 from gym_cooking.utils.core import (
-    ASSEMBLE_COOKING_FOOD, CHARRED_FOOD, CHOPPED_FOOD, CHOPPING_FOOD, COOKED_FOOD, COOKING_FOOD, FRESH_FOOD,
+    ASSEMBLE_COOKING_FOOD,
+    CHARRED_FOOD,
+    CHOPPED_FOOD,
+    CHOPPING_FOOD,
+    COOKED_FOOD,
+    COOKING_FOOD,
+    FRESH_FOOD,
     GRIDSQUARES,
 )
 

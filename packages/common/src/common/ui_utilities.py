@@ -6,7 +6,7 @@ import numpy as np
 import pygame
 from cogrid.cogrid_env import CoGridEnv
 from cogrid.envs.overcooked import v2_objects
-
+from layouts import ORDER_TIME_LIMIT
 
 INGREDIENT_COLORS = {
     "onion": (255, 200, 50),
@@ -19,7 +19,7 @@ def draw_orders(
     screen: pygame.Surface,
     env: CoGridEnv,
     results: dict,
-    time_limit: int = 300,
+    time_limit: int = ORDER_TIME_LIMIT,
     top: int = 0,
     card_width: int = 130,
     card_height: int = 56
