@@ -359,3 +359,14 @@ __pychache__/
 
 # Local editor settings
 .vscode/
+
+# Local human-agent recordings
+/trajectories/ha2-coplay/
+
+# Verified 20-recipe HA2 model bundle
+!/checkpoints/ha2-menu20/
+/checkpoints/ha2-menu20/*
+!/checkpoints/ha2-menu20/worker.zip
+!/checkpoints/ha2-menu20/manager.zip
+!/checkpoints/ha2-menu20/config.json
+!/checkpoints/ha2-menu20/validation.json
