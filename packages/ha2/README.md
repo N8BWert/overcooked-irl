@@ -1,7 +1,8 @@
 # HA2 self-play
 
-CoGrid adaptation of [HA2](https://arxiv.org/abs/2505.04579).
-Both players share a learned Manager and Worker and train through self-play.
+Both players share a learned Manager and Worker using global state. This is a
+CoGrid adaptation with active-order action masks, without human data or FCP.
+The Manager chooses a task every game step; the Worker chooses primitive actions.
 
 ## Run
 
@@ -9,56 +10,49 @@ From the repository root:
 
 ```powershell
 uv sync --locked --all-packages
-.\.venv\Scripts\ha2.exe evaluate --render --seed 1000 --episodes 3 --fps 5
+.\.venv\Scripts\ha2.exe evaluate --render --episodes 1 --seed 30000 --fps 5
 ```
 
-Both players act automatically. Close the window to stop.
-Omit `--render` for headless evaluation. Add `--stochastic` to sample Manager tasks;
-the Worker already samples actions by default.
+The default bundle is `checkpoints/ha2-menu20` (included weights). Keep `worker.zip`,
+`manager.zip`, and `config.json` together. Omit `--render` for headless evaluation.
+Use a greedy Manager and sampled Worker, the defaults. `--stochastic` samples the
+Manager too; `--deterministic-worker` can stall in narrow passages.
 
-The original checkpoint uses the `kitchen` layout and `onion` menu.
-Keep `worker.zip`, `manager.zip`, and `config.json` together in `checkpoints/ha2`.
+The selected model uses teammate environment revision `ef130aa`: 20 menu1 recipes,
+225-step order deadlines, 900-step games. In 40 held-out games it fulfilled 335/608
+orders (55.1%), made zero incorrect deliveries, and delivered all 20 recipe types.
+Each game delivered at least five orders. Pure mushroom soup is still weak (1/28).
+See `checkpoints/ha2-menu20/validation.json` for counts and limitations.
 
 ## Train
 
-Use a new output directory:
+Use a new output directory. These budgets do not guarantee convergence:
 
 ```powershell
-.\.venv\Scripts\ha2.exe train --stage worker --steps 120000 --output checkpoints/new_run
-.\.venv\Scripts\ha2.exe train --stage manager --curriculum --steps 160000 --output checkpoints/new_run
-.\.venv\Scripts\ha2.exe train --stage manager --resume --steps 60000 --output checkpoints/new_run
-.\.venv\Scripts\ha2.exe evaluate --episodes 10 --seed 1000 --output checkpoints/new_run
+.\.venv\Scripts\ha2.exe train --stage worker --menu menu1 --games 8 --steps 400000 --seed 81 --output checkpoints/new_menu20
+.\.venv\Scripts\ha2.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20
+.\.venv\Scripts\ha2.exe evaluate --output checkpoints/new_menu20 --episodes 20 --seed 40000
 ```
 
-The Worker learns subtasks first and is frozen during Manager training.
-`--curriculum` starts from intermediate practice states with sampled menu orders;
-the final training stage and evaluation use normal starts and unchanged menu probabilities.
-Step budgets count agent transitions, with two per game step. These budgets are starting points for new runs.
+The Worker practices subtasks, then remains frozen. The Manager trains from normal
+empty-kitchen starts. Budgets count agent transitions: two per game step.
+Manager snapshots are saved every 200,000 transitions; evaluate them rather than
+assuming the final model is best. `--resume` inherits saved training settings.
 
-For `menu1` (onion, tomato, and broccoli-onion-tomato soups), add
-`--menu menu1` to each training command and use a fresh output directory, e.g.
-`--output checkpoints/menu1_new_run`. Evaluate that new model with:
+`--order-mask` restricts ingredients and deliveries to active orders and reserves
+single matching orders when both players hold the same soup. This is domain
+knowledge, not learned recipe reasoning. `--order-shaping 2` supplies potential-based
+recipe, plate, and serving progress during training; game scores are unchanged.
+New checkpoints record the environment definition and reject incompatible changes.
+Older checkpoints without a snapshot use the current environment with a warning.
 
-```powershell
-.\.venv\Scripts\ha2.exe evaluate --output checkpoints/menu1_new_run --render --episodes 3 --fps 5
-```
+## Code and coplay
 
-Menu1 training remains experimental: the current policy does not reliably select
-recipes from orders. Additional checkpoints and evaluation reports remain local.
+- `world.py`: tasks, masks, global observations, and training potential.
+- `training.py` / `parallel.py`: shared-policy PPO and independent game processes.
+- `run.py` / `evaluation.py`: CLI, viewer, and exact order lifecycle metrics.
 
-## Key settings
-
-- Global state features, including orders; BFS supplies task-distance features.
-- PPO Worker and MaskablePPO Manager. Both players contribute training samples.
-- Task masks control availability; new models only pick ingredients with a compatible
-  pot and only fill pots toward recipes in their menu. This is an explicit domain rule,
-  not a learned recipe constraint. Manager reward includes progress shaping.
-- Manager selects a task every step; Worker samples a primitive action.
-- No FCP. New models distinguish all soup types in inventory (feature version 2);
-  the original onion checkpoint retains feature version 1.
-
-## Files
-
-- `world.py`: environment setup, tasks, observations, and practice states.
-- `training.py`: shared-policy self-play, rewards, and training interface.
-- `run.py`: training, evaluation, checkpoint loading, and viewer.
+For keyboard collection with this frozen agent, run
+`.\.venv\Scripts\ha2-coplay.exe collect --participant p001 --episodes 3`.
+See [COPLAY.md](COPLAY.md) for controls and replay. The new weights have been tested
+in self-play; the collection checks use synthetic input, not human study data.
