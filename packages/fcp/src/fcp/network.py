@@ -81,7 +81,7 @@ class ScannedLSTM(nn.Module):
 
 class FCPNetwork(nn.Module):
     @abstractmethod
-    def forward_pass(self, carry, obs, encoded_orders, prev_action, prev_reward, reset):
+    def forward_pass(self, carry, obs, object_distances, encoded_orders, prev_action, prev_reward, reset):
         ...
 
 
@@ -92,15 +92,17 @@ class FCPActorCritic(FCPNetwork):
 
     num_actions: int = 7
     view_shape: tuple[int, int, int] = (5, 5, 35)
-    hidden: int = 256
+    hidden: int = 512
+    object_distances_dim: int = 14
 
-    def forward_pass(self, carry, obs, encoded_orders, prev_action, prev_reward, reset):
+    def forward_pass(self, carry, obs, object_distances, encoded_orders, prev_action, prev_reward, reset):
         """
         Call the network with the given inputs.
 
         Args:
             carry: The LSTM carry state.
             obs: The observation tensor of shape (time, batch, height, width, channels).
+            object_distances: The object distances tensor of shape (time, batch, features).
             encoded_orders: The encoded orders tensor of shape (time, batch, features).
             prev_action: The previous action tensor of shape (time, batch).
             prev_reward: The previous reward tensor of shape (time, batch).
@@ -113,10 +115,15 @@ class FCPActorCritic(FCPNetwork):
         else:
             extra = encoded_orders.reshape(T * B, -1).astype(jnp.float32)
 
+        if object_distances is None:
+            object_distances = jnp.zeros((T * B, self.object_distances_dim), jnp.float32)
+        else:
+            object_distances = object_distances.reshape(T * B, -1).astype(jnp.float32)
+
         z = ConvEncoder()(view)
         a1h = jax.nn.one_hot(prev_action.reshape(-1), self.num_actions + 1)
         r = prev_reward.reshape(-1, 1).astype(jnp.float32)
-        z = jnp.concatenate([z, extra, a1h, r], axis=-1)
+        z = jnp.concatenate([z, object_distances, extra, a1h, r], axis=-1)
         z = nn.relu(nn.Dense(self.hidden)(z))
         z = z.reshape(T, B, -1)
 
@@ -128,5 +135,5 @@ class FCPActorCritic(FCPNetwork):
         return carry, logits, value
 
     @nn.compact
-    def __call__(self, carry, obs, encoded_orders, prev_action, prev_reward, reset):
-        return self.forward_pass(carry, obs, encoded_orders, prev_action, prev_reward, reset)
+    def __call__(self, carry, obs, object_distances, encoded_orders, prev_action, prev_reward, reset):
+        return self.forward_pass(carry, obs, object_distances, encoded_orders, prev_action, prev_reward, reset)

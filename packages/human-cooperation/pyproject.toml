@@ -12,12 +12,13 @@ dependencies = [
     "jax>=0.12.1",
     "opencv-python>=5.1.0.95",
     "pygame-ce>=2.5.8",
-    "layouts",
     "common",
 ]
 
 [project.scripts]
-human-cooperation = "human_cooperation:main"
+human-cooperation = "human_cooperation.play_coop:main"
+play-fcp-checkpoint = "human_cooperation.play_fcp_checkpoint:main"
+watch-fcp-checkpoint = "human_cooperation.watch_agent_coop:main"
 
 [build-system]
 requires = ["uv_build>=0.12.18,<0.13.0"]

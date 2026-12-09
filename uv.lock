@@ -12,7 +12,6 @@ members = [
     "common",
     "fcp",
     "human-cooperation",
-    "layouts",
     "overcooked-irl",
 ]
 
@@ -460,14 +459,12 @@ name = "common"
 version = "0.1.0"
 source = { editable = "packages/common" }
 dependencies = [
-    { name = "layouts" },
     { name = "numpy" },
     { name = "pygame-ce" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "layouts", editable = "packages/layouts" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pygame-ce", specifier = ">=2.5.8" },
 ]
@@ -1007,7 +1004,6 @@ dependencies = [
     { name = "cogrid" },
     { name = "common" },
     { name = "jax" },
-    { name = "layouts" },
     { name = "opencv-python" },
     { name = "pygame-ce" },
 ]
@@ -1017,7 +1013,6 @@ requires-dist = [
     { name = "cogrid", specifier = ">=0.3.2" },
     { name = "common", editable = "packages/common" },
     { name = "jax", specifier = ">=0.12.1" },
-    { name = "layouts", editable = "packages/layouts" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
     { name = "pygame-ce", specifier = ">=2.5.8" },
 ]
@@ -1089,17 +1084,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6d/0e/25feefa5267eb2629aaf8b62d266a080aceee252131548b2612f0e817b61/jaxlib-0.12.1-cp315-cp315t-manylinux_2_27_aarch64.whl", hash = "sha256:86428d22825802e11bef8bcfe390d10cea1a6a6932cc8fd1ef63ce8b9ca8d575", size = 79656142, upload-time = "2026-11-18T14:00:05.665Z" },
     { url = "https://files.pythonhosted.org/packages/eb/b0/d84e28ae767db4ffd9951b32dfd315195a8f70594b7ce41871b2815748fb/jaxlib-0.12.1-cp315-cp315t-manylinux_2_27_x86_64.whl", hash = "sha256:3cb24d4ff03648236f5b01757b34487eb3415883519c67338b7479d6c0c56952", size = 83460037, upload-time = "2026-11-18T14:00:09.26Z" },
 ]
-
-[[package]]
-name = "layouts"
-version = "0.1.0"
-source = { editable = "packages/layouts" }
-dependencies = [
-    { name = "cogrid" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "cogrid", specifier = ">=0.3.2" }]
 
 [[package]]
 name = "markdown-it-py"
