@@ -12,6 +12,7 @@ members = [
     "common",
     "ha2",
     "human-cooperation",
+    "intent-predictor",
     "layouts",
     "overcooked-irl",
 ]
@@ -216,6 +217,21 @@ requires-dist = [
     { name = "layouts", editable = "packages/layouts" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
     { name = "pygame-ce", specifier = ">=2.5.8" },
+]
+
+[[package]]
+name = "intent-predictor"
+version = "0.1.0"
+source = { editable = "packages/intent_predictor" }
+dependencies = [
+    { name = "ha2" },
+    { name = "torch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ha2", editable = "packages/ha2" },
+    { name = "torch", specifier = ">=2.15" },
 ]
 
 [[package]]
