@@ -1,0 +1,63 @@
+{
+  "arguments": {
+    "data": "C:\\Users\\Shaoyu\\.codex\\worktrees\\intent_net_experiment\\overcooked-irl\\trajectories",
+    "output": "D:\\Documents\\ChatGPT\\IRL proj\\outputs\\intent_rule_comparison_20261211\\runs\\original",
+    "epochs": 100,
+    "patience": 15,
+    "batch": 256,
+    "lr": 0.001,
+    "trunk": "ha2",
+    "seed": 0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_seed": 42,
+    "validation_fraction": 0.2,
+    "test_fraction": 0.2,
+    "split_manifest": null,
+    "motion_weight": 1.0,
+    "threads": 1
+  },
+  "provenance": {
+    "git_commit": "cce7d16fef24f212dd8253f30c3eba508acc01fc",
+    "git_branch": null,
+    "working_tree_dirty": false,
+    "source_mode": "Unmodified packages and assets extracted with git archive",
+    "source_archive_sha256": "d6ef99d569fb99bbdf7443a6024b0a004d85942a97d68e926752d80f98b2f7d6",
+    "runner_sha256": "44d81bfd6735ae791e4e0e55efcc73563cd2e2747fbbaf800f6f30b4376cb8bc",
+    "python": "3.12.11",
+    "versions": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "cogrid": "0.3.2"
+    },
+    "source_sha256": {
+      "packages/intent_predictor/src/intent_predictor/__init__.py": "6f66a0c29340e7128a7f7224802aa14d42e2bc28916cdb6d63ae3592076639a0",
+      "packages/intent_predictor/src/intent_predictor/artifacts.py": "c2baa184c33e56489b42aa41f836cad11371030f20a6226244b83b10bfbcde91",
+      "packages/intent_predictor/src/intent_predictor/evaluate.py": "fc6d5fb82837030f10a23f4122b09919f79e6f4504340b127d8be5ba21a76577",
+      "packages/intent_predictor/src/intent_predictor/plot_results.py": "d6aa46cb55ce2e9a2e69648d0b0cffc05f824a0c43b2aa049f2eaab6e075d13d",
+      "packages/intent_predictor/src/intent_predictor/protocol.py": "753f1d6437f5b9696ed3cb6828b4d11f733ce369f7d71bbadcca8f77311e3ce1",
+      "packages/intent_predictor/src/intent_predictor/samples.py": "1b86e27447f23ffb17801589e09a58c6dad60f2249c09ecbf672849a8a23160f",
+      "packages/intent_predictor/src/intent_predictor/train_intent.py": "01ecbdbb27e224d40ef86549fab29a9fd3a73159573a7ae7bb897a65b5853118",
+      "packages/ha2/src/ha2/__init__.py": "f1eab3d764e7c0203788903aa9ad33335025ff5bff1cb4765e4d47e759d02e6b",
+      "packages/ha2/src/ha2/build_intent_vector.py": "64efe463ab76d760f166525e4b3b75641717b87792b54fb3f7db6a5e6b0e7b33",
+      "packages/ha2/src/ha2/coplay.py": "e89723daf77071013a1bf6d228e0e7ad961a97a18d42d2b7ebbb4f509bb37337",
+      "packages/ha2/src/ha2/evaluation.py": "bc38650436f0b3fa84459dac024c3c02403f4b956480d908bfaa1d320e4cdeab",
+      "packages/ha2/src/ha2/ha2_intent_training.py": "3a262d94fb47fc9ff61766ebc237c2bdf52425882b355420dbe80fb82ba4f6fc",
+      "packages/ha2/src/ha2/parallel.py": "489a98bf7c52f0b1c28c1d7593214066d5c3dc1793945b9f46219fb096af766b",
+      "packages/ha2/src/ha2/parallel_intent.py": "2583132bf71ae8e368ae294bb670266a1daac8be118cbed716286a6f46aa5a5b",
+      "packages/ha2/src/ha2/recording.py": "429ccac0efc451fefb852f5f6efdb4e788c93b33e9009a49f5d1b8faa363d8eb",
+      "packages/ha2/src/ha2/run.py": "21e1800d5a2172aa27285db96f9b84534bfd0bb9852e6acd2a1b5e92b8c5225b",
+      "packages/ha2/src/ha2/run_intent.py": "ddb0daf981678a90c0a8d00ea98d80d4e52a3ba6fc402554ac1e621d9b366487",
+      "packages/ha2/src/ha2/training.py": "158e4a3ba392557fe79a5d1d8883c153baad92c53bb80f62433f829725f50d02",
+      "packages/ha2/src/ha2/world.py": "71c0a5f9409780f2d2fdcf9c3f8b134ea02760b06ffc748276c5669ec1bbe166",
+      "packages/layouts/src/layouts/__init__.py": "07f254eb9f38c9406c97971ba8d652fd63e7043c45a3f36e69dc41b28efe62ae"
+    }
+  },
+  "selection": "validation macro-F1; test evaluated after selection only",
+  "device": "cpu",
+  "label_version": "next-successful-interaction-v2-unknown-tail",
+  "motion_version": "environment-offsets-0-to-0-direction-conditional"
+}

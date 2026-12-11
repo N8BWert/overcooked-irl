@@ -1,8 +1,21 @@
 # Supervised IntentNet
 
-The checked-in [experiment results](../../experiments/intent_net_supervised/README.md)
-predate the current item-priority task definition. They are historical results,
-not an evaluation of the rules below.
+A [matched three-seed comparison](../../experiments/intent_rule_comparison/comparison.json)
+now evaluates the original and item-priority rules with one-step motion in both.
+Test task accuracy is **45.35% +/- 1.20 pp** for the original rules and
+**49.86% +/- 0.20 pp** for item priority (mean and sample SD across seeds 0/1/2).
+On the same 3,451 test frames whose labels did not change, accuracy is 46.58%
+versus 49.69%. The fixed test set contains two games; these SDs describe training
+variability, not population uncertainty. Each rule also uses its corresponding
+Manager input features, so this comparison evaluates the complete rule change.
+
+Both variants retain all three checkpoints, configurations, split manifests and
+per-seed metrics under `experiments/intent_rule_comparison/{original,item_priority}`.
+The original run uses source commit `cce7d16`; item priority uses `685f198`.
+Both use the command settings below with split seed 42 and fresh output directories.
+Full training logs and prediction exports remain in the local experiment run.
+The older [experiment results](../../experiments/intent_net_supervised/README.md)
+are historical and predate these one-step comparisons.
 
 This package trains and evaluates Joe's single-frame intent predictor on the
 existing two-human gameplay recordings. It does not train a cooperative RL agent
@@ -108,7 +121,7 @@ is much smaller than the number of labeled frames.
 Reload a saved checkpoint and evaluate without training:
 
 ```powershell
-uv run --package intent-predictor python -m intent_predictor.evaluate --experiment experiments/intent_net_item_priority --data trajectories --seed 0 --split test
+uv run --package intent-predictor python -m intent_predictor.evaluate --experiment experiments/intent_rule_comparison/item_priority --data trajectories --seed 0 --split test
 ```
 
 Optional figures require Matplotlib (the plotting helper is separate from
