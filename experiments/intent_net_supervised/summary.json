@@ -14,9 +14,9 @@
         "support": 10726,
         "excluded_unknown": 74,
         "accuracy": 0.1307104232705575,
-        "macro_f1": 0.014450032981530341,
+        "macro_f1": 0.015413368513632364,
         "macro_f1_all_classes": 0.013600031041440322,
-        "balanced_accuracy": 0.0625,
+        "balanced_accuracy": 0.06666666666666667,
         "weighted_f1": 0.030220318836629553,
         "macro_labels": [
           "get_onion",
@@ -33,39 +33,38 @@
           "get_soup_pot_2",
           "get_soup_pot_3",
           "deliver",
-          "put_on_counter",
-          "get_from_counter"
+          "put_on_counter"
         ],
         "per_class": {
           "get_onion": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 1309
+            "support": 1320
           },
           "get_tomato": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 1219
+            "support": 1241
           },
           "get_broccoli": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 988
+            "support": 1027
           },
           "get_mushroom": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 1256
+            "support": 1268
           },
           "get_plate": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 636
+            "support": 687
           },
           "fill_pot_0": {
             "precision": 0.1307104232705575,
@@ -131,7 +130,7 @@
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 135
+            "support": 0
           },
           "wait": {
             "precision": 0.0,
@@ -147,7 +146,7 @@
             0,
             0,
             0,
-            1309,
+            1320,
             0,
             0,
             0,
@@ -166,7 +165,7 @@
             0,
             0,
             0,
-            1219,
+            1241,
             0,
             0,
             0,
@@ -185,7 +184,7 @@
             0,
             0,
             0,
-            988,
+            1027,
             0,
             0,
             0,
@@ -204,7 +203,7 @@
             0,
             0,
             0,
-            1256,
+            1268,
             0,
             0,
             0,
@@ -223,7 +222,7 @@
             0,
             0,
             0,
-            636,
+            687,
             0,
             0,
             0,
@@ -432,7 +431,7 @@
             0,
             0,
             0,
-            135,
+            0,
             0,
             0,
             0,
@@ -470,9 +469,9 @@
         "support": 3560,
         "excluded_unknown": 40,
         "accuracy": 0.11151685393258427,
-        "macro_f1": 0.014332647387992345,
+        "macro_f1": 0.015435158725530217,
         "macro_f1_all_classes": 0.011803356672464283,
-        "balanced_accuracy": 0.07142857142857142,
+        "balanced_accuracy": 0.07692307692307693,
         "weighted_f1": 0.022376644433275687,
         "macro_labels": [
           "get_onion",
@@ -487,21 +486,20 @@
           "get_soup_pot_1",
           "get_soup_pot_2",
           "deliver",
-          "put_on_counter",
-          "get_from_counter"
+          "put_on_counter"
         ],
         "per_class": {
           "get_onion": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 357
+            "support": 361
           },
           "get_tomato": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 422
+            "support": 449
           },
           "get_broccoli": {
             "precision": 0.0,
@@ -513,13 +511,13 @@
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 253
+            "support": 259
           },
           "get_plate": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 240
+            "support": 257
           },
           "fill_pot_0": {
             "precision": 0.11151685393258427,
@@ -585,7 +583,7 @@
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 54
+            "support": 0
           },
           "wait": {
             "precision": 0.0,
@@ -601,7 +599,7 @@
             0,
             0,
             0,
-            357,
+            361,
             0,
             0,
             0,
@@ -620,7 +618,7 @@
             0,
             0,
             0,
-            422,
+            449,
             0,
             0,
             0,
@@ -658,7 +656,7 @@
             0,
             0,
             0,
-            253,
+            259,
             0,
             0,
             0,
@@ -677,7 +675,7 @@
             0,
             0,
             0,
-            240,
+            257,
             0,
             0,
             0,
@@ -886,7 +884,7 @@
             0,
             0,
             0,
-            54,
+            0,
             0,
             0,
             0,
@@ -924,9 +922,9 @@
         "support": 3560,
         "excluded_unknown": 40,
         "accuracy": 0.151123595505618,
-        "macro_f1": 0.01641044411908248,
+        "macro_f1": 0.01750447372702131,
         "macro_f1_all_classes": 0.01544512387678351,
-        "balanced_accuracy": 0.0625,
+        "balanced_accuracy": 0.06666666666666667,
         "weighted_f1": 0.03968008510591629,
         "macro_labels": [
           "get_onion",
@@ -943,15 +941,14 @@
           "get_soup_pot_2",
           "get_soup_pot_3",
           "deliver",
-          "put_on_counter",
-          "get_from_counter"
+          "put_on_counter"
         ],
         "per_class": {
           "get_onion": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 346
+            "support": 349
           },
           "get_tomato": {
             "precision": 0.0,
@@ -963,19 +960,19 @@
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 353
+            "support": 398
           },
           "get_mushroom": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 312
+            "support": 333
           },
           "get_plate": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 245
+            "support": 285
           },
           "fill_pot_0": {
             "precision": 0.151123595505618,
@@ -1041,7 +1038,7 @@
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 109
+            "support": 0
           },
           "wait": {
             "precision": 0.0,
@@ -1057,7 +1054,7 @@
             0,
             0,
             0,
-            346,
+            349,
             0,
             0,
             0,
@@ -1095,7 +1092,7 @@
             0,
             0,
             0,
-            353,
+            398,
             0,
             0,
             0,
@@ -1114,7 +1111,7 @@
             0,
             0,
             0,
-            312,
+            333,
             0,
             0,
             0,
@@ -1133,7 +1130,7 @@
             0,
             0,
             0,
-            245,
+            285,
             0,
             0,
             0,
@@ -1342,7 +1339,7 @@
             0,
             0,
             0,
-            109,
+            0,
             0,
             0,
             0,
@@ -1382,96 +1379,96 @@
     {
       "seed": 0,
       "best_epoch": 5,
-      "train_accuracy": 0.6049785567779228,
-      "train_macro_f1": 0.6908572442266738,
-      "train_motion_accuracy": 0.5661287678291215,
-      "validation_accuracy": 0.5137640449438202,
-      "validation_macro_f1": 0.5664683621719663,
-      "validation_motion_accuracy": 0.5579524172851494,
-      "test_accuracy": 0.4707865168539326,
-      "test_macro_f1": 0.5169727264085551,
-      "test_motion_accuracy": 0.5622148922731419
+      "train_accuracy": 0.5881036733171732,
+      "train_macro_f1": 0.6808610587717825,
+      "train_motion_accuracy": 0.6623346212387309,
+      "validation_accuracy": 0.5120786516853932,
+      "validation_macro_f1": 0.591479075495882,
+      "validation_motion_accuracy": 0.6529126213592233,
+      "test_accuracy": 0.4926966292134832,
+      "test_macro_f1": 0.5406064201854129,
+      "test_motion_accuracy": 0.6501754385964912
     },
     {
       "seed": 1,
       "best_epoch": 8,
-      "train_accuracy": 0.6890732798806638,
-      "train_macro_f1": 0.756844176787467,
-      "train_motion_accuracy": 0.582148628709277,
-      "validation_accuracy": 0.5359550561797752,
-      "validation_macro_f1": 0.5725387805261591,
-      "validation_motion_accuracy": 0.567940625650274,
-      "test_accuracy": 0.46685393258426966,
-      "test_macro_f1": 0.5192012430119818,
-      "test_motion_accuracy": 0.5694434697171732
+      "train_accuracy": 0.6699608428118591,
+      "train_macro_f1": 0.7497988477648877,
+      "train_motion_accuracy": 0.6773211567732116,
+      "validation_accuracy": 0.5367977528089888,
+      "validation_macro_f1": 0.5925035366902057,
+      "validation_motion_accuracy": 0.6629680998613038,
+      "test_accuracy": 0.4901685393258427,
+      "test_macro_f1": 0.552023364981512,
+      "test_motion_accuracy": 0.656140350877193
     },
     {
       "seed": 2,
       "best_epoch": 10,
-      "train_accuracy": 0.7179750139847101,
-      "train_macro_f1": 0.77491931638649,
-      "train_motion_accuracy": 0.621261446940066,
-      "validation_accuracy": 0.5162921348314606,
-      "validation_macro_f1": 0.5555562132684028,
-      "validation_motion_accuracy": 0.5963792744676424,
-      "test_accuracy": 0.4396067415730337,
-      "test_macro_f1": 0.4735710901613914,
-      "test_motion_accuracy": 0.6032704049406976
+      "train_accuracy": 0.71648331157934,
+      "train_macro_f1": 0.7871841157782214,
+      "train_motion_accuracy": 0.6864535768645358,
+      "validation_accuracy": 0.5280898876404494,
+      "validation_macro_f1": 0.5891088916242108,
+      "validation_motion_accuracy": 0.673370319001387,
+      "test_accuracy": 0.4966292134831461,
+      "test_macro_f1": 0.5339914661228476,
+      "test_motion_accuracy": 0.6635087719298246
     }
   ],
   "aggregate": {
     "train": {
       "accuracy": {
-        "mean": 0.6706756168810989,
-        "std": 0.05870183419796607
+        "mean": 0.6581826092361241,
+        "std": 0.06499521497544745
       },
       "macro_f1": {
-        "mean": 0.7408735791335436,
-        "std": 0.04424819754541605
+        "mean": 0.7392813407716305,
+        "std": 0.0539361806009058
       },
       "balanced_accuracy": {
-        "mean": 0.7881635671139279,
-        "std": 0.045219480301689846
+        "mean": 0.7722211819566239,
+        "std": 0.0427359294736129
       },
       "motion_accuracy": {
-        "mean": 0.5898462811594881,
-        "std": 0.028360949674169536
+        "mean": 0.6753697849588262,
+        "std": 0.01217731062625776
       }
     },
     "validation": {
       "accuracy": {
-        "mean": 0.522003745318352,
-        "std": 0.012148132189108178
+        "mean": 0.5256554307116105,
+        "std": 0.012538079019268242
       },
       "macro_f1": {
-        "mean": 0.5648544519888428,
-        "std": 0.008605546306042815
+        "mean": 0.5910305012700995,
+        "std": 0.0017412116206964188
       },
       "balanced_accuracy": {
-        "mean": 0.5795290916120334,
-        "std": 0.014719887076001626
+        "mean": 0.6055307239347726,
+        "std": 0.009802751210853366
       },
       "motion_accuracy": {
-        "mean": 0.5740907724676886,
-        "std": 0.01993800560832862
+        "mean": 0.6630836800739713,
+        "std": 0.010229338556021952
       }
     },
     "test": {
       "accuracy": {
-        "mean": 0.45908239700374526,
-        "std": 0.016980641053898852
+        "mean": 0.49316479400749064,
+        "std": 0.0032556813952647496
       },
       "macro_f1": {
-        "mean": 0.5032483531939761,
-        "std": 0.025725406262911598
+        "mean": 0.5422070837632575,
+        "std": 0.009121893280967193
       },
       "balanced_accuracy": {
-        "mean": 0.53438825439301,
-        "std": 0.01794100028910923
+        "mean": 0.5823938584875242,
+        "std": 0.01836666202017589
       },
       "motion_accuracy": {
-        "mean": 0.5783095889770042,
-        "std": 0.021916770591173255
+        "mean": 0.656608187134503,
+        "std": 0.006678966800125999
       }
     }
   }

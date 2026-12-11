@@ -3,8 +3,9 @@
   "text_hash_version": "sha256-lf-normalized-text-v1",
   "split_seed": 42,
   "dataset_sha256": "f1ddf622446a5133247df15627bd8823a748affe868bf899f978578a3d496bde",
-  "label_version": "next-successful-interaction-v2-unknown-tail",
-  "motion_version": "environment-offsets-0-to-4-direction-conditional",
+  "label_version": "next-successful-interaction-v4-item-priority",
+  "observation_version": "manager-v3-original-counter-targets-254",
+  "motion_version": "environment-offsets-0-to-0-direction-conditional",
   "grouping": "source file plus shared layout/menu/seed",
   "groups": {
     "train": [

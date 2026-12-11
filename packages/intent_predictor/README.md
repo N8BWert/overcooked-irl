@@ -1,5 +1,12 @@
 # Supervised IntentNet
 
+The [current result record](../../experiments/intent_net_supervised/README.md) uses
+the fixed item-priority labels and the original Manager input features. Across
+three training seeds, test task accuracy is **49.32% +/- 0.33 pp**;
+one-step direction accuracy is **65.66% +/- 0.67 pp**.
+All three checkpoints reproduce their saved test metrics. Repeating seed 0
+training reproduces every model tensor, metric and epoch-history row exactly.
+
 This package trains and evaluates Joe's single-frame intent predictor on the
 existing two-human gameplay recordings. It does not train a cooperative RL agent
 or test whether intent information improves cooperation.
@@ -27,9 +34,9 @@ annotations; the configured intent source determines their meaning.
 
 Each labeled segment includes the successful interaction's time step. These are
 weak supervision targets, not independently verified human intentions. Changed
-plans, unrecognized floor placements, failed interactions and long gaps remain
-sources of label ambiguity. Data from the future is used only to construct targets, never
-as model input.
+plans, unrecognized floor placements or pickups of soup from the floor, failed
+interactions and long gaps remain sources of label ambiguity. Data from the future
+is used only to construct targets, never as model input.
 
 After the last recognized event, task labels are `-1` (unknown), excluded from
 task loss and metrics. The old code called these tails `wait`, even when a player

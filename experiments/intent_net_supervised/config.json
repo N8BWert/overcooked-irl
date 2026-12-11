@@ -1,7 +1,7 @@
 {
   "arguments": {
     "data": "trajectories",
-    "output": "experiments\\intent_net_supervised",
+    "output": "D:\\Documents\\ChatGPT\\IRL proj\\outputs\\intent_final_20261211\\run",
     "epochs": 100,
     "patience": 15,
     "batch": 256,
@@ -21,9 +21,9 @@
     "threads": 1
   },
   "provenance": {
-    "git_commit": "bb523050855e1fcd9283e9394900ae0865aa39b5",
+    "git_commit": "50c04e22c695cacb8d56eef04e68ced322f1d9dd",
     "git_branch": "intent_net_experiment",
-    "working_tree_dirty": true,
+    "working_tree_dirty": false,
     "python": "3.12.11",
     "versions": {
       "numpy": "2.5.5",
@@ -31,15 +31,15 @@
       "cogrid": "0.3.2"
     },
     "source_sha256": {
-      "packages/intent_predictor/src/intent_predictor/__init__.py": "887129c2d1bbae931ac69710e2ca3f5f6d971c8992f5804a0eb085e0896cad28",
+      "packages/intent_predictor/src/intent_predictor/__init__.py": "06329318a193405785c1b3718de70f3db9ea13595b3ae951e277e84e7c46e764",
       "packages/intent_predictor/src/intent_predictor/artifacts.py": "c2baa184c33e56489b42aa41f836cad11371030f20a6226244b83b10bfbcde91",
-      "packages/intent_predictor/src/intent_predictor/evaluate.py": "01606e4e73c0b235d92e562d70f30fe0b7b299c0c83439eac8e93a3b878cfc17",
+      "packages/intent_predictor/src/intent_predictor/evaluate.py": "54206961f5ecf70a9f9e7d3963336c44b592587c42f69360ac06eb1a8526b14b",
       "packages/intent_predictor/src/intent_predictor/plot_results.py": "d6aa46cb55ce2e9a2e69648d0b0cffc05f824a0c43b2aa049f2eaab6e075d13d",
-      "packages/intent_predictor/src/intent_predictor/protocol.py": "753f1d6437f5b9696ed3cb6828b4d11f733ce369f7d71bbadcca8f77311e3ce1",
-      "packages/intent_predictor/src/intent_predictor/samples.py": "e0c7489377ce244a9d03ee115d49c41650a432a3128b5aa660683dbb68e45686",
-      "packages/intent_predictor/src/intent_predictor/train_intent.py": "2f4abed4f698114bdef5c661f1ae08ab548c5d05003c6208ac0fa1e206a3d5a2",
+      "packages/intent_predictor/src/intent_predictor/protocol.py": "8d7e5717c1bd816ed8c7c0ac52c3a105c18d65a17b2277a6f102966080ccb6fe",
+      "packages/intent_predictor/src/intent_predictor/samples.py": "daa86a4203f740b0662b7773f5fe0b25ad31cfb3b7f8ba0416fd75542b3ee66f",
+      "packages/intent_predictor/src/intent_predictor/train_intent.py": "ab8003765c3e79d92f67a5f7cdb2b416b9542638cca0f85d53c00685af649283",
       "packages/ha2/src/ha2/__init__.py": "f1eab3d764e7c0203788903aa9ad33335025ff5bff1cb4765e4d47e759d02e6b",
-      "packages/ha2/src/ha2/build_intent_vector.py": "17a92d8149ec290a700feb516ea49fc61f09e47d0035ea6fcd8ccd053f566004",
+      "packages/ha2/src/ha2/build_intent_vector.py": "f033fc88b28f2f8c33d70ffe8d82cb1483d6cde122bf1419f1d0da930bf6d845",
       "packages/ha2/src/ha2/coplay.py": "e89723daf77071013a1bf6d228e0e7ad961a97a18d42d2b7ebbb4f509bb37337",
       "packages/ha2/src/ha2/evaluation.py": "bc38650436f0b3fa84459dac024c3c02403f4b956480d908bfaa1d320e4cdeab",
       "packages/ha2/src/ha2/ha2_intent_training.py": "3a262d94fb47fc9ff61766ebc237c2bdf52425882b355420dbe80fb82ba4f6fc",
@@ -47,7 +47,7 @@
       "packages/ha2/src/ha2/parallel_intent.py": "2583132bf71ae8e368ae294bb670266a1daac8be118cbed716286a6f46aa5a5b",
       "packages/ha2/src/ha2/recording.py": "429ccac0efc451fefb852f5f6efdb4e788c93b33e9009a49f5d1b8faa363d8eb",
       "packages/ha2/src/ha2/run.py": "21e1800d5a2172aa27285db96f9b84534bfd0bb9852e6acd2a1b5e92b8c5225b",
-      "packages/ha2/src/ha2/run_intent.py": "323a128e7ed62b800b7f7fdfa67112e402e3dac10dfb65ee64aa8ae675f63a4c",
+      "packages/ha2/src/ha2/run_intent.py": "ddb0daf981678a90c0a8d00ea98d80d4e52a3ba6fc402554ac1e621d9b366487",
       "packages/ha2/src/ha2/training.py": "158e4a3ba392557fe79a5d1d8883c153baad92c53bb80f62433f829725f50d02",
       "packages/ha2/src/ha2/world.py": "71c0a5f9409780f2d2fdcf9c3f8b134ea02760b06ffc748276c5669ec1bbe166",
       "packages/layouts/src/layouts/__init__.py": "07f254eb9f38c9406c97971ba8d652fd63e7043c45a3f36e69dc41b28efe62ae"
@@ -55,6 +55,7 @@
   },
   "selection": "validation macro-F1; test evaluated after selection only",
   "device": "cpu",
-  "label_version": "next-successful-interaction-v2-unknown-tail",
-  "motion_version": "environment-offsets-0-to-4-direction-conditional"
+  "observation_version": "manager-v3-original-counter-targets-254",
+  "label_version": "next-successful-interaction-v4-item-priority",
+  "motion_version": "environment-offsets-0-to-0-direction-conditional"
 }
