@@ -1,0 +1,56 @@
+{
+  "environment_revision": "ef130aa35acfae6139174515ddea5dbb412e50a2",
+  "layout": "kitchen",
+  "menu": "menu1",
+  "horizon": 900,
+  "manager_inference": "greedy",
+  "worker_inference": "sampled",
+  "order_action_mask": true,
+  "training": {
+    "worker_seed": 81,
+    "manager_seed": 88,
+    "model_steps": {
+      "worker": 401408,
+      "manager": 200000
+    },
+    "manager_start": "normal empty kitchen",
+    "manager_curriculum": false,
+    "manager_order_shaping": 2,
+    "parallel_games": 8,
+    "selected_manager_source": "ha2-menu20-masked/snapshots/200000",
+    "selection_seeds": [
+      23000,
+      23005
+    ]
+  },
+  "heldout": {
+    "games": 40,
+    "seeds": [
+      30000,
+      30039
+    ],
+    "arrived": 608,
+    "fulfilled": 335,
+    "expired": 176,
+    "active_at_end": 97,
+    "completion_rate": 0.5509868421052632,
+    "resolved_completion_rate": 0.6555772994129159,
+    "incorrect_deliveries": 0,
+    "delivery_accuracy": 1.0,
+    "deliveries_per_game": 8.375,
+    "minimum_deliveries": 5,
+    "maximum_deliveries": 11,
+    "mean_team_return": 79.5,
+    "recipe_coverage": 20
+  },
+  "checkpoint_sha256": {
+    "worker.zip": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+    "manager.zip": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+    "config.json": "f29937e987629f570ab2896ae3fb85465dc500f1eea73cb468e656510733e218"
+  },
+  "limitations": [
+    "Order-aware masks provide domain constraints; zero observed wrong deliveries is not evidence of unconstrained order reasoning.",
+    "Pure mushroom soup was fulfilled only once out of 28 arrivals.",
+    "The environment differs from the original HA2 paper and the previous three-recipe baseline."
+  ]
+}
