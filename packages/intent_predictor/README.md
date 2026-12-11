@@ -1,6 +1,6 @@
 # Supervised IntentNet
 
-The completed three-seed baseline and reviewable statistics are in the
+The completed three-seed one-step baseline and reviewable statistics are in the
 [experiment results](../../experiments/intent_net_supervised/README.md).
 
 This package trains and evaluates Joe's single-frame intent predictor on the
@@ -11,7 +11,8 @@ or test whether intent information improves cooperation.
 
 The input is a 254-dimensional structured manager observation before the current
 action. The default network has two 128-unit ReLU layers and separate task and
-motion heads. No observation history is used. The class order remains the
+motion heads. Motion has one four-direction output; the combined intent vector
+has 21 values (17 task probabilities and 4 direction probabilities). No observation history is used. The class order remains the
 17-task HA2 vocabulary.
 
 The task heuristic retains the original successful-interaction rules. At each
@@ -27,10 +28,13 @@ task loss and metrics. The old code called these tails `wait`, even when a playe
 was trying to complete an unfinished task. The output vocabulary still includes
 `wait` for compatibility, but this dataset supplies no verified wait examples.
 
-Motion targets are directions at environment offsets **0, 1, 2, 3, 4** relative
-to the current observation. Interact, toggle, no-op and out-of-episode targets
+Motion predicts the **next action from the current observation** (`s_t -> a_t`),
+which is environment offset **0** in the recorded trace. It does not skip the
+immediate action to predict `a_{t+1}`. Interact, toggle, no-op and out-of-episode targets
 are masked with `-1`; they are not skipped to find later movements. Motion
 accuracy is conditional on a direction being executed, not full action accuracy.
+Only one-step models are supported. Checkpoints with a different horizon must
+be retrained; their motion weights are not truncated or silently reinterpreted.
 
 ## Reproduce an experiment
 

@@ -24,7 +24,7 @@ TASKS = (
     "wait",
 )
 MOVES = ("up", "down", "left", "right")
-HORIZON = 5
+HORIZON = 1
 OBSERVATION = 254
 FEEDS = ("task", "motion", "both")
 TRUNKS = {"ha2": (128, 128), "small": (64, 64)}

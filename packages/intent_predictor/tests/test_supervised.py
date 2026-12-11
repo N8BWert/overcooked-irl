@@ -88,8 +88,11 @@ class SplitTests(unittest.TestCase):
 
 class LabelTests(unittest.TestCase):
     def test_motion_preserves_time_and_masks_nonmovement(self):
-        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 0), [0, -1, -1, 2, 3])
-        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 4), [3, 1, -1, -1, -1])
+        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 0), [0])
+        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 1), [-1])
+        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 2), [-1])
+        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 4), [3])
+        self.assertEqual(_moves([0, 6, 4, 2, 3, 1], 6), [-1])
 
     def test_successful_events_and_unresolved_tail(self):
         target, deadline = _task_labels(6, [(1, 5), (3, 6)])

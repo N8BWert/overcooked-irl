@@ -119,6 +119,8 @@ def predict(net, data, batch=1024):
 
 def evaluate(net, data, batch=1024):
     task, motion = predict(net, data, batch)
+    if motion.shape[:-1] != data["motion"].shape:
+        raise ValueError("Model and target motion horizons differ")
     result = classification(data["task"], task.argmax(-1))
     known = data["task"] >= 0
     result["task_nll"] = (

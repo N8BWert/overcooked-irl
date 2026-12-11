@@ -2,7 +2,7 @@
 
 Task labels describe the next recognized successful interaction, not verified
 mental intentions. Unresolved episode tails have target -1 and are not scored.
-Motion targets retain environment time: offsets 0..4, with non-moves masked.
+Motion targets are the next executed action (offset 0), with non-moves masked.
 """
 
 import hashlib
@@ -18,7 +18,7 @@ from intent_predictor.artifacts import text_sha256
 
 CARDINAL = {0, 1, 2, 3}
 LABEL_VERSION = "next-successful-interaction-v2-unknown-tail"
-MOTION_VERSION = "environment-offsets-0-to-4-direction-conditional"
+MOTION_VERSION = "environment-offsets-0-to-0-direction-conditional"
 
 
 def validate_episode(episode):

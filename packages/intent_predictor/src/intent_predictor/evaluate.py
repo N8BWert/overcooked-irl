@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from intent_predictor import TASKS, IntentNet
+from intent_predictor import HORIZON, MOVES, TASKS, IntentNet
 from intent_predictor.artifacts import text_sha256
 from intent_predictor.protocol import partition, stack, write_json
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION, collect
@@ -29,6 +29,10 @@ def main():
         map_location="cpu",
         weights_only=True,
     )
+    if saved.get("horizon") != HORIZON or tuple(saved.get("moves", ())) != MOVES:
+        raise ValueError(
+            "Expected a one-step direction checkpoint; retrain with the current code"
+        )
     manifest_path = args.experiment / "splits.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if saved["split_manifest_sha256"] != text_sha256(manifest_path.read_bytes()):
