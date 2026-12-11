@@ -1099,6 +1099,7 @@ version = "0.1.0"
 source = { editable = "packages/ha2" }
 dependencies = [
     { name = "common" },
+    { name = "fcp" },
     { name = "pygame-ce" },
     { name = "sb3-contrib" },
     { name = "stable-baselines3" },
@@ -1107,6 +1108,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "common", editable = "packages/common" },
+    { name = "fcp", editable = "packages/fcp" },
     { name = "pygame-ce", specifier = ">=2.5.8" },
     { name = "sb3-contrib", specifier = "==2.9.2" },
     { name = "stable-baselines3", specifier = "==2.9.2" },

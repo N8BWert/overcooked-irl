@@ -43,6 +43,36 @@ train-ha2-fcp-agent-pool n:
             --evaluate-checkpoints
     done
 
+    # Parse the evaluation results and save them to a JSON file
+    uv run select-checkpoints \
+        --base-dir "ha2/fcp/pool" \
+        -n {{n}} \
+        --checkpoint-every 20000 \
+        --total-updates 400000 \
+        --output "fcp_training_checkpoints.json"
+    
+    # Train the FCP agent worker
+    uv run ha2 train --stage worker \
+        --menu menu1 \
+        --games 8 \
+        --steps 400000 \
+        --checkpoint-every 20000 \
+        --seed $(( 3 * ({{n}} + 1) )) \
+        --output "ha2/fcp"
+    
+    # Train the FCP agent manager
+    uv run ha2 train --stage manager \
+        --menu menu1 \
+        --games 8 \
+        --steps 400000 \
+        --checkpoint-every 20000 \
+        --seed $(( 3 * ({{n}} + 1) + 1 )) \
+        --entropy-coef 0.02 \
+        --order-mask \
+        --order-shaping 2 \
+        --output "ha2/fcp" \
+        --fcp-pool ./fcp_training_checkpoints.json
+
 [arg('n', pattern='^-?\d+$')]
 train-fcp-agent-pool n:
     #!/usr/bin/env bash

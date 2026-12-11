@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from fcp.history import parse_history_file
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
 
@@ -23,6 +24,31 @@ def save_report(path, report):
         path = path.with_stem(f"{path.stem}_{time.time_ns()}")
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return path
+
+
+def load_fcp_pool(path):
+    entries = parse_history_file(str(path))
+    if not entries:
+        raise ValueError(f"FCP checkpoint pool is empty: {path}")
+    pool = []
+    for index, entry in enumerate(entries, start=1):
+        worker = Path(entry.worker_checkpoint).expanduser().resolve()
+        manager = Path(entry.manager_checkpoint).expanduser().resolve()
+        if not worker.is_file():
+            raise FileNotFoundError(
+                f"FCP pool entry {index} worker checkpoint does not exist: {worker}"
+            )
+        if not manager.is_file():
+            raise FileNotFoundError(
+                f"FCP pool entry {index} manager checkpoint does not exist: {manager}"
+            )
+        pool.append(
+            {
+                "worker_checkpoint": str(worker),
+                "manager_checkpoint": str(manager),
+            }
+        )
+    return pool
 
 
 def manager_checkpoints(output):
@@ -64,7 +90,16 @@ def train(args):
         raise ValueError("--checkpoint-eval-episodes must be a positive number.")
     if args.evaluate_checkpoints and args.stage != "manager":
         raise ValueError("--evaluate-checkpoints is only available for manager training.")
+    if args.fcp_pool and args.stage != "manager":
+        raise ValueError("--fcp-pool is only available for manager training.")
 
+    fcp_pool_path = (
+        Path(args.fcp_pool).expanduser().resolve() if args.fcp_pool else None
+    )
+    fcp_pool = load_fcp_pool(fcp_pool_path) if fcp_pool_path else None
+    fcp_pool_metadata = (
+        {"file": str(fcp_pool_path), "entries": fcp_pool} if fcp_pool else None
+    )
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     config_path = output / "config.json"
@@ -84,6 +119,10 @@ def train(args):
                 "This temporal experiment requires its archived implementation."
             )
         if args.resume:
+            if previous.get("fcp_pool") != fcp_pool_metadata:
+                raise ValueError(
+                    "The FCP pool differs from the saved training configuration."
+                )
             order_mask = previous.get("order_action_mask", False)
             order_shaping = previous.get("order_shaping", False)
             gamma = previous.get("gamma", 0.99)
@@ -114,6 +153,7 @@ def train(args):
         "gamma": gamma,
         "reward_scale": reward_scale,
         "order_shaping": order_shaping,
+        "fcp_pool": fcp_pool,
     }
     worker_path = (
         str((output / "worker.zip").resolve()) if args.stage == "manager" else None
@@ -178,7 +218,8 @@ def train(args):
             "environment": specification,
             "parallel_games": args.games,
             "shared_parameters": True,
-            "fcp": False,
+            "fcp": fcp_pool is not None,
+            "fcp_pool": fcp_pool_metadata,
             "cogrid_version": importlib.metadata.version("cogrid"),
             "gamma": model.gamma,
             "entropy_coefficient": model.ent_coef,
@@ -203,7 +244,12 @@ def train(args):
             json.dumps(metadata, indent=2), encoding="utf-8"
         )
         print(
-            f"Training {args.stage}: {args.steps} agent transitions, shared-policy self-play.",
+            f"Training {args.stage}: {args.steps} agent transitions, "
+            + (
+                "against a randomly sampled FCP partner."
+                if fcp_pool
+                else "shared-policy self-play."
+            ),
             flush=True,
         )
         if args.stage == "manager" and not args.resume:
@@ -434,6 +480,10 @@ def main():
     parser.add_argument("--output", default="checkpoints/ha2-menu20")
     parser.add_argument("--steps", type=int, default=100000)
     parser.add_argument(
+        "--fcp-pool",
+        help="JSON file of FCP HistoryEntry checkpoints for manager co-play training",
+    )
+    parser.add_argument(
         "--checkpoint-every",
         type=int,
         default=200000,
@@ -498,6 +548,8 @@ def main():
     if args.command == "train":
         train(args)
     else:
+        if args.fcp_pool:
+            parser.error("--fcp-pool is only available with manager training.")
         evaluate(args)
 
 

@@ -5,6 +5,7 @@ description = "Hierarchical self-play on CoGrid Overcooked"
 requires-python = ">=3.12"
 dependencies = [
     "common",
+    "fcp",
     "stable-baselines3==2.9.2",
     "sb3-contrib==2.9.2",
     "pygame-ce>=2.5.8"

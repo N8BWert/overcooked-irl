@@ -1,8 +1,9 @@
 # HA2 self-play
 
 Both players share a learned Manager and Worker using global state. This is a
-CoGrid adaptation with active-order action masks, without human data or FCP.
-The Manager chooses a task every game step; the Worker chooses primitive actions.
+CoGrid adaptation with active-order action masks. The Manager chooses a task every
+game step; the Worker chooses primitive actions. Manager training can also use
+frozen partners from an FCP checkpoint pool.
 
 ## Run
 
@@ -31,12 +32,19 @@ Use a new output directory. These budgets do not guarantee convergence:
 ```powershell
 .\.venv\Scripts\ha2.exe train --stage worker --menu menu1 --games 8 --steps 400000 --seed 81 --output checkpoints/new_menu20
 .\.venv\Scripts\ha2.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20
+.\.venv\Scripts\ha2.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20 --fcp-pool fcp_training_checkpoints.json
 .\.venv\Scripts\ha2.exe evaluate --output checkpoints/new_menu20 --episodes 20 --seed 40000
 .\.venv\Scripts\ha2.exe evaluate --output checkpoints/new_menu20 --episodes 20 --seed 40000 --evaluate-checkpoints
 ```
 
 The Worker practices subtasks, then remains frozen. The Manager trains from normal
-empty-kitchen starts. Budgets count agent transitions: two per game step.
+empty-kitchen starts. By default, both players use the learning policy. Pass
+`--fcp-pool fcp_training_checkpoints.json` to instead train against frozen partners
+sampled uniformly from the `HistoryEntry` list; a new partner is selected for each
+episode, and each partner uses its paired Worker and Manager checkpoints. Only the
+learning Manager's actions contribute PPO samples. Checkpoint paths in the JSON are
+resolved relative to the current working directory. Budgets count agent transitions:
+two per game step in self-play and one per game step with an FCP partner.
 Numbered worker and manager snapshots are saved every 200,000 transitions by
 default. Set `--checkpoint-every N` to change the interval (for example,
 `--checkpoint-every 50000`). On resume, the interval starts from the loaded
