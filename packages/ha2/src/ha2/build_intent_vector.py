@@ -1,11 +1,14 @@
 """Partner task and next-action vector appended to the manager observation."""
 
+import json
 from pathlib import Path
 
 import numpy as np
 import torch
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
+
+from ha2.world import check_task_definition
 
 HORIZON = 1
 
@@ -34,11 +37,14 @@ def open_task_models(settings):
     kind = settings["intent_source"]
     if kind == "ground-truth":
         root = Path(settings["intent_baseline"])
+        config = json.loads((root / "config.json").read_text(encoding="utf-8"))
+        check_task_definition(config)
         manager = MaskablePPO.load(root / "manager", device="cpu")
         worker = PPO.load(root / "worker", device="cpu")
         return manager, worker, None
     if kind == "intent":
-        from intent_predictor import IntentNet
+        from intent_predictor import TASKS, IntentNet
+        from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 
         saved = torch.load(
             Path(settings["intent_path"]), map_location="cpu", weights_only=True
@@ -46,6 +52,15 @@ def open_task_models(settings):
         if saved.get("horizon") != HORIZON:
             raise ValueError(
                 "Expected a one-step IntentNet checkpoint; retrain with the current code"
+            )
+        if (
+            tuple(saved.get("tasks", ())) != TASKS
+            or saved.get("label_version") != LABEL_VERSION
+            or saved.get("motion_version") != MOTION_VERSION
+        ):
+            raise ValueError(
+                "IntentNet checkpoint uses a different task or label definition; "
+                "retrain with the current item-priority rules"
             )
         net = IntentNet(
             trunk=saved.get("trunk", "ha2"), shared=saved.get("shared", True)

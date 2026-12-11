@@ -15,7 +15,7 @@ from stable_baselines3 import PPO
 from ha2.evaluation import OrderAudit
 from ha2.parallel import ParallelSelfPlay
 from ha2.training import Progress, SelfPlay
-from ha2.world import World
+from ha2.world import World, check_task_definition
 
 
 def save_report(path, report):
@@ -40,6 +40,7 @@ def train(args):
     reward_scale = 0.05 if args.stage == "manager" else 1.0
     if config_path.exists() and (args.resume or args.stage == "manager"):
         previous = json.loads(config_path.read_text(encoding="utf-8"))
+        check_task_definition(previous)
         if previous.get("action_repeat", 1) != 1:
             raise ValueError(
                 "This temporal experiment requires its archived implementation."
@@ -132,7 +133,7 @@ def train(args):
             "manager_reward_scale": reward_scale,
             "order_shaping": order_shaping,
             "worker_inference": "sampled",
-            "task_rules": "plate demand; fallback wait"
+            "task_rules": "item-priority pickups; counter soup only; plate demand; fallback wait"
             + (
                 "; active-order compatibility and duplicate-delivery reservation"
                 if order_mask

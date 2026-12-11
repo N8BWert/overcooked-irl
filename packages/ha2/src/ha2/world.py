@@ -15,9 +15,20 @@ from cogrid.envs.overcooked.v2_objects import OPEN_POT_RECIPES
 from layouts import read_layout_file, read_menu_file, register_layouts
 
 INGREDIENTS = ("onion", "tomato", "broccoli", "mushroom")
+TASK_DEFINITION_VERSION = "item-priority-counter-soup-v1"
 MOVES = np.array([[-1, 0], [1, 0], [0, -1], [0, 1]])
 DIRECTIONS = np.array([[0, 1], [1, 0], [0, -1], [-1, 0]])
 ACTION_DIR = (3, 1, 2, 0)
+
+
+def check_task_definition(config):
+    """Reject old task meanings even when policy output dimensions still match."""
+    saved = (config.get("environment") or {}).get("task_definition_version")
+    if saved != TASK_DEFINITION_VERSION:
+        raise ValueError(
+            "Checkpoint uses a different task definition; use its original code "
+            "or train a new model with the current item-priority rules."
+        )
 
 
 def per_state(method):
@@ -97,6 +108,7 @@ class World:
     def specification(self):
         """Save the actual environment, not just a mutable menu filename."""
         return {
+            "task_definition_version": TASK_DEFINITION_VERSION,
             "layout": read_layout_file(self.layout),
             "orders": self.env.config["orders"],
             "horizon": self.env.config["max_steps"],
@@ -114,23 +126,18 @@ class World:
         }
 
     def check_specification(self, config):
-        saved = config.get("environment")
-        if saved is None:
-            print(
-                "Legacy checkpoint has no environment snapshot; results use the current environment."
+        check_task_definition(config)
+        saved = dict(config["environment"])
+        current = self.specification()
+        # Accept older Windows hashes while keeping source checks portable.
+        source = Path(layouts.__file__).read_bytes().replace(b"\r\n", b"\n")
+        windows_hash = hashlib.sha256(source.replace(b"\n", b"\r\n")).hexdigest()
+        if saved.get("layouts_sha256") == windows_hash:
+            saved["layouts_sha256"] = current["layouts_sha256"]
+        if saved != current:
+            raise ValueError(
+                "Environment differs from the checkpoint; use its saved environment or a new training directory."
             )
-        else:
-            saved = dict(saved)
-            current = self.specification()
-            # Accept older Windows hashes while keeping source checks portable.
-            source = Path(layouts.__file__).read_bytes().replace(b"\r\n", b"\n")
-            windows_hash = hashlib.sha256(source.replace(b"\n", b"\r\n")).hexdigest()
-            if saved.get("layouts_sha256") == windows_hash:
-                saved["layouts_sha256"] = current["layouts_sha256"]
-            if saved != current:
-                raise ValueError(
-                    "Environment differs from the checkpoint; use its saved environment or a new training directory."
-                )
 
     @property
     def state(self):
@@ -250,7 +257,8 @@ class World:
         elif task == self.wait - 2 and held != -1:
             return self.locations(counter & (osm == 0))
         elif task == self.wait - 1 and held == -1:
-            positions = self.locations(counter & (osm != 0))
+            # Ingredients and plates belong exclusively to their item-specific tasks.
+            positions = self.locations(counter & np.isin(osm, self.recipe_ids))
             if self.order_mask:
                 positions = [p for p in positions if self.useful_item(int(osm[p]))]
             return positions

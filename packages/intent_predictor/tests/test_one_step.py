@@ -15,6 +15,7 @@ from ha2.build_intent_vector import (
 )
 from intent_predictor import HORIZON, MOVES, OBSERVATION, TASKS, IntentNet, suffix_width
 from intent_predictor.evaluate import main as evaluate_checkpoint
+from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 from intent_predictor.train_intent import evaluate
 
 
@@ -73,7 +74,16 @@ class OneStepTests(unittest.TestCase):
         net = IntentNet()
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "intent.pt"
-            torch.save({"state_dict": net.state_dict(), "horizon": 1}, path)
+            torch.save(
+                {
+                    "state_dict": net.state_dict(),
+                    "horizon": 1,
+                    "tasks": TASKS,
+                    "label_version": LABEL_VERSION,
+                    "motion_version": MOTION_VERSION,
+                },
+                path,
+            )
             _, _, restored = open_task_models(
                 {"intent_source": "intent", "intent_path": path}
             )

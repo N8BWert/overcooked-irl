@@ -17,7 +17,7 @@ from intent_predictor import HORIZON, OBSERVATION, TASKS
 from intent_predictor.artifacts import text_sha256
 
 CARDINAL = {0, 1, 2, 3}
-LABEL_VERSION = "next-successful-interaction-v2-unknown-tail"
+LABEL_VERSION = "next-successful-interaction-v4-item-priority"
 MOTION_VERSION = "environment-offsets-0-to-0-direction-conditional"
 
 
@@ -101,15 +101,14 @@ def _task(world, held, after, face, terrain):
     pot = pots.index(face) if face in pots else None
     if held == -1 and after in names:
         name = names[after]
-        if terrain in (world.ids[name], world.ids[f"{name}_stack"]):
+        if terrain in (world.ids[name], world.ids[f"{name}_stack"], counter):
             return f"get_{name}"
-        if terrain == counter:
-            return "get_from_counter"
-    if held == -1 and after == plate:
-        if terrain in (plate, world.ids["plate_stack"]):
-            return "get_plate"
-        if terrain == counter:
-            return "get_from_counter"
+    if (
+        held == -1
+        and after == plate
+        and terrain in (plate, world.ids["plate_stack"], counter)
+    ):
+        return "get_plate"
     if held == -1 and after in recipes and terrain == counter:
         return "get_from_counter"
     if held in names and after == -1 and pot is not None:

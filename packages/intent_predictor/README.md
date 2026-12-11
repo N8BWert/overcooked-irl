@@ -1,7 +1,8 @@
 # Supervised IntentNet
 
-The completed three-seed one-step baseline and reviewable statistics are in the
-[experiment results](../../experiments/intent_net_supervised/README.md).
+The checked-in [experiment results](../../experiments/intent_net_supervised/README.md)
+predate the current item-priority task definition. They are historical results,
+not an evaluation of the rules below.
 
 This package trains and evaluates Joe's single-frame intent predictor on the
 existing two-human gameplay recordings. It does not train a cooperative RL agent
@@ -12,14 +13,20 @@ or test whether intent information improves cooperation.
 The input is a 254-dimensional structured manager observation before the current
 action. The default network has two 128-unit ReLU layers and separate task and
 motion heads. Motion has one four-direction output; the combined intent vector
-has 21 values (17 task probabilities and 4 direction probabilities). No observation history is used. The class order remains the
-17-task HA2 vocabulary.
+has 21 values (17 task probabilities and 4 direction probabilities). No observation
+history is used. The class order remains the
+17-task vocabulary of this project's CoGrid adaptation of HA2.
 
-The task heuristic retains the original successful-interaction rules. At each
-time step it assigns the next recognized successful subtask, using inventory
-changes and the interaction location. It includes that successful interaction's
-time step. These are weak supervision targets, not independently verified human
-intentions. Changed plans, failed interactions and long gaps remain sources of
+The task heuristic assigns the next recognized successful subtask, using
+inventory changes and the interaction location. Pickup labels prioritize the
+item: ingredients use `get_onion`, `get_tomato`, `get_broccoli` or `get_mushroom`,
+and plates use `get_plate`, including pickups from counters. `get_from_counter`
+only means picking up a finished soup from a counter. This environment has no
+portable unfinished soup; partially filled pots are not counter objects.
+These meanings also define the Manager's task targets, so a counter pickup
+cannot satisfy both an item-specific task and `get_from_counter`. Each segment
+includes the successful interaction's time step. These are weak supervision
+targets, not independently verified human intentions. Changed plans, failed interactions and long gaps remain sources of
 label ambiguity. Data from the future is used only to construct targets, never
 as model input.
 
@@ -27,6 +34,16 @@ After the last recognized event, task labels are `-1` (unknown), excluded from
 task loss and metrics. The old code called these tails `wait`, even when a player
 was trying to complete an unfinished task. The output vocabulary still includes
 `wait` for compatibility, but this dataset supplies no verified wait examples.
+The current recordings also contain no counter-to-hand soup pickups, so the
+item-priority rules leave `get_from_counter` without positive examples. Counts
+before and after the change are in
+[`intent_label_frequency.json`](../../experiments/intent_label_frequency.json).
+
+The label version is `next-successful-interaction-v4-item-priority`. Recompute
+observations as well as labels: Manager target distances and masks also changed.
+Old split manifests, IntentNet weights and Manager checkpoints must not be used
+as current-rule models just because their dimensions match; loading checks reject
+incompatible task definitions. Use a new output directory for training.
 
 Motion predicts the **next action from the current observation** (`s_t -> a_t`),
 which is environment offset **0** in the recorded trace. It does not skip the
@@ -42,12 +59,12 @@ From the repository root, using Python 3.12 and the locked workspace dependencie
 
 ```powershell
 uv sync --locked --all-packages
-uv run --package intent-predictor python -m intent_predictor.train_intent --data trajectories --output experiments/intent_net_supervised --seeds 0 1 2 --split-seed 42 --epochs 100 --patience 15
+uv run --package intent-predictor python -m intent_predictor.train_intent --data trajectories --output experiments/intent_net_item_priority --seeds 0 1 2 --split-seed 42 --epochs 100 --patience 15
 ```
 
 The output directory must be empty. Use a new directory for another run; existing
 results are never overwritten. To reuse the exact split, pass
-`--split-manifest experiments/intent_net_supervised/splits.json` and a new output
+`--split-manifest experiments/intent_net_item_priority/splits.json` and a new output
 directory. The manifest checks source hashes, label versions and membership.
 Text hashes normalize CRLF to LF so Git line-ending conversion does not invalidate
 the dataset or checkpoint manifest; substantive content changes still fail checks.
@@ -68,7 +85,8 @@ restored. All requested seeds are reported; test scores do not select a seed.
 Primary macro-F1 averages classes with positive target support in the evaluated
 partition. The report also includes all-17-class macro-F1, per-class support,
 precision, recall, F1, balanced accuracy and the full confusion matrix. This
-prevents absent classes, particularly `wait`, from being presented as tested.
+prevents absent classes, including `wait` and `get_from_counter`, from being
+presented as tested.
 The majority-class baseline is fitted using training labels only.
 
 ## Saved artifacts
@@ -90,14 +108,14 @@ is much smaller than the number of labeled frames.
 Reload a saved checkpoint and evaluate without training:
 
 ```powershell
-uv run --package intent-predictor python -m intent_predictor.evaluate --experiment experiments/intent_net_supervised --data trajectories --seed 0 --split test
+uv run --package intent-predictor python -m intent_predictor.evaluate --experiment experiments/intent_net_item_priority --data trajectories --seed 0 --split test
 ```
 
 Optional figures require Matplotlib (the plotting helper is separate from
 training and adds no training dependency):
 
 ```powershell
-python -m intent_predictor.plot_results experiments/intent_net_supervised
+python -m intent_predictor.plot_results experiments/intent_net_item_priority
 ```
 
 ## Checks
@@ -108,7 +126,9 @@ uv run --package intent-predictor python -m unittest discover -s packages/intent
 
 Tests cover disjoint/repeatable session splits, repeated seeds, changed data,
 malformed trajectories, event-boundary labels, unknown tails, time-aligned
-motion targets and classification metrics. Dataset preparation additionally
+motion targets and classification metrics. Real environment transitions verify
+that ingredient/plate pickups and all 20 counter soups have one matching Manager
+task and heuristic label. Dataset preparation additionally
 replays every joint action and checks recorded positions before each step.
 Inventory and order states are reconstructed; their original snapshots were
 not saved and cannot be independently checked.
