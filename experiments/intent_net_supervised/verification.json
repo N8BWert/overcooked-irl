@@ -1,0 +1,38 @@
+{
+  "method": "Replayed LF source files read from Git blobs on the same Windows runtime; validated portable data/split/class/target metadata; loaded each checkpoint with weights_only=True and exactly matched all test metrics. No weights were updated during verification.",
+  "line_endings": {
+    "training_data": "CRLF",
+    "verification_data": "LF",
+    "manifest_lf_and_crlf_hashes_match": true
+  },
+  "portability_rerun": "The same split, hyperparameters and training seeds produced exactly the same model tensors and metrics before and after the text-hash fix. This is a reproducibility rerun, not an additional independent experiment.",
+  "dataset_sha256": "f1ddf622446a5133247df15627bd8823a748affe868bf899f978578a3d496bde",
+  "split_manifest_sha256": "2eba529327779b62cc561879bd032f6b42f5aa5e7e047a5fc91846adf8031d71",
+  "unit_tests_passed": 12,
+  "checks": [
+    {
+      "seed": 0,
+      "checkpoint_sha256": "6b5d5e7a2b911707909f0b02279b211f93e28aec4eeb7634218ef683c9de3f61",
+      "test_metrics_exact_match": true,
+      "retrained_weights_exact_match_before_portability_fix": true,
+      "test_accuracy": 0.4707865168539326,
+      "test_macro_f1": 0.5169727264085551
+    },
+    {
+      "seed": 1,
+      "checkpoint_sha256": "dce4a1be338762257302229c95dcc9289455eefaa27d4f58fecb51b2e27fecc4",
+      "test_metrics_exact_match": true,
+      "retrained_weights_exact_match_before_portability_fix": true,
+      "test_accuracy": 0.46685393258426966,
+      "test_macro_f1": 0.5192012430119818
+    },
+    {
+      "seed": 2,
+      "checkpoint_sha256": "9dc60814e75d0139ac651ccd9ef7b12bfcd3e77681b291fa50b645d05bb94124",
+      "test_metrics_exact_match": true,
+      "retrained_weights_exact_match_before_portability_fix": true,
+      "test_accuracy": 0.4396067415730337,
+      "test_macro_f1": 0.4735710901613914
+    }
+  ]
+}
