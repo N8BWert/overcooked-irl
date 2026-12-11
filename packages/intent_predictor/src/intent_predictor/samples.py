@@ -1,5 +1,11 @@
-"""Recorded human games as intent-training rows."""
+"""Replay recorded human games and construct weakly supervised targets.
 
+Task labels describe the next recognized successful interaction, not verified
+mental intentions. Unresolved episode tails have target -1 and are not scored.
+Motion targets retain environment time: offsets 0..4, with non-moves masked.
+"""
+
+import hashlib
 import json
 from pathlib import Path
 
@@ -7,27 +13,77 @@ import numpy as np
 from cogrid.envs import registry
 from ha2.world import DIRECTIONS, INGREDIENTS, World
 
-from intent_predictor import HORIZON, TASKS
+from intent_predictor import HORIZON, OBSERVATION, TASKS
 
 CARDINAL = {0, 1, 2, 3}
+LABEL_VERSION = "next-successful-interaction-v2-unknown-tail"
+MOTION_VERSION = "environment-offsets-0-to-4-direction-conditional"
+
+
+def validate_episode(episode):
+    """Reject malformed traces instead of silently truncating with zip()."""
+    for key in ("seed", "layout", "menu", "p1", "p2"):
+        if key not in episode:
+            raise ValueError(f"Episode is missing {key}")
+    if not episode["p1"] or len(episode["p1"]) != len(episode["p2"]):
+        raise ValueError("Player traces must be nonempty and have equal lengths")
+    for player in ("p1", "p2"):
+        for index, frame in enumerate(episode[player]):
+            position = frame.get("position", [])
+            if len(position) != 2 or any(type(x) is not int for x in position):
+                raise ValueError(f"Invalid position at {player} step {index}")
+            action = frame.get("action")
+            if type(action) is not int or action not in range(7):
+                raise ValueError(f"Invalid action at {player} step {index}")
 
 
 def collect(directory):
     files = sorted(Path(directory).glob("gameplay-*.json"))
     if not files:
         raise FileNotFoundError(f"No gameplay-*.json files in {directory}")
-    worlds, people = {}, []
-    for path in files:
-        for episode in json.loads(path.read_text(encoding="utf-8"))["episodes"]:
-            key = (episode["layout"], episode["menu"])
-            if key not in worlds:
-                worlds[key] = _world(*key)
-            people.extend(_episode(worlds[key], episode))
+    worlds, people, seen = {}, [], set()
+    try:
+        for path in files:
+            raw = path.read_bytes()
+            source_hash = hashlib.sha256(raw).hexdigest()
+            episodes = json.loads(raw)["episodes"]
+            if not episodes:
+                raise ValueError(f"No episodes in {path}")
+            for index, episode in enumerate(episodes):
+                validate_episode(episode)
+                digest = hashlib.sha256(
+                    json.dumps(episode, sort_keys=True, separators=(",", ":")).encode()
+                ).hexdigest()
+                if digest in seen:
+                    raise ValueError(f"Duplicate episode in {path}, episode {index}")
+                seen.add(digest)
+                key = (episode["layout"], episode["menu"])
+                if key not in worlds:
+                    worlds[key] = _world(*key)
+                traces = _episode(worlds[key], episode)
+                for trace in traces:
+                    trace.update(
+                        source_file=path.name,
+                        source_sha256=source_hash,
+                        episode_id=f"{path.name}:{index}",
+                        episode_sha256=digest,
+                        layout=episode["layout"],
+                        menu=episode["menu"],
+                    )
+                people.extend(traces)
+                print(
+                    f"Replayed {path.name}:{index}: {len(episode['p1'])} joint steps",
+                    flush=True,
+                )
+    finally:
+        for world in worlds.values():
+            world.env.close()
     return people
 
 
 def _world(layout, menu):
     world = World(layout, menu, feature_version=3)
+    world.env.close()
     world.env = registry.make(f"OvercookedV2-{layout}-{menu}")
     world.reset(seed=0)
     world.pots = world.extra("open_pot_positions").copy()
@@ -68,23 +124,41 @@ def _task(world, held, after, face, terrain):
 
 def _facing(world, agent):
     position = np.asarray(world.state.agent_pos[agent])
-    face = tuple(int(value) for value in position + DIRECTIONS[int(world.state.agent_dir[agent])])
+    face = tuple(
+        int(value) for value in position + DIRECTIONS[int(world.state.agent_dir[agent])]
+    )
     height, width = world.state.object_type_map.shape
     inside = 0 <= face[0] < height and 0 <= face[1] < width
     return face, int(world.state.object_type_map[face]) if inside else -1
 
 
 def _moves(actions, start):
-    chosen = [int(action) for action in actions[start:] if int(action) in CARDINAL][:HORIZON]
+    chosen = [
+        int(a) if int(a) in CARDINAL else -1 for a in actions[start : start + HORIZON]
+    ]
     return chosen + [-1] * (HORIZON - len(chosen))
 
 
+def _task_labels(length, events):
+    tasks = np.full(length, -1, dtype=np.int64)
+    deadlines = np.full(length, -1, dtype=np.int64)
+    start = 0
+    for index, task in events:
+        tasks[start : index + 1] = task
+        deadlines[start : index + 1] = index
+        start = index + 1
+    return tasks, deadlines
+
+
 def _episode(world, episode):
+    validate_episode(episode)
     world.reset(seed=int(episode["seed"]))
     frames = [[], []]
     for index, pair in enumerate(zip(episode["p1"], episode["p2"])):
         for agent in range(2):
-            if not np.array_equal(world.state.agent_pos[agent], pair[agent]["position"]):
+            if not np.array_equal(
+                world.state.agent_pos[agent], pair[agent]["position"]
+            ):
                 raise RuntimeError(
                     f"Seed {episode['seed']} diverges at step {index} for chef {agent}"
                 )
@@ -101,31 +175,34 @@ def _episode(world, episode):
         world.step([pair[0]["action"], pair[1]["action"]])
         for agent in range(2):
             frames[agent][-1]["after"] = int(world.state.agent_inv[agent, 0])
-    people, wait = [], TASKS.index("wait")
+    people = []
     for agent, trace in enumerate(frames):
         actions = [frame["action"] for frame in trace]
         events = []
         for index, frame in enumerate(trace):
             if frame["action"] != 4:
                 continue
-            name = _task(world, frame["held"], frame["after"], frame["face"], frame["terrain"])
+            name = _task(
+                world, frame["held"], frame["after"], frame["face"], frame["terrain"]
+            )
             if name is not None:
                 events.append((index, TASKS.index(name)))
-        tasks = np.full(len(trace), wait, dtype=np.int64)
-        cursor = 0
-        for index in range(len(trace)):
-            while cursor < len(events) and events[cursor][0] < index:
-                cursor += 1
-            if cursor < len(events):
-                tasks[index] = events[cursor][1]
+        tasks, deadlines = _task_labels(len(trace), events)
+        observations = np.stack([frame["obs"] for frame in trace]).astype(np.float32)
+        if (
+            observations.shape != (len(trace), OBSERVATION)
+            or not np.isfinite(observations).all()
+        ):
+            raise ValueError("Unexpected observation shape or nonfinite observation")
         people.append(
             {
                 "seed": int(episode["seed"]),
                 "agent": agent,
-                "obs": np.stack([frame["obs"] for frame in trace]).astype(np.float32),
+                "obs": observations,
                 "task": tasks,
+                "event_step": deadlines,
                 "motion": np.asarray(
-                    [_moves(actions, index) for index in range(len(trace))], dtype=np.int64
+                    [_moves(actions, i) for i in range(len(trace))], dtype=np.int64
                 ),
                 "events": np.asarray([task for _, task in events], dtype=np.int64),
             }
