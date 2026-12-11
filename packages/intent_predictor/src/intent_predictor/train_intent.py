@@ -13,7 +13,15 @@ import numpy as np
 import torch
 from torch import nn
 
-from intent_predictor import HORIZON, MOVES, OBSERVATION, TASKS, TRUNKS, IntentNet
+from intent_predictor import (
+    HORIZON,
+    MOVES,
+    OBSERVATION,
+    OBSERVATION_VERSION,
+    TASKS,
+    TRUNKS,
+    IntentNet,
+)
 from intent_predictor.artifacts import text_sha256
 from intent_predictor.protocol import (
     classification,
@@ -272,6 +280,7 @@ def run_seed(args, seed, groups, manifest):
         "trunk": args.trunk,
         "shared": True,
         "observation": OBSERVATION,
+        "observation_version": OBSERVATION_VERSION,
         "source": "human",
         "seed": seed,
         "epoch": best_epoch,
@@ -343,6 +352,8 @@ def main(argv=None):
             "splits": {name: describe(group) for name, group in groups.items()},
             "limitations": [
                 "Heuristic targets are not independently verified human intentions.",
+                "IntentNet labels prioritize items; Manager tasks retain original overlapping counter targets.",
+                "Plan changes and unrecognized floor placements can affect next-event segment labels.",
                 "Replay validates recorded positions, not unavailable original inventory/order snapshots.",
                 "No participant IDs are available; sessions are not distinct participants.",
                 "Unknown episode tails are excluded; there is no verified wait target.",
@@ -360,6 +371,7 @@ def main(argv=None):
             "provenance": provenance(),
             "selection": "validation macro-F1; test evaluated after selection only",
             "device": "cpu",
+            "observation_version": OBSERVATION_VERSION,
             "label_version": LABEL_VERSION,
             "motion_version": MOTION_VERSION,
         },

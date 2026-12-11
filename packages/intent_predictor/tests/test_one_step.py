@@ -13,7 +13,15 @@ from ha2.build_intent_vector import (
     build_intent_vector,
     open_task_models,
 )
-from intent_predictor import HORIZON, MOVES, OBSERVATION, TASKS, IntentNet, suffix_width
+from intent_predictor import (
+    HORIZON,
+    MOVES,
+    OBSERVATION,
+    OBSERVATION_VERSION,
+    TASKS,
+    IntentNet,
+    suffix_width,
+)
 from intent_predictor.evaluate import main as evaluate_checkpoint
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 from intent_predictor.train_intent import evaluate
@@ -81,6 +89,7 @@ class OneStepTests(unittest.TestCase):
                     "tasks": TASKS,
                     "label_version": LABEL_VERSION,
                     "motion_version": MOTION_VERSION,
+                    "observation_version": OBSERVATION_VERSION,
                 },
                 path,
             )
@@ -90,6 +99,30 @@ class OneStepTests(unittest.TestCase):
         observations = torch.randn(2, OBSERVATION)
         for before, after in zip(net(observations), restored(observations)):
             torch.testing.assert_close(before, after, rtol=0, atol=0)
+
+    def test_changed_manager_features_require_a_matching_input_version(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "seed_0").mkdir()
+            path = root / "seed_0" / "intent.pt"
+            torch.save(
+                {
+                    "horizon": 1,
+                    "moves": MOVES,
+                    "tasks": TASKS,
+                    "label_version": LABEL_VERSION,
+                    "motion_version": MOTION_VERSION,
+                    "state_dict": {},
+                },
+                path,
+            )
+            with self.assertRaisesRegex(ValueError, "observation definition"):
+                open_task_models({"intent_source": "intent", "intent_path": path})
+            with (
+                patch("sys.argv", ["evaluate", "--experiment", str(root)]),
+                self.assertRaisesRegex(ValueError, "observation definition"),
+            ):
+                evaluate_checkpoint()
 
     def test_old_checkpoint_is_rejected_by_evaluation_and_consumer(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -77,6 +77,13 @@ class SplitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Dataset differs"):
             partition(people, manifest)
 
+    def test_split_manifest_records_the_input_definition(self):
+        people = example_people()
+        manifest = make_split(people)
+        manifest.pop("observation_version")
+        with self.assertRaisesRegex(ValueError, "Observation definition"):
+            partition(people, manifest)
+
     def test_manually_split_coplayers_are_rejected(self):
         people = example_people()
         manifest = make_split(people)

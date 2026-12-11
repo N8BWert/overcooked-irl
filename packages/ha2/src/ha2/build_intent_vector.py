@@ -1,14 +1,11 @@
 """Partner task and next-action vector appended to the manager observation."""
 
-import json
 from pathlib import Path
 
 import numpy as np
 import torch
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
-
-from ha2.world import check_task_definition
 
 HORIZON = 1
 
@@ -17,7 +14,9 @@ def build_intent_vector(world, manager=None, worker=None, intent=None):
     """Other chef's task probabilities and next-action directions, shape ``(2, 21)``.
 
     Pass ``manager`` and ``worker`` together, or ``intent`` alone. Each move is
-    the probability of up, down, left, and right.
+    the probability of up, down, left, and right. Manager outputs retain their
+    original counter semantics; IntentNet uses item-priority human labels. Their
+    class indices match, but their counter pickup meanings intentionally differ.
     """
     if intent is not None:
         if manager is not None or worker is not None:
@@ -37,13 +36,11 @@ def open_task_models(settings):
     kind = settings["intent_source"]
     if kind == "ground-truth":
         root = Path(settings["intent_baseline"])
-        config = json.loads((root / "config.json").read_text(encoding="utf-8"))
-        check_task_definition(config)
         manager = MaskablePPO.load(root / "manager", device="cpu")
         worker = PPO.load(root / "worker", device="cpu")
         return manager, worker, None
     if kind == "intent":
-        from intent_predictor import TASKS, IntentNet
+        from intent_predictor import OBSERVATION_VERSION, TASKS, IntentNet
         from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 
         saved = torch.load(
@@ -61,6 +58,11 @@ def open_task_models(settings):
             raise ValueError(
                 "IntentNet checkpoint uses a different task or label definition; "
                 "retrain with the current item-priority rules"
+            )
+        if saved.get("observation_version") != OBSERVATION_VERSION:
+            raise ValueError(
+                "IntentNet checkpoint uses a different observation definition; "
+                "retrain with the original Manager features"
             )
         net = IntentNet(
             trunk=saved.get("trunk", "ha2"), shared=saved.get("shared", True)

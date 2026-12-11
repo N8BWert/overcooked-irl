@@ -2,6 +2,8 @@
 
 Task labels describe the next recognized successful interaction, not verified
 mental intentions. Unresolved episode tails have target -1 and are not scored.
+Pickup labels prioritize the item even on counters. Manager task targets retain
+legacy meanings and are used only to construct the input observation.
 Motion targets are the next executed action (offset 0), with non-moves masked.
 """
 

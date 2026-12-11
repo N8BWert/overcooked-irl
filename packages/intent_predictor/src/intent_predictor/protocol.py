@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from intent_predictor import TASKS
+from intent_predictor import OBSERVATION_VERSION, TASKS
 from intent_predictor.artifacts import TEXT_HASH_VERSION
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 
@@ -88,6 +88,7 @@ def make_split(people, seed=42, validation_fraction=0.2, test_fraction=0.2):
         "split_seed": seed,
         "dataset_sha256": fingerprint(people),
         "label_version": LABEL_VERSION,
+        "observation_version": OBSERVATION_VERSION,
         "motion_version": MOTION_VERSION,
         "grouping": "source file plus shared layout/menu/seed",
         "groups": partitions,
@@ -108,6 +109,8 @@ def partition(people, manifest):
         or manifest["motion_version"] != MOTION_VERSION
     ):
         raise ValueError("Label definitions differ from the split manifest")
+    if manifest.get("observation_version") != OBSERVATION_VERSION:
+        raise ValueError("Observation definition differs from the split manifest")
     membership = {
         (m["episode_id"], m["agent"]): m["split"] for m in manifest["members"]
     }

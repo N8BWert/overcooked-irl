@@ -26,6 +26,7 @@ TASKS = (
 MOVES = ("up", "down", "left", "right")
 HORIZON = 1
 OBSERVATION = 254
+OBSERVATION_VERSION = "manager-v3-original-counter-targets-254"
 FEEDS = ("task", "motion", "both")
 TRUNKS = {"ha2": (128, 128), "small": (64, 64)}
 

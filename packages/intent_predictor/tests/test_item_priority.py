@@ -1,6 +1,5 @@
-"""Check exclusive task meanings using real CoGrid pickup transitions."""
+"""Check canonical intent labels while preserving legacy Manager semantics."""
 
-import json
 import tempfile
 import unittest
 from dataclasses import replace
@@ -10,8 +9,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 from ha2.build_intent_vector import open_task_models
-from ha2.world import INGREDIENTS, World, check_task_definition
-from intent_predictor import OBSERVATION, TASKS
+from ha2.world import INGREDIENTS, World
+from intent_predictor import OBSERVATION, OBSERVATION_VERSION, TASKS
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION, _task
 
 
@@ -66,9 +65,12 @@ class ItemPriorityTests(unittest.TestCase):
             for t, targets in enumerate(goals)
             if world.completed(0, t, before, targets, 4)
         ]
-        self.assertEqual(completed, [expected])
+        manager_expected = [expected]
+        if source == "counter" and name in (*INGREDIENTS, "plate"):
+            manager_expected.append("get_from_counter")
+        self.assertEqual(completed, manager_expected)
 
-    def test_items_have_one_task_for_counter_dispenser_and_loose_pickups(self):
+    def test_items_have_one_intent_label_despite_manager_counter_overlap(self):
         for name in (*INGREDIENTS, "plate"):
             for source in ("counter", "_stack", ""):
                 with self.subTest(item=name, source=source):
@@ -133,24 +135,21 @@ class ItemPriorityTests(unittest.TestCase):
         self.assertEqual(self.world.manager_obs(0).shape, (OBSERVATION,))
         self.world.check_specification({"environment": self.world.specification()})
 
-    def test_old_manager_definition_is_rejected_including_intent_source(self):
-        with self.assertRaisesRegex(ValueError, "task definition"):
-            check_task_definition({})
-        environment = self.world.specification()
-        environment.pop("task_definition_version")
-        with self.assertRaisesRegex(ValueError, "task definition"):
-            self.world.check_specification({"environment": environment})
-        with tempfile.TemporaryDirectory() as directory:
+    def test_legacy_manager_source_does_not_require_intent_label_semantics(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch("ha2.build_intent_vector.MaskablePPO.load") as manager_loader,
+            patch("ha2.build_intent_vector.PPO.load") as worker_loader,
+        ):
             root = Path(directory)
-            (root / "config.json").write_text(
-                json.dumps({"environment": environment}), encoding="utf-8"
+            manager, worker, intent = open_task_models(
+                {"intent_source": "ground-truth", "intent_baseline": root}
             )
-            with patch("ha2.build_intent_vector.MaskablePPO.load") as loader:
-                with self.assertRaisesRegex(ValueError, "task definition"):
-                    open_task_models(
-                        {"intent_source": "ground-truth", "intent_baseline": root}
-                    )
-                loader.assert_not_called()
+            manager_loader.assert_called_once_with(root / "manager", device="cpu")
+            worker_loader.assert_called_once_with(root / "worker", device="cpu")
+            self.assertIs(manager, manager_loader.return_value)
+            self.assertIs(worker, worker_loader.return_value)
+            self.assertIsNone(intent)
 
     def test_old_or_reordered_intent_labels_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -166,6 +165,7 @@ class ItemPriorityTests(unittest.TestCase):
                             "tasks": tasks,
                             "label_version": version,
                             "motion_version": MOTION_VERSION,
+                            "observation_version": OBSERVATION_VERSION,
                             "state_dict": {},
                         },
                         path,
