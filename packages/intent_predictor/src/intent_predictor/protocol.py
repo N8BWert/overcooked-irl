@@ -7,12 +7,15 @@ from pathlib import Path
 import numpy as np
 
 from intent_predictor import TASKS
+from intent_predictor.artifacts import TEXT_HASH_VERSION
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 
 
 def write_json(path, value):
     Path(path).write_text(
-        json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(value, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -80,7 +83,8 @@ def make_split(people, seed=42, validation_fraction=0.2, test_fraction=0.2):
         for p in people
     ]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "text_hash_version": TEXT_HASH_VERSION,
         "split_seed": seed,
         "dataset_sha256": fingerprint(people),
         "label_version": LABEL_VERSION,
@@ -92,6 +96,11 @@ def make_split(people, seed=42, validation_fraction=0.2, test_fraction=0.2):
 
 
 def partition(people, manifest):
+    if (
+        manifest.get("schema_version") != 2
+        or manifest.get("text_hash_version") != TEXT_HASH_VERSION
+    ):
+        raise ValueError("Unsupported split manifest hashing version")
     if manifest["dataset_sha256"] != fingerprint(people):
         raise ValueError("Dataset differs from the locked split manifest")
     if (

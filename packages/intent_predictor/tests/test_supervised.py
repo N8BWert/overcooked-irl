@@ -4,6 +4,7 @@ import unittest
 from copy import deepcopy
 
 import numpy as np
+from intent_predictor.artifacts import text_sha256
 from intent_predictor.protocol import classification, make_split, partition
 from intent_predictor.samples import _moves, _task_labels, validate_episode
 from intent_predictor.train_intent import class_weights, parse_args
@@ -25,6 +26,16 @@ def example_people(count=10):
         for i in range(count)
         for agent in (0, 1)
     ]
+
+
+class ArtifactTests(unittest.TestCase):
+    def test_git_line_endings_preserve_text_hash(self):
+        linux = b'{\n  "seed": 42\n}\n'
+        windows = linux.replace(b"\n", b"\r\n")
+        self.assertEqual(text_sha256(linux), text_sha256(windows))
+        self.assertNotEqual(
+            text_sha256(linux), text_sha256(linux.replace(b"42", b"43"))
+        )
 
 
 class SplitTests(unittest.TestCase):

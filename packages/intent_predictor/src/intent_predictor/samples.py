@@ -14,6 +14,7 @@ from cogrid.envs import registry
 from ha2.world import DIRECTIONS, INGREDIENTS, World
 
 from intent_predictor import HORIZON, OBSERVATION, TASKS
+from intent_predictor.artifacts import text_sha256
 
 CARDINAL = {0, 1, 2, 3}
 LABEL_VERSION = "next-successful-interaction-v2-unknown-tail"
@@ -45,7 +46,7 @@ def collect(directory):
     try:
         for path in files:
             raw = path.read_bytes()
-            source_hash = hashlib.sha256(raw).hexdigest()
+            source_hash = text_sha256(raw)
             episodes = json.loads(raw)["episodes"]
             if not episodes:
                 raise ValueError(f"No episodes in {path}")

@@ -1,5 +1,8 @@
 # Supervised IntentNet
 
+The completed three-seed baseline and reviewable statistics are in the
+[experiment results](../../experiments/intent_net_supervised/README.md).
+
 This package trains and evaluates Joe's single-frame intent predictor on the
 existing two-human gameplay recordings. It does not train a cooperative RL agent
 or test whether intent information improves cooperation.
@@ -42,6 +45,8 @@ The output directory must be empty. Use a new directory for another run; existin
 results are never overwritten. To reuse the exact split, pass
 `--split-manifest experiments/intent_net_supervised/splits.json` and a new output
 directory. The manifest checks source hashes, label versions and membership.
+Text hashes normalize CRLF to LF so Git line-ending conversion does not invalidate
+the dataset or checkpoint manifest; substantive content changes still fail checks.
 
 Files are session groups; both players and all episodes in one file stay
 together. Files sharing an environment layout/menu/seed are also grouped. The

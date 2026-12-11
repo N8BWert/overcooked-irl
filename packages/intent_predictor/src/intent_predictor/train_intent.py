@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import hashlib
 import importlib.metadata
 import json
 import platform
@@ -15,6 +14,7 @@ import torch
 from torch import nn
 
 from intent_predictor import HORIZON, MOVES, OBSERVATION, TASKS, TRUNKS, IntentNet
+from intent_predictor.artifacts import text_sha256
 from intent_predictor.protocol import (
     classification,
     describe,
@@ -210,9 +210,7 @@ def provenance():
     for name in ("intent_predictor", "ha2", "layouts"):
         folder = root / "packages" / name / "src" / name
         for path in sorted(folder.glob("*.py")):
-            sources[path.relative_to(root).as_posix()] = hashlib.sha256(
-                path.read_bytes().replace(b"\r\n", b"\n")
-            ).hexdigest()
+            sources[path.relative_to(root).as_posix()] = text_sha256(path.read_bytes())
     return {
         "git_commit": git("rev-parse", "HEAD"),
         "git_branch": git("branch", "--show-current"),
@@ -281,9 +279,9 @@ def run_seed(args, seed, groups, manifest):
         "label_version": LABEL_VERSION,
         "motion_version": MOTION_VERSION,
         "dataset_sha256": manifest["dataset_sha256"],
-        "split_manifest_sha256": hashlib.sha256(
+        "split_manifest_sha256": text_sha256(
             (args.output / "splits.json").read_bytes()
-        ).hexdigest(),
+        ),
     }
     torch.save(checkpoint, folder / "intent.pt")
     # Test labels enter evaluation only after model selection is finished.

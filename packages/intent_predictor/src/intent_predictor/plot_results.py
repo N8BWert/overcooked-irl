@@ -83,8 +83,14 @@ def main():
         y, [f"{name}  (n={int(n)})" for name, n in zip(names, support[present])]
     )
     ax.invert_yaxis()
+    spread = f1.std(0, ddof=1 if len(runs) > 1 else 0)[present]
+    means = f1.mean(0)[present]
     ax.set(
-        xlim=(0, 1),
+        xlim=(
+            min(0, float((means - spread).min())) - 0.02,
+            max(1, float((means + spread).max())) + 0.02,
+        ),
+        xticks=np.linspace(0, 1, 6),
         xlabel="Test F1: mean and sample SD across training seeds",
         title="IntentNet per-class performance against heuristic labels",
     )

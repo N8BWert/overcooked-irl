@@ -1,13 +1,13 @@
 """Reload one saved IntentNet and reproduce metrics without updating weights."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import torch
 
 from intent_predictor import TASKS, IntentNet
+from intent_predictor.artifacts import text_sha256
 from intent_predictor.protocol import partition, stack, write_json
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION, collect
 from intent_predictor.train_intent import evaluate
@@ -31,10 +31,7 @@ def main():
     )
     manifest_path = args.experiment / "splits.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if (
-        saved["split_manifest_sha256"]
-        != hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-    ):
+    if saved["split_manifest_sha256"] != text_sha256(manifest_path.read_bytes()):
         raise ValueError("Checkpoint and split manifest do not match")
     if (
         saved["dataset_sha256"] != manifest["dataset_sha256"]
