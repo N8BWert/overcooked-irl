@@ -6,8 +6,10 @@ import argparse
 import random
 from dataclasses import replace
 
+import numpy as np
 import pygame
 from cogrid.cogrid_env import CoGridEnv
+from cogrid.core.objects import idx_to_object
 from cogrid.envs import registry
 from cogrid.envs.overcooked import v2_objects
 from common.ui_utilities import draw_orders
@@ -45,6 +47,9 @@ P2_ACTION_SCHEME = {
 TICK_MS: int = 200
 # The height of the order display area in pixels
 ORDER_DISPLAY_HEIGHT: int = 64
+# Right, down, left, up. Matches the environment direction ids.
+DIRS = ((0, 1), (1, 0), (0, -1), (-1, 0))
+INGREDIENTS = {"onion", "tomato", "broccoli", "mushroom"}
 # The scale factor for the game window size
 SCALE: int = 2
 
@@ -75,6 +80,59 @@ def read_action(keys: list[int], pending: set[int], scheme: dict[str, dict[int, 
         if keys[k]:
             return a
     return noop
+
+def get_object(type_id: int) -> str:
+    if int(type_id) == -1:
+        return ""
+    return idx_to_object(int(type_id), scope="overcooked")
+
+def get_state(env: CoGridEnv) -> dict:
+    state = env._env_state
+    return {
+        "inv": np.array(state.agent_inv[:, 0]),
+        "pos": np.array(state.agent_pos),
+        "dir": np.array(state.agent_dir),
+        "pot_pos": np.array(state.extra_state["overcooked.open_pot_positions"]),
+        "map": np.array(state.object_type_map),
+    }
+
+def subtasks(prev: dict, env: CoGridEnv, rewards: dict, pots: list, hands: list, counter: dict) -> list:
+    in_hand = np.array(env._env_state.agent_inv[:, 0])
+    pot_locations = {tuple(map(int, pos)): i for i, pos in enumerate(prev["pot_pos"])}
+    height, width = prev["map"].shape
+    served = []
+    for player in range(2):
+        prev_item = get_object(int(prev["inv"][player]))
+        now = get_object(int(in_hand[player]))
+        row, col = (int(v) for v in prev["pos"][player])
+        dr, dc = DIRS[int(prev["dir"][player])]
+        ahead = (row + dr, col + dc)
+        if not (0 <= ahead[0] < height and 0 <= ahead[1] < width):
+            continue
+        pot = pot_locations.get(ahead)
+        item = hands[player]
+        if prev_item in INGREDIENTS and now == "" and pot is not None:
+            pots[pot].append(player if item is None else item)
+            hands[player] = None
+        elif prev_item == "plate" and "soup" in now and not now.endswith("stack") and pot is not None:
+            hands[player] = pots[pot][:]
+            pots[pot] = []
+        elif now == "" and isinstance(item, list):
+            zone = get_object(prev["map"][ahead])
+            if zone in ("delivery_zone", "open_delivery_zone") and max(rewards.values()) > 0:
+                counts = [item.count(0), item.count(1)]
+                counts[player] += 1
+                served.append(counts)
+            else:
+                counter[ahead] = item
+            hands[player] = None
+        elif now == "" and item is not None:
+            counter[ahead] = item
+            hands[player] = None
+        elif prev_item == "" and now != "":
+            found = counter.pop(ahead, None)
+            hands[player] = found if isinstance(found, list) else player
+    return served
 
 def draw_frame(screen: pygame.Surface, env: CoGridEnv, score):
     results = [r.result for r in v2_objects.OPEN_POT_RECIPES]
@@ -117,6 +175,9 @@ def main():
     gameplay_log = GameplayLog(layout_name, menu_name, no_record)
     gameplay_log.start_episode(seed)
     score = 0
+    prev = get_state(env)
+    pot_items = [[] for _ in prev["pot_pos"]]
+    in_hand, on_counter, done = [None, None], {}, []
 
     running = True
     try:
@@ -138,6 +199,8 @@ def main():
                 gameplay_log.record(env, actions)   
                 obs, rewards, terms, truncs, info = env.step(actions)
                 score += sum(rewards.values())
+                done.extend(subtasks(prev, env, rewards, pot_items, in_hand, on_counter))
+                prev = get_state(env)
                 last_tick = now
                 if not env.agents:
                     if cont:
@@ -146,6 +209,9 @@ def main():
                         seed = random.randrange(0, 1000000)
                         obs, info = env.reset(seed=seed)
                         gameplay_log.start_episode(seed)
+                        prev = get_state(env)
+                        pot_items = [[] for _ in prev["pot_pos"]]
+                        in_hand, on_counter = [None, None], {}
                     else:
                         running = False
 
@@ -155,8 +221,11 @@ def main():
             pygame.display.flip()
             clock.tick(60)
     finally:
+        for a, b in done:
+            print(f"player 1: {a}  player 2: {b}  score {a}{b}")
         if gameplay_log._episode:
             gameplay_log.finish_episode()
             gameplay_log.save()
     pygame.quit()
+    return done
     
