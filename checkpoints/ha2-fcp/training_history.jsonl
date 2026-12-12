@@ -1,0 +1,2 @@
+{"stage": "worker", "seed": 108, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 148.20054918900132}
+{"stage": "manager", "seed": 109, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 441.6870582010015}
