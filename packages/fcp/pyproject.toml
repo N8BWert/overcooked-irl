@@ -1,5 +1,5 @@
 [project]
-name = "layouts"
+name = "fcp"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -8,8 +8,19 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "flax>=0.12.12",
+    "jax>=0.12.1",
     "cogrid>=0.3.2",
+    "common",
+    "optax>=0.2.9",
+    "dataclasses-json>=0.6.7",
 ]
+
+[project.scripts]
+fcp = "fcp:main"
+fcp-self-play = "fcp.self_play:main"
+collect-boostrap-data = "fcp.collect_boostrap_data:main"
+select-checkpoints = "fcp.history:main"
 
 [build-system]
 requires = ["uv_build>=0.12.18,<0.13.0"]

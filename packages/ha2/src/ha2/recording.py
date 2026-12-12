@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from layouts import read_layout_file, read_menu_file
+from common.utilities import read_layout_file, read_menu_file
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
 
