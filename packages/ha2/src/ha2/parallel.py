@@ -18,7 +18,21 @@ def serve(pipe, worker_path, settings):
     env = None
     try:
         worker = PPO.load(worker_path, device="cpu") if worker_path else None
-        env = SelfPlay(worker=worker, **settings)
+        if settings.get("intent_source"):
+            from ha2.build_intent_vector import open_task_models
+            from ha2.ha2_intent_training import IntentSelfPlay
+
+            task_manager, motion_worker, intent = open_task_models(settings)
+            plain = {k: v for k, v in settings.items() if not k.startswith("intent_")}
+            env = IntentSelfPlay(
+                manager=task_manager,
+                motion_worker=motion_worker,
+                intent=intent,
+                worker=worker,
+                **plain,
+            )
+        else:
+            env = SelfPlay(worker=worker, **settings)
         pipe.send((env.observation_space, env.action_space))
         while True:
             command, value = pipe.recv()

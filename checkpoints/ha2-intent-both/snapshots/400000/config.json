@@ -1,0 +1,266 @@
+{
+  "layout": "kitchen",
+  "menu": "menu1",
+  "horizon": 900,
+  "observation": "manager features plus partner intent suffix",
+  "intent_source": "intent",
+  "intent_feed": "both",
+  "intent_baseline": "D:\\overcooked\\checkpoints\\ha2-menu20",
+  "intent_path": "D:\\overcooked\\checkpoints\\intent-human\\intent.pt",
+  "intent_cluster": 0,
+  "tasks": [
+    "get_onion",
+    "get_tomato",
+    "get_broccoli",
+    "get_mushroom",
+    "get_plate",
+    "fill_pot_0",
+    "fill_pot_1",
+    "fill_pot_2",
+    "fill_pot_3",
+    "get_soup_pot_0",
+    "get_soup_pot_1",
+    "get_soup_pot_2",
+    "get_soup_pot_3",
+    "deliver",
+    "put_on_counter",
+    "get_from_counter",
+    "wait"
+  ],
+  "environment": {
+    "layout": [
+      "CCCCCC CuuuuC",
+      "O    C C  + C",
+      "T    CCC    C",
+      "B           X",
+      "M    CCC    X",
+      "C    C C    C",
+      "C    C C  + C",
+      "CCCCCC C====C"
+    ],
+    "orders": {
+      "spawn_probs": {
+        "soup_broccoli_broccoli_broccoli": 0.0012,
+        "soup_broccoli_broccoli_mushroom": 0.0012,
+        "soup_broccoli_broccoli_onion": 0.0012,
+        "soup_broccoli_broccoli_tomato": 0.0012,
+        "soup_broccoli_mushroom_mushroom": 0.0012,
+        "soup_broccoli_mushroom_onion": 0.0012,
+        "soup_broccoli_mushroom_tomato": 0.0012,
+        "soup_broccoli_onion_onion": 0.0012,
+        "soup_broccoli_onion_tomato": 0.0012,
+        "soup_broccoli_tomato_tomato": 0.0012,
+        "soup_mushroom_mushroom_mushroom": 0.0012,
+        "soup_mushroom_mushroom_onion": 0.0012,
+        "soup_mushroom_mushroom_tomato": 0.0012,
+        "soup_mushroom_onion_onion": 0.0012,
+        "soup_mushroom_onion_tomato": 0.0012,
+        "soup_mushroom_tomato_tomato": 0.0012,
+        "onion_soup": 0.0012,
+        "soup_onion_onion_tomato": 0.0012,
+        "soup_onion_tomato_tomato": 0.0012,
+        "tomato_soup": 0.0012
+      },
+      "max_active": 3,
+      "time_limit": 225
+    },
+    "horizon": 900,
+    "recipes": [
+      {
+        "result": "soup_broccoli_broccoli_broccoli",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "broccoli"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_mushroom",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_onion",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_tomato",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_mushroom",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_onion",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_tomato",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_onion_onion",
+        "ingredients": [
+          "broccoli",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_onion_tomato",
+        "ingredients": [
+          "broccoli",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_tomato_tomato",
+        "ingredients": [
+          "broccoli",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_mushroom",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_onion",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_tomato",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_onion_onion",
+        "ingredients": [
+          "mushroom",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_onion_tomato",
+        "ingredients": [
+          "mushroom",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_tomato_tomato",
+        "ingredients": [
+          "mushroom",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "onion_soup",
+        "ingredients": [
+          "onion",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_onion_onion_tomato",
+        "ingredients": [
+          "onion",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_onion_tomato_tomato",
+        "ingredients": [
+          "onion",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "tomato_soup",
+        "ingredients": [
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      }
+    ],
+    "layouts_sha256": "07f254eb9f38c9406c97971ba8d652fd63e7043c45a3f36e69dc41b28efe62ae"
+  },
+  "parallel_games": 8,
+  "shared_parameters": true,
+  "fcp": false,
+  "cogrid_version": "0.3.2",
+  "gamma": 0.995,
+  "entropy_coefficient": 0.02,
+  "manager_reward_scale": 0.05,
+  "order_shaping": 2,
+  "worker_inference": "sampled",
+  "task_rules": "menu and active-order compatibility; duplicate-delivery reservation; plate demand; fallback wait",
+  "feature_version": 3,
+  "menu_recipe_mask": true,
+  "order_action_mask": true,
+  "worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18"
+}

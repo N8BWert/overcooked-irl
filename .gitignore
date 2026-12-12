@@ -370,3 +370,13 @@ __pychache__/
 !/checkpoints/ha2-menu20/manager.zip
 !/checkpoints/ha2-menu20/config.json
 !/checkpoints/ha2-menu20/validation.json
+
+# IntentNet: keep the compact frozen result; diagnostic runs stay local.
+/outputs/intent_net*/
+/experiments/intent_net_supervised/*
+!/experiments/intent_net_supervised/config.json
+!/experiments/intent_net_supervised/splits.json
+!/experiments/intent_net_supervised/results.json
+!/experiments/intent_net_supervised/seed_0/
+/experiments/intent_net_supervised/seed_0/*
+!/experiments/intent_net_supervised/seed_0/intent.pt

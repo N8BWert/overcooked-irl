@@ -5,6 +5,11 @@ CoGrid adaptation with active-order action masks. The Manager chooses a task eve
 game step; the Worker chooses primitive actions. Manager training can also use
 frozen partners from an FCP checkpoint pool.
 
+Manager task definitions remain unchanged, including overlapping item-specific
+and generic counter pickups. IntentNet human labels separately prioritize the
+item (ingredients and plates); its `get_from_counter` means counter soup only.
+The two sources share 17 indices but intentionally differ in counter semantics.
+
 ## Run
 
 From the repository root:
@@ -65,11 +70,31 @@ recipe, plate, and serving progress during training; game scores are unchanged.
 New checkpoints record the environment definition and reject incompatible changes.
 Older checkpoints without a snapshot use the current environment with a warning.
 
+## Intent-conditioned FCP manager
+
+The intent-conditioned runner can train against the same `HistoryEntry` pool:
+
+```powershell
+.\.venv\Scripts\ha2-intent.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20 --intent-source intent --intent-path experiments/intent_net_supervised/seed_0/intent.pt --fcp-pool fcp_training_checkpoints.json
+```
+
+It also accepts `--agmes` as an alias for `--games`. `--fcp-pool` changes the
+opponent policy only. The frozen intent feature network continues to be loaded
+from `--intent-source` and its checkpoint path (or inherited from the output
+directory's saved config); it is not replaced with the sampled FCP partner's
+Manager. The partner pair and player side are sampled for each episode; only
+the learner's manager transitions train PPO. Use
+`--intent-source ground-truth --intent-baseline PATH` for ground-truth intent
+features, or `--intent-source intent --intent-path PATH` for the trained intent
+network. The output directory must contain the learner's frozen `worker.zip`,
+as in standard Manager training.
+
 ## Code and coplay
 
 - `world.py`: tasks, masks, global observations, and training potential.
 - `training.py` / `parallel.py`: shared-policy PPO and independent game processes.
 - `run.py` / `evaluation.py`: CLI, viewer, and exact order lifecycle metrics.
+- `ha2_intent_training.py` / `parallel_intent.py`: intent-conditioned training and parallel games.
 
 For keyboard collection with this frozen agent, run
 `.\.venv\Scripts\ha2-coplay.exe collect --participant p001 --episodes 3`.
