@@ -14,3 +14,7 @@ This project uses a justfile for organizing commands.  Right now the following c
 ## Hierarchical self-play
 
 See [HA2 self-play](packages/ha2/README.md) for training and running the learned worker/manager agents.
+
+## Supervised intent prediction
+
+See [Supervised IntentNet](packages/intent_predictor/README.md) for grouped data splits, training, checkpoint evaluation, and saved experiment statistics.

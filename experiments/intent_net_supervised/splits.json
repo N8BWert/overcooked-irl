@@ -1,0 +1,290 @@
+{
+  "schema_version": 2,
+  "text_hash_version": "sha256-lf-normalized-text-v1",
+  "split_seed": 42,
+  "dataset_sha256": "f1ddf622446a5133247df15627bd8823a748affe868bf899f978578a3d496bde",
+  "label_version": "next-successful-interaction-v4-item-priority",
+  "observation_version": "manager-v3-original-counter-targets-254",
+  "motion_version": "environment-offsets-0-to-0-direction-conditional",
+  "grouping": "source file plus shared layout/menu/seed",
+  "groups": {
+    "train": [
+      [
+        "gameplay-20261203-212152.json"
+      ],
+      [
+        "gameplay-20261203-212520.json"
+      ],
+      [
+        "gameplay-20261202-201849.json"
+      ],
+      [
+        "gameplay-20261203-212837.json"
+      ],
+      [
+        "gameplay-20261202-202940.json"
+      ],
+      [
+        "gameplay-20261202-202612.json"
+      ]
+    ],
+    "validation": [
+      [
+        "gameplay-20261202-203255.json"
+      ],
+      [
+        "gameplay-20261203-213504.json"
+      ]
+    ],
+    "test": [
+      [
+        "gameplay-20261202-202222.json"
+      ],
+      [
+        "gameplay-20261203-213154.json"
+      ]
+    ]
+  },
+  "members": [
+    {
+      "episode_id": "gameplay-20261202-201849.json:0",
+      "source_file": "gameplay-20261202-201849.json",
+      "source_sha256": "67298452f56b18296321fda9cb24aaff95b2bfa79a5551d68b32f0485d0420dd",
+      "episode_sha256": "53b186619c4959db9d2d0e5ab5f9facfa141c241dc79c07636226dbd10e227b5",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 789393,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-201849.json:0",
+      "source_file": "gameplay-20261202-201849.json",
+      "source_sha256": "67298452f56b18296321fda9cb24aaff95b2bfa79a5551d68b32f0485d0420dd",
+      "episode_sha256": "53b186619c4959db9d2d0e5ab5f9facfa141c241dc79c07636226dbd10e227b5",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 789393,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-202222.json:0",
+      "source_file": "gameplay-20261202-202222.json",
+      "source_sha256": "4eb79803e6814894364ec8525aa073a0d6d94f9cb357e4b2387a1da5552fb147",
+      "episode_sha256": "59a087d0d5398084b13a0c6f13fc92ec09dc3b80fe73c2caccac8fa129a2c340",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 815709,
+      "agent": 0,
+      "frames": 900,
+      "split": "test"
+    },
+    {
+      "episode_id": "gameplay-20261202-202222.json:0",
+      "source_file": "gameplay-20261202-202222.json",
+      "source_sha256": "4eb79803e6814894364ec8525aa073a0d6d94f9cb357e4b2387a1da5552fb147",
+      "episode_sha256": "59a087d0d5398084b13a0c6f13fc92ec09dc3b80fe73c2caccac8fa129a2c340",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 815709,
+      "agent": 1,
+      "frames": 900,
+      "split": "test"
+    },
+    {
+      "episode_id": "gameplay-20261202-202612.json:0",
+      "source_file": "gameplay-20261202-202612.json",
+      "source_sha256": "9be80ec08a97936f2317cd3c34a984c16d5a1733d64da4574f0418bdc7969fc4",
+      "episode_sha256": "e6cdffa3673d78fcf4080a5d9fa9b7759b3ca8fbfbecfad1f44aefd35e180f33",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 751974,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-202612.json:0",
+      "source_file": "gameplay-20261202-202612.json",
+      "source_sha256": "9be80ec08a97936f2317cd3c34a984c16d5a1733d64da4574f0418bdc7969fc4",
+      "episode_sha256": "e6cdffa3673d78fcf4080a5d9fa9b7759b3ca8fbfbecfad1f44aefd35e180f33",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 751974,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-202940.json:0",
+      "source_file": "gameplay-20261202-202940.json",
+      "source_sha256": "03bca06103a71a84f9ff90bea5fcbd3d7117eece718c426d1a85434763edb76e",
+      "episode_sha256": "e3a13199b4b79e82b1af928364b39c5b1228bd97c100d0236511a8b5a0351789",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 359743,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-202940.json:0",
+      "source_file": "gameplay-20261202-202940.json",
+      "source_sha256": "03bca06103a71a84f9ff90bea5fcbd3d7117eece718c426d1a85434763edb76e",
+      "episode_sha256": "e3a13199b4b79e82b1af928364b39c5b1228bd97c100d0236511a8b5a0351789",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 359743,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261202-203255.json:0",
+      "source_file": "gameplay-20261202-203255.json",
+      "source_sha256": "c8da64f3c5901c3d585a3e1b704d1212ef4cf1de7d1c8e2af1062b4479cb8ba8",
+      "episode_sha256": "938611de8e4dd04f76b19c9ea1b204fd3f4b2b84a71c88b6c77a26634f8402c5",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 62408,
+      "agent": 0,
+      "frames": 900,
+      "split": "validation"
+    },
+    {
+      "episode_id": "gameplay-20261202-203255.json:0",
+      "source_file": "gameplay-20261202-203255.json",
+      "source_sha256": "c8da64f3c5901c3d585a3e1b704d1212ef4cf1de7d1c8e2af1062b4479cb8ba8",
+      "episode_sha256": "938611de8e4dd04f76b19c9ea1b204fd3f4b2b84a71c88b6c77a26634f8402c5",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 62408,
+      "agent": 1,
+      "frames": 900,
+      "split": "validation"
+    },
+    {
+      "episode_id": "gameplay-20261203-212152.json:0",
+      "source_file": "gameplay-20261203-212152.json",
+      "source_sha256": "ede67128e50d37f0ceaae8e77f54e8517767fb80e93757c9a5de0a4c54c77902",
+      "episode_sha256": "2bb311a7f204e1cdc2cce22eff07e25ec6a36febedf8e293328918b83aab3239",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 378111,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-212152.json:0",
+      "source_file": "gameplay-20261203-212152.json",
+      "source_sha256": "ede67128e50d37f0ceaae8e77f54e8517767fb80e93757c9a5de0a4c54c77902",
+      "episode_sha256": "2bb311a7f204e1cdc2cce22eff07e25ec6a36febedf8e293328918b83aab3239",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 378111,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-212520.json:0",
+      "source_file": "gameplay-20261203-212520.json",
+      "source_sha256": "230ea439d817b1b3b4021c7ab245086aa486cc20f9c688325e68cad1abd8dd34",
+      "episode_sha256": "95e4bb546a54f18977bddfb4787413d9ded13b13c225f183a0490d0b56c75005",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 293228,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-212520.json:0",
+      "source_file": "gameplay-20261203-212520.json",
+      "source_sha256": "230ea439d817b1b3b4021c7ab245086aa486cc20f9c688325e68cad1abd8dd34",
+      "episode_sha256": "95e4bb546a54f18977bddfb4787413d9ded13b13c225f183a0490d0b56c75005",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 293228,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-212837.json:0",
+      "source_file": "gameplay-20261203-212837.json",
+      "source_sha256": "e6815eccd5699c1364b201aec68ca753b1059ff6dc1296bfba6d81bdb5d1903a",
+      "episode_sha256": "5b2cc5ae96e38f257aadd2927dc298eda1164279b896892174de0edda8c9d34b",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 527558,
+      "agent": 0,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-212837.json:0",
+      "source_file": "gameplay-20261203-212837.json",
+      "source_sha256": "e6815eccd5699c1364b201aec68ca753b1059ff6dc1296bfba6d81bdb5d1903a",
+      "episode_sha256": "5b2cc5ae96e38f257aadd2927dc298eda1164279b896892174de0edda8c9d34b",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 527558,
+      "agent": 1,
+      "frames": 900,
+      "split": "train"
+    },
+    {
+      "episode_id": "gameplay-20261203-213154.json:0",
+      "source_file": "gameplay-20261203-213154.json",
+      "source_sha256": "a5614f64c29482e7112044b412d8a76601ff6604913e9e09df23d6ff5c456f24",
+      "episode_sha256": "272ae9521eefa6360bcbdeee8fa9fbc0f8d171ac57685eded24c03094800a173",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 367579,
+      "agent": 0,
+      "frames": 900,
+      "split": "test"
+    },
+    {
+      "episode_id": "gameplay-20261203-213154.json:0",
+      "source_file": "gameplay-20261203-213154.json",
+      "source_sha256": "a5614f64c29482e7112044b412d8a76601ff6604913e9e09df23d6ff5c456f24",
+      "episode_sha256": "272ae9521eefa6360bcbdeee8fa9fbc0f8d171ac57685eded24c03094800a173",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 367579,
+      "agent": 1,
+      "frames": 900,
+      "split": "test"
+    },
+    {
+      "episode_id": "gameplay-20261203-213504.json:0",
+      "source_file": "gameplay-20261203-213504.json",
+      "source_sha256": "db3eb674d5b57ebde30db8177bb762529be8f06ec332ffd6f119d1775c2453d9",
+      "episode_sha256": "1d35b4c0ffaab10527837eca43c1fed552b6ba8af38d4c96bf957c0cfdf24073",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 212961,
+      "agent": 0,
+      "frames": 900,
+      "split": "validation"
+    },
+    {
+      "episode_id": "gameplay-20261203-213504.json:0",
+      "source_file": "gameplay-20261203-213504.json",
+      "source_sha256": "db3eb674d5b57ebde30db8177bb762529be8f06ec332ffd6f119d1775c2453d9",
+      "episode_sha256": "1d35b4c0ffaab10527837eca43c1fed552b6ba8af38d4c96bf957c0cfdf24073",
+      "layout": "kitchen",
+      "menu": "menu1",
+      "seed": 212961,
+      "agent": 1,
+      "frames": 900,
+      "split": "validation"
+    }
+  ]
+}

@@ -4,6 +4,11 @@ Both players share a learned Manager and Worker using global state. This is a
 CoGrid adaptation with active-order action masks, without human data or FCP.
 The Manager chooses a task every game step; the Worker chooses primitive actions.
 
+Manager task definitions remain unchanged, including overlapping item-specific
+and generic counter pickups. IntentNet human labels separately prioritize the
+item (ingredients and plates); its `get_from_counter` means counter soup only.
+The two sources share 17 indices but intentionally differ in counter semantics.
+
 ## Run
 
 From the repository root:

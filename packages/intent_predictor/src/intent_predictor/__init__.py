@@ -24,8 +24,9 @@ TASKS = (
     "wait",
 )
 MOVES = ("up", "down", "left", "right")
-HORIZON = 5
+HORIZON = 1
 OBSERVATION = 254
+OBSERVATION_VERSION = "manager-v3-original-counter-targets-254"
 FEEDS = ("task", "motion", "both")
 TRUNKS = {"ha2": (128, 128), "small": (64, 64)}
 
@@ -63,7 +64,9 @@ class IntentNet(nn.Module):
             task_feature = self.task_trunk(observation)
             motion_feature = self.motion_trunk(observation)
         task = self.task_head(task_feature)
-        motion = self.motion_head(motion_feature).reshape(*observation.shape[:-1], HORIZON, len(MOVES))
+        motion = self.motion_head(motion_feature).reshape(
+            *observation.shape[:-1], HORIZON, len(MOVES)
+        )
         return task, motion
 
     def manager_suffix(self, observation, feed):
