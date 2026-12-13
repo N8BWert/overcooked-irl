@@ -1,8 +1,8 @@
 # Human-agent coplay
 
 The collector pairs a keyboard player with the frozen HA2 20-recipe menu1 checkpoint.
-The selected baseline uses a greedy Manager, sampled Worker, and active-order masks.
-It has been evaluated in self-play; these sessions are not expert demonstrations.
+The selected baseline uses a sampled Manager, sampled Worker, and active-order masks.
+Its reported validation uses a frozen agent partner; these sessions are not expert demonstrations.
 Collecting data does not train or update either policy.
 
 ## Start

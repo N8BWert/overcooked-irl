@@ -366,6 +366,10 @@ __pychache__/
 !/checkpoints/ha2-menu20/manager.zip
 !/checkpoints/ha2-menu20/config.json
 !/checkpoints/ha2-menu20/validation.json
+!/checkpoints/ha2-menu20/training_provenance.json
+
+# Sampled paired comparison: six fixed endpoints and their frozen partner.
+!/checkpoints/ha2-sampled-comparison/
 
 # IntentNet training outputs and experiment records stay local.
 /outputs/intent_net*/

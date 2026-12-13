@@ -1,56 +1,66 @@
 {
-  "environment_revision": "ef130aa35acfae6139174515ddea5dbb412e50a2",
   "layout": "kitchen",
   "menu": "menu1",
   "horizon": 900,
-  "manager_inference": "greedy",
+  "order_time_limit": 225,
+  "manager_inference": "sampled",
   "worker_inference": "sampled",
-  "order_action_mask": true,
-  "training": {
-    "worker_seed": 81,
-    "manager_seed": 88,
-    "model_steps": {
-      "worker": 401408,
-      "manager": 200000
-    },
-    "manager_start": "normal empty kitchen",
-    "manager_curriculum": false,
-    "manager_order_shaping": 2,
-    "parallel_games": 8,
-    "selected_manager_source": "ha2-menu20-masked/snapshots/200000",
-    "selection_seeds": [
-      23000,
-      23005
-    ]
+  "partner_manager_inference": "sampled",
+  "training_seed": 501,
+  "additional_manager_steps": 524288,
+  "cumulative_manager_steps": 724288,
+  "worker_and_intentnet_retrained": false,
+  "evaluation_scope": "One learner paired with the fixed original Manager and Worker; both roles evaluated.",
+  "partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "checkpoint_sha256": {
+    "manager.zip": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+    "worker.zip": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+    "config.json": "fdefda264801e26ec2aa079884bdc57dcb32874dc273675d1592223647a6aafb"
+  },
+  "development": {
+    "games": 256,
+    "environment_seeds": 128,
+    "arrived_orders": 3682,
+    "fulfilled_orders": 1865,
+    "completion_rate": 0.506518196632265,
+    "mean_deliveries": 7.28515625,
+    "mean_team_return": 52.96875,
+    "mean_a_deliveries": 2.17578125,
+    "mean_b_deliveries": 5.109375,
+    "mean_both_wait_steps": 23.62890625,
+    "mean_longest_joint_stationary_run": 18.8671875
+  },
+  "test": {
+    "games": 256,
+    "environment_seeds": 128,
+    "arrived_orders": 3673,
+    "fulfilled_orders": 1860,
+    "completion_rate": 0.5063980397495236,
+    "mean_deliveries": 7.265625,
+    "mean_team_return": 51.015625,
+    "mean_a_deliveries": 2.3125,
+    "mean_b_deliveries": 4.953125,
+    "mean_both_wait_steps": 29.94921875,
+    "mean_longest_joint_stationary_run": 25.98828125
   },
   "heldout": {
-    "games": 40,
-    "seeds": [
-      30000,
-      30039
-    ],
-    "arrived": 608,
-    "fulfilled": 335,
-    "expired": 176,
-    "active_at_end": 97,
-    "completion_rate": 0.5509868421052632,
-    "resolved_completion_rate": 0.6555772994129159,
-    "incorrect_deliveries": 0,
-    "delivery_accuracy": 1.0,
-    "deliveries_per_game": 8.375,
-    "minimum_deliveries": 5,
-    "maximum_deliveries": 11,
-    "mean_team_return": 79.5,
-    "recipe_coverage": 20
+    "games": 512,
+    "environment_seeds": 256,
+    "arrived_orders": 7285,
+    "fulfilled_orders": 3684,
+    "completion_rate": 0.5056966369251887,
+    "mean_deliveries": 7.1953125,
+    "mean_team_return": 51.6796875,
+    "mean_a_deliveries": 2.263671875,
+    "mean_b_deliveries": 4.931640625,
+    "mean_both_wait_steps": 28.796875,
+    "mean_longest_joint_stationary_run": 24.4375
   },
-  "checkpoint_sha256": {
-    "worker.zip": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
-    "manager.zip": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
-    "config.json": "f29937e987629f570ab2896ae3fb85465dc500f1eea73cb468e656510733e218"
-  },
+  "audited_reports": 6,
+  "audited_evaluation_games": 1792,
   "limitations": [
-    "Order-aware masks provide domain constraints; zero observed wrong deliveries is not evidence of unconstrained order reasoning.",
-    "Pure mushroom soup was fulfilled only once out of 28 arrivals.",
-    "The environment differs from the original HA2 paper and the previous three-recipe baseline."
+    "Single preselected training seed; full three-seed comparison is still running.",
+    "Scores use the original frozen partner, not learned-policy self-play or human coplay.",
+    "Original training and evaluation rewards exclude later ingredient-in-pot and soup-in-dish rewards."
   ]
 }

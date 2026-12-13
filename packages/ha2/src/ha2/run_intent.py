@@ -190,6 +190,7 @@ def train(args):
             "entropy_coefficient": model.ent_coef,
             "manager_reward_scale": reward_scale,
             "order_shaping": order_shaping,
+            "manager_inference": "sampled",
             "worker_inference": "sampled",
             "task_rules": "plate demand; fallback wait"
             + (
@@ -465,8 +466,14 @@ def main():
     parser.add_argument("--worker-only", action="store_true")
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--fps", type=int, default=10)
-    parser.add_argument(
-        "--stochastic", action="store_true", help="Also sample manager decisions"
+    manager_inference = parser.add_mutually_exclusive_group()
+    manager_inference.add_argument(
+        "--stochastic", action="store_true", default=True,
+        help="Sample manager decisions (default)",
+    )
+    manager_inference.add_argument(
+        "--deterministic-manager", dest="stochastic", action="store_false",
+        help="Use argmax manager decisions for an explicit greedy comparison",
     )
     parser.add_argument(
         "--deterministic-worker",

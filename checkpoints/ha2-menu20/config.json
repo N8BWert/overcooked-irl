@@ -244,8 +244,8 @@
     ],
     "layouts_sha256": "34b563035769bbe0cd83cf671935a79aff851113f95493b35deb30747f96d7bc"
   },
-  "parallel_games": 8,
-  "shared_parameters": true,
+  "parallel_games": 16,
+  "shared_parameters": false,
   "fcp": false,
   "cogrid_version": "0.3.2",
   "gamma": 0.995,
@@ -260,6 +260,18 @@
   "menu_recipe_mask": true,
   "order_action_mask": true,
   "worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
-  "manager_inference": "greedy",
-  "environment_revision": "ef130aa35acfae6139174515ddea5dbb412e50a2"
+  "manager_inference": "sampled",
+  "environment_revision": "ef130aa35acfae6139174515ddea5dbb412e50a2",
+  "partner_manager_inference": "sampled",
+  "training_seed": 501,
+  "training_mode": "frozen_partner_ppo",
+  "additional_manager_steps": 524288,
+  "cumulative_manager_steps": 724288,
+  "condition": "baseline",
+  "initial_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "frozen_partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "training_environment_source_commit": "8292d52864adc11f6aa53f9f1ab2c3a610d90fa5",
+  "training_reward_definition": "Original pinned environment: delivery reward and expiry penalty, plus the original Manager potential shaping during PPO.",
+  "checkpoint_selection": "fixed_training_endpoint; default seed 501 fixed before results",
+  "manager_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4"
 }
