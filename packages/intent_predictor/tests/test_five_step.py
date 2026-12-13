@@ -233,6 +233,52 @@ class FiveStepTests(unittest.TestCase):
                 evaluate_checkpoint()
             expected = json.loads((root / "seed_0" / "metrics.json").read_text())
             self.assertEqual(json.loads(output.read_text()), expected["splits"]["test"])
+            bundled = root / "intent.pt"
+            path.rename(bundled)
+            bundled_output = root / "bundled_reload.json"
+            with (
+                patch("intent_predictor.evaluate.collect", return_value=people),
+                patch(
+                    "sys.argv",
+                    [
+                        "evaluate",
+                        "--experiment",
+                        str(root),
+                        "--checkpoint",
+                        str(bundled),
+                        "--output",
+                        str(bundled_output),
+                    ],
+                ),
+            ):
+                evaluate_checkpoint()
+            self.assertEqual(
+                json.loads(bundled_output.read_text()), expected["splits"]["test"]
+            )
+
+
+class ReplayEnvironmentTests(unittest.TestCase):
+    def test_recorded_deadline_is_independent_of_live_environment(self):
+        from cogrid.envs import registry
+        from ha2.world import World
+        from intent_predictor.samples import _world
+
+        live = World("kitchen", "menu1")
+        registered = registry.ENVIRONMENT_REGISTRY["OvercookedV2-kitchen-menu1"]
+        deadline = live.env.config["orders"]["time_limit"]
+        first, second = _world("kitchen", "menu1"), _world("kitchen", "menu1")
+        try:
+            for world in (first, second):
+                self.assertEqual(world.env.config["orders"]["time_limit"], 225)
+                world.step([6, 6])
+                self.assertEqual(int(world.extra("order_timer").max()), 225)
+            self.assertEqual(live.env.config["orders"]["time_limit"], deadline)
+            self.assertEqual(
+                registered.keywords["config"]["orders"]["time_limit"], deadline
+            )
+        finally:
+            for world in (first, second, live):
+                world.env.close()
 
 
 if __name__ == "__main__":
