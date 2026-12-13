@@ -31,7 +31,7 @@ from intent_predictor.protocol import (
     stack,
     write_json,
 )
-from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION, collect
+from intent_predictor.samples import LABEL_VERSION, collect, motion_version
 
 
 def parse_args(argv=None):
@@ -59,10 +59,16 @@ def parse_args(argv=None):
         "--split-manifest", type=Path, help="Reuse an existing, hash-checked split"
     )
     parser.add_argument("--motion-weight", type=float, default=1.0)
+    parser.add_argument(
+        "--horizon",
+        type=int,
+        default=HORIZON,
+        help="Direction steps. 1 is the current action; 5 is the next five frames",
+    )
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args(argv)
     if (
-        min(args.epochs, args.patience, args.batch, args.threads) < 1
+        min(args.epochs, args.patience, args.batch, args.threads, args.horizon) < 1
         or args.lr <= 0
         or args.motion_weight < 0
     ):
@@ -146,7 +152,7 @@ def evaluate(net, data, batch=1024):
     result["motion_support"] = int(moving.sum())
     result["motion_accuracy_by_offset"] = [
         float(matches[:, i][moving[:, i]].mean()) if moving[:, i].any() else None
-        for i in range(HORIZON)
+        for i in range(data["motion"].shape[1])
     ]
     return result, task, motion
 
@@ -241,7 +247,7 @@ def run_seed(args, seed, groups, manifest):
     rng = np.random.default_rng(seed)
     train, validation = stack(groups["train"]), stack(groups["validation"])
     weights = torch.from_numpy(class_weights(train["task"]))
-    net = IntentNet(trunk=args.trunk)
+    net = IntentNet(trunk=args.trunk, horizon=args.horizon)
     optimizer = torch.optim.Adam(net.parameters(), lr=args.lr)
     history, best_state = [], None
     best_score, best_epoch, waited = -1.0, 0, 0
@@ -286,9 +292,9 @@ def run_seed(args, seed, groups, manifest):
         "epoch": best_epoch,
         "tasks": TASKS,
         "moves": MOVES,
-        "horizon": HORIZON,
+        "horizon": args.horizon,
         "label_version": LABEL_VERSION,
-        "motion_version": MOTION_VERSION,
+        "motion_version": motion_version(args.horizon),
         "dataset_sha256": manifest["dataset_sha256"],
         "split_manifest_sha256": text_sha256(
             (args.output / "splits.json").read_bytes()
@@ -331,7 +337,7 @@ def main(argv=None):
         )
     torch.set_num_threads(args.threads)
     torch.use_deterministic_algorithms(True)
-    people = collect(args.data)
+    people = collect(args.data, horizon=args.horizon)
     manifest = (
         json.loads(args.split_manifest.read_text(encoding="utf-8"))
         if args.split_manifest
@@ -373,7 +379,7 @@ def main(argv=None):
             "device": "cpu",
             "observation_version": OBSERVATION_VERSION,
             "label_version": LABEL_VERSION,
-            "motion_version": MOTION_VERSION,
+            "motion_version": motion_version(args.horizon),
         },
     )
     seeds = args.seeds or [args.seed]
