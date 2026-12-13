@@ -1,0 +1,11 @@
+{
+  "analysis_sha256": "1eb7602483477992012fdcf5dc4d6f32e9870eef7fb3c9ce08ece854dab036b0",
+  "renderer_sha256": "8d17b0e8c1ec79a0168790aa3489ee5da98ae3f2dd04d674febc840ce8df24ac",
+  "results_sha256_unchanged": "365384363e41074157e9bd1158f01cb3015a3969ccdadab01f8bf258a0b18924",
+  "changes": [
+    "Separate overlapping endpoint labels in the development figure.",
+    "Add a numerical interpretation to the HTML report using existing results."
+  ],
+  "learning_curves_sha256": "bd2e4761a80c9f4f4b6110dae9b44bb42b28281c0b1b59aed26920e7b01e9362",
+  "report_html_sha256": "b4648c7642eac1c1fbe71465ed5464931248c1c6e618744d32cf6027055c4cda"
+}

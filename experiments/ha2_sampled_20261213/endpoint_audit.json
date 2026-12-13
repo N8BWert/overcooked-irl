@@ -1,0 +1,92 @@
+{
+  "trained_models_verified": 6,
+  "models": [
+    {
+      "condition": "baseline",
+      "training_seed": 501,
+      "checkpoint": "baseline/seed_501/step_524288/manager.zip",
+      "manager_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "baseline",
+      "training_seed": 502,
+      "checkpoint": "baseline/seed_502/step_524288/manager.zip",
+      "manager_sha256": "9e7839792dc8694008e3874f57ea3858a18f1a2b634ba282761e1926751bdcbc",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "baseline",
+      "training_seed": 503,
+      "checkpoint": "baseline/seed_503/step_524288/manager.zip",
+      "manager_sha256": "5aa497f610e7f218a55cd9b0b0b350b180c893d95c561e9255db7d6a39b12476",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "intent_net_5step",
+      "training_seed": 501,
+      "checkpoint": "intent_net_5step/seed_501/step_524288/manager.zip",
+      "manager_sha256": "7fe337f76887d0a1e6f78d4a4e2bcdb38cfb6367df60269fbbf9abf10c8f2929",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "intent_net_5step",
+      "training_seed": 502,
+      "checkpoint": "intent_net_5step/seed_502/step_524288/manager.zip",
+      "manager_sha256": "15049c13201f5f16b74fd047d01e51eae7b9db21862ef489f8f7ecbd1e70f16a",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "intent_net_5step",
+      "training_seed": 503,
+      "checkpoint": "intent_net_5step/seed_503/step_524288/manager.zip",
+      "manager_sha256": "19199c98de71bb2b6fcc81889dae4dff34178cf95f89fa30f6b928534f5270a0",
+      "cumulative_steps": 724288,
+      "completed_training_games": 576,
+      "frozen_parameters_verified": true
+    }
+  ],
+  "reports_verified": 39,
+  "evaluation_games_verified": 11776,
+  "inference": {
+    "training_learner_manager": "sampled",
+    "training_partner_manager": "sampled",
+    "evaluation_learner_manager": "sampled",
+    "evaluation_partner_manager": "sampled",
+    "worker": "sampled"
+  },
+  "frozen_source_hashes_verified": true,
+  "budgets_and_seed_streams_verified": true,
+  "order_accounting_verified": true,
+  "default_bundle_seed": 501,
+  "test": {
+    "baseline_mean_pct": 52.072811742637604,
+    "intent_mean_pct": 52.349724440886725,
+    "mean_difference_pp": 0.2769126982491201,
+    "per_seed_difference_pp": [
+      1.9194632664269573,
+      -0.9906749202500564,
+      -0.09805025142953783
+    ]
+  },
+  "evaluation": {
+    "baseline_mean_pct": 51.965064146013226,
+    "intent_mean_pct": 52.28666735624314,
+    "mean_difference_pp": 0.32160321022991667,
+    "per_seed_difference_pp": [
+      2.108787258769751,
+      -1.0167085762728956,
+      -0.12726905180708847
+    ]
+  }
+}

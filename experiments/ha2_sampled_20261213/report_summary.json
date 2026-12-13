@@ -1,0 +1,27 @@
+{
+  "inference": "sampled throughout",
+  "test": {
+    "baseline_mean_pct": 52.072811742637604,
+    "intent_mean_pct": 52.349724440886725,
+    "mean_difference_pp": 0.2769126982491201,
+    "per_seed_difference_pp": [
+      1.9194632664269573,
+      -0.9906749202500564,
+      -0.09805025142953783
+    ]
+  },
+  "evaluation": {
+    "baseline_mean_pct": 51.965064146013226,
+    "intent_mean_pct": 52.28666735624314,
+    "mean_difference_pp": 0.32160321022991667,
+    "per_seed_difference_pp": [
+      2.108787258769751,
+      -1.0167085762728956,
+      -0.12726905180708847
+    ]
+  },
+  "scope": "Three paired training seeds; original fixed starting checkpoint and frozen partner; 225-step deadlines and 900-step episodes.",
+  "worker_and_intentnet_retrained": false,
+  "models": 6,
+  "confidence_interval_scope": "Paired environment-seed uncertainty for fixed trained model pairs; see results.json for intervals."
+}

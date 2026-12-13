@@ -1,0 +1,12 @@
+{
+  "branch": "ha2",
+  "commit": "5f0e87a0d15ca94a8e7820a46e18b9048a03950c",
+  "remote_head_verified": true,
+  "published_model": "baseline",
+  "training_seed": 501,
+  "checkpoint": "checkpoints/ha2-menu20",
+  "manager_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+  "manager_and_worker_inference": "sampled",
+  "native_coplay_and_replay_steps_verified": 1800,
+  "remaining_training_continued": true
+}

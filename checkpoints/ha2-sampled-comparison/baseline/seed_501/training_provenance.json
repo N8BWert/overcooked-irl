@@ -1,0 +1,11 @@
+{
+  "source_run": "intent_five_step_sampled_20261213",
+  "source_checkpoint_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+  "training_seed": 501,
+  "additional_manager_steps": 524288,
+  "cumulative_manager_steps": 724288,
+  "frozen_partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "frozen_worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+  "frozen_intent_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+  "protocol_sha256": "cb961b2b8bfb09bdad48ef3e90ed51807d825b4811bf1aa2c50e530de285293f"
+}

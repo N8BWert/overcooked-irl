@@ -1,0 +1,68 @@
+{
+  "bundles_verified": 9,
+  "files_verified": 45,
+  "trained_endpoints_tested": 6,
+  "worker_and_intentnet_hashes_unchanged": true,
+  "native_coplay_and_replay": [
+    {
+      "condition": "baseline",
+      "seed": 501,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201439Z-23008eca.jsonl"
+    },
+    {
+      "condition": "baseline",
+      "seed": 502,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201439Z-54cae6f9.jsonl"
+    },
+    {
+      "condition": "baseline",
+      "seed": 503,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201439Z-b780acf9.jsonl"
+    },
+    {
+      "condition": "intent_net_5step",
+      "seed": 501,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201439Z-c990f65b.jsonl"
+    },
+    {
+      "condition": "intent_net_5step",
+      "seed": 502,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201440Z-88939a1d.jsonl"
+    },
+    {
+      "condition": "intent_net_5step",
+      "seed": 503,
+      "sampled_calls": {
+        "manager": 16,
+        "worker": 16
+      },
+      "replay_verified_transitions": 16,
+      "recording": "recordings/coplay-20261213T201440Z-4989d54e.jsonl"
+    }
+  ]
+}

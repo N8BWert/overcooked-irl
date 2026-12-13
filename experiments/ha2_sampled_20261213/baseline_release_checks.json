@@ -1,0 +1,26 @@
+{
+  "audited_models": 1,
+  "audited_reports": 6,
+  "audited_evaluation_games": 1792,
+  "native_coplay_and_replay": [
+    {
+      "human_player": 1,
+      "verified_transitions": 900,
+      "sampled_predict_calls": {
+        "manager": 900,
+        "worker": 900
+      }
+    },
+    {
+      "human_player": 2,
+      "verified_transitions": 900,
+      "sampled_predict_calls": {
+        "manager": 900,
+        "worker": 900
+      }
+    }
+  ],
+  "manager_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+  "worker_unchanged": true,
+  "intentnet_unchanged": true
+}

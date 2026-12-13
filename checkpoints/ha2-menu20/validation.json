@@ -6,16 +6,17 @@
   "manager_inference": "sampled",
   "worker_inference": "sampled",
   "partner_manager_inference": "sampled",
+  "evaluation_scope": "One learner paired with the fixed original Manager and Worker; both roles evaluated.",
+  "partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "condition": "baseline",
   "training_seed": 501,
   "additional_manager_steps": 524288,
   "cumulative_manager_steps": 724288,
   "worker_and_intentnet_retrained": false,
-  "evaluation_scope": "One learner paired with the fixed original Manager and Worker; both roles evaluated.",
-  "partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
   "checkpoint_sha256": {
-    "manager.zip": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
     "worker.zip": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
-    "config.json": "fdefda264801e26ec2aa079884bdc57dcb32874dc273675d1592223647a6aafb"
+    "manager.zip": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+    "config.json": "18c48434889629d37d0a8a534ac65c1d460a60da4f1f7c884e82e99faedeb481"
   },
   "development": {
     "games": 256,
@@ -56,11 +57,11 @@
     "mean_both_wait_steps": 28.796875,
     "mean_longest_joint_stationary_run": 24.4375
   },
-  "audited_reports": 6,
-  "audited_evaluation_games": 1792,
+  "evaluation_report": "experiments/ha2_sampled_20261213/results.json",
   "limitations": [
-    "Single preselected training seed; full three-seed comparison is still running.",
-    "Scores use the original frozen partner, not learned-policy self-play or human coplay.",
-    "Original training and evaluation rewards exclude later ingredient-in-pot and soup-in-dish rewards."
+    "One fixed starting checkpoint, partner and environment.",
+    "Fixed training budget; no convergence claim.",
+    "The default seed was fixed before results; no test-based model selection.",
+    "These frozen-partner scores are not learned-policy self-play or human-coplay scores."
   ]
 }

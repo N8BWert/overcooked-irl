@@ -1,0 +1,23 @@
+{
+  "unchanged_original_protocol_fields": 36,
+  "identical_seed_manifest": true,
+  "changed_fields": [
+    "analysis_sha256",
+    "runner_sha256"
+  ],
+  "new_fields": [
+    "changed_factor",
+    "default_bundle_seed",
+    "inference",
+    "previous_experiment",
+    "publication_rule",
+    "rng_policy"
+  ],
+  "original_protocol_sha256": "4ffbe4cd08db0f5530a046da0a63d5c72a8567fcf8d6de4feea889a6b50f203d",
+  "all_frozen_inputs_identical": true,
+  "repository_update": {
+    "integrated_teammate_commit": "da57d52e49d434c0637b033804a418a2e2fe46f7",
+    "order_time_limit": 225,
+    "pinned_experiment_sources_unchanged": true
+  }
+}

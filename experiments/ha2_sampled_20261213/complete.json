@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    "baseline",
+    "intent_net_5step"
+  ],
+  "training_seeds": [
+    501,
+    502,
+    503
+  ],
+  "models": 6,
+  "additional_a_steps_per_model": 524288,
+  "total_formal_training_steps": 3145728,
+  "source_hashes_unchanged": true,
+  "all_frozen_checks_passed": true
+}

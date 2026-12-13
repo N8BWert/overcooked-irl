@@ -1,0 +1,76 @@
+{
+  "conditions": [
+    "baseline",
+    "intent_net_5step"
+  ],
+  "training_seeds": [
+    501,
+    502,
+    503
+  ],
+  "additional_a_steps": 524288,
+  "inference": {
+    "training_learner_manager": "sampled",
+    "training_partner_manager": "sampled",
+    "evaluation_learner_manager": "sampled",
+    "evaluation_partner_manager": "sampled",
+    "worker": "sampled"
+  },
+  "rng_policy": "Preserve the previous seed manifest and shared PyTorch inference stream. The legacy worker_rng_seed now seeds sampled A/B managers and both workers during evaluation; training child streams sample B and workers, while PPO samples A in the parent process.",
+  "previous_experiment": "intent_five_step_teammate_20261212",
+  "changed_factor": "Frozen B manager uses sampled actions during training and all evaluations; evaluated A manager also uses sampled actions. Initial weights, optimizer, budgets, schedules, environment, frozen networks and seed streams are unchanged.",
+  "default_bundle_seed": 501,
+  "publication_rule": "Publish all six fixed endpoints. Default baseline and intent bundles use seed 501, fixed before results, without score-based selection.",
+  "initial_a_manager_steps": 200000,
+  "final_a_manager_steps": 724288,
+  "frozen_b_manager_steps": 200000,
+  "frozen_worker_steps": 401408,
+  "architecture": {
+    "baseline": "Original 254-input HA2 manager",
+    "intent_net_5step": "Same manager with 37 zero-initialized extra input columns; 291 total inputs"
+  },
+  "intent": "Frozen teammate-designated human-trained seed-0 IntentNet from checkpoints/intentNet/intent.pt; current B observation -> 17 task and 5x4 conditional direction probabilities. No future environment simulation.",
+  "intent_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+  "intent_label_version": "next-successful-interaction-v4-item-priority",
+  "observation_version": "manager-v3-original-counter-targets-254",
+  "motion_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "environment_reward_masks": "Original strong HA2 menu1, unchanged",
+  "environment_order_time_limit": 225,
+  "episode_horizon": 900,
+  "baseline_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "frozen_worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+  "algorithm": "MaskablePPO",
+  "n_steps": 256,
+  "batch_size": 256,
+  "n_epochs": 4,
+  "gamma": 0.995,
+  "entropy_coefficient": 0.02,
+  "learning_rate": "3e-4 through 131072 steps; 1e-4 linearly down to 3e-5 over the remaining 393216 steps",
+  "target_kl": "None for first 131072 steps; 0.02 thereafter",
+  "stopping_rule": "Fixed 524288-step budget, not a convergence claim",
+  "evaluation_games": {
+    "development": 256,
+    "test": 256,
+    "evaluation": 512
+  },
+  "training_games_per_model": 576,
+  "evaluation_environment_seeds": {
+    "development": 128,
+    "test": 128,
+    "evaluation": 256
+  },
+  "parallel_training_games": 16,
+  "parallel_training_jobs": 2,
+  "evaluation_workers_per_job": 8,
+  "selection": "Pre-specified final checkpoint. Test and final evaluation occur only after training and are not used to select models.",
+  "seed_manifest_sha256": "8ddf0c27290e5fd2a42045ed54f24cd7cadc0bbb2dc16fae77d64b8e2a0902ea",
+  "runner_sha256": "ec162ba7320b22ae0a6650da388f6529db4177a1ebd9f8f1aae3a5e0460fadc1",
+  "analysis_sha256": "1eb7602483477992012fdcf5dc4d6f32e9870eef7fb3c9ce08ece854dab036b0",
+  "source_provenance_sha256": "d017a8d4d1e302654246258f533c8a7ab19a062afc2be56519255f144a806a08"
+}

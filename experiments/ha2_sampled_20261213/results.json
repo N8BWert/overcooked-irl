@@ -1,0 +1,561 @@
+{
+  "protocol": {
+    "conditions": [
+      "baseline",
+      "intent_net_5step"
+    ],
+    "training_seeds": [
+      501,
+      502,
+      503
+    ],
+    "additional_a_steps": 524288,
+    "inference": {
+      "training_learner_manager": "sampled",
+      "training_partner_manager": "sampled",
+      "evaluation_learner_manager": "sampled",
+      "evaluation_partner_manager": "sampled",
+      "worker": "sampled"
+    },
+    "rng_policy": "Preserve the previous seed manifest and shared PyTorch inference stream. The legacy worker_rng_seed now seeds sampled A/B managers and both workers during evaluation; training child streams sample B and workers, while PPO samples A in the parent process.",
+    "previous_experiment": "intent_five_step_teammate_20261212",
+    "changed_factor": "Frozen B manager uses sampled actions during training and all evaluations; evaluated A manager also uses sampled actions. Initial weights, optimizer, budgets, schedules, environment, frozen networks and seed streams are unchanged.",
+    "default_bundle_seed": 501,
+    "publication_rule": "Publish all six fixed endpoints. Default baseline and intent bundles use seed 501, fixed before results, without score-based selection.",
+    "initial_a_manager_steps": 200000,
+    "final_a_manager_steps": 724288,
+    "frozen_b_manager_steps": 200000,
+    "frozen_worker_steps": 401408,
+    "architecture": {
+      "baseline": "Original 254-input HA2 manager",
+      "intent_net_5step": "Same manager with 37 zero-initialized extra input columns; 291 total inputs"
+    },
+    "intent": "Frozen teammate-designated human-trained seed-0 IntentNet from checkpoints/intentNet/intent.pt; current B observation -> 17 task and 5x4 conditional direction probabilities. No future environment simulation.",
+    "intent_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+    "intent_label_version": "next-successful-interaction-v4-item-priority",
+    "observation_version": "manager-v3-original-counter-targets-254",
+    "motion_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "environment_reward_masks": "Original strong HA2 menu1, unchanged",
+    "environment_order_time_limit": 225,
+    "episode_horizon": 900,
+    "baseline_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+    "frozen_worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+    "algorithm": "MaskablePPO",
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 4,
+    "gamma": 0.995,
+    "entropy_coefficient": 0.02,
+    "learning_rate": "3e-4 through 131072 steps; 1e-4 linearly down to 3e-5 over the remaining 393216 steps",
+    "target_kl": "None for first 131072 steps; 0.02 thereafter",
+    "stopping_rule": "Fixed 524288-step budget, not a convergence claim",
+    "evaluation_games": {
+      "development": 256,
+      "test": 256,
+      "evaluation": 512
+    },
+    "training_games_per_model": 576,
+    "evaluation_environment_seeds": {
+      "development": 128,
+      "test": 128,
+      "evaluation": 256
+    },
+    "parallel_training_games": 16,
+    "parallel_training_jobs": 2,
+    "evaluation_workers_per_job": 8,
+    "selection": "Pre-specified final checkpoint. Test and final evaluation occur only after training and are not used to select models.",
+    "seed_manifest_sha256": "8ddf0c27290e5fd2a42045ed54f24cd7cadc0bbb2dc16fae77d64b8e2a0902ea",
+    "runner_sha256": "ec162ba7320b22ae0a6650da388f6529db4177a1ebd9f8f1aae3a5e0460fadc1",
+    "analysis_sha256": "1eb7602483477992012fdcf5dc4d6f32e9870eef7fb3c9ce08ece854dab036b0",
+    "source_provenance_sha256": "d017a8d4d1e302654246258f533c8a7ab19a062afc2be56519255f144a806a08"
+  },
+  "verification": {
+    "sampled_reference_games_per_arm": 2,
+    "identical_initial_action_sequences": true,
+    "sampled_predict_calls_verified": {
+      "learner_manager": 3600,
+      "partner_manager": 3600,
+      "worker": 3600
+    },
+    "inference": {
+      "training_learner_manager": "sampled",
+      "training_partner_manager": "sampled",
+      "evaluation_learner_manager": "sampled",
+      "evaluation_partner_manager": "sampled",
+      "worker": "sampled"
+    },
+    "five_direction_distributions_normalized": true,
+    "intent_inference_preserves_rng": true,
+    "intent_checkpoint_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+    "intent_label_version": "next-successful-interaction-v4-item-priority",
+    "environment_order_time_limit": 225,
+    "smoke_runs": [
+      {
+        "condition": "baseline",
+        "disposable_smoke_steps": 512,
+        "frozen_parameters_verified": true
+      },
+      {
+        "condition": "intent_net_5step",
+        "disposable_smoke_steps": 512,
+        "frozen_parameters_verified": true
+      }
+    ],
+    "formal_starting_checkpoints_unmodified": true
+  },
+  "completion": {
+    "conditions": [
+      "baseline",
+      "intent_net_5step"
+    ],
+    "training_seeds": [
+      501,
+      502,
+      503
+    ],
+    "models": 6,
+    "additional_a_steps_per_model": 524288,
+    "total_formal_training_steps": 3145728,
+    "source_hashes_unchanged": true,
+    "all_frozen_checks_passed": true
+  },
+  "learning_curves": {
+    "additional_a_steps": [
+      0,
+      131072,
+      262144,
+      393216,
+      524288
+    ],
+    "training_seeds": [
+      501,
+      502,
+      503
+    ],
+    "baseline": [
+      [
+        48.511576626240355,
+        47.28381374722838,
+        47.95273426765595,
+        51.049904554131444,
+        50.651819663226505
+      ],
+      [
+        48.511576626240355,
+        49.04004388370817,
+        49.3732970027248,
+        51.319010062550994,
+        53.691275167785236
+      ],
+      [
+        48.511576626240355,
+        48.893193137797454,
+        52.35135135135135,
+        53.38527673293928,
+        52.60458839406208
+      ]
+    ],
+    "intent_net_5step": [
+      [
+        48.511576626240355,
+        49.333333333333336,
+        50.92413793103449,
+        53.07399347116431,
+        52.57343034222581
+      ],
+      [
+        48.511576626240355,
+        50.86814975583288,
+        52.24810400866738,
+        52.13860314022739,
+        52.18102508178845
+      ],
+      [
+        48.511576626240355,
+        48.36583356220818,
+        48.91632373113855,
+        50.2469813391877,
+        51.59978308026031
+      ]
+    ]
+  },
+  "test": {
+    "paired_training_seeds": [
+      {
+        "training_seed": 501,
+        "baseline": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3673,
+          "fulfilled_orders": 1860,
+          "completion_rate": 0.5063980397495236,
+          "mean_deliveries": 7.265625,
+          "mean_team_return": 51.015625,
+          "mean_a_deliveries": 2.3125,
+          "mean_b_deliveries": 4.953125,
+          "mean_both_wait_steps": 29.94921875,
+          "mean_longest_joint_stationary_run": 25.98828125
+        },
+        "intent_net_5step": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3712,
+          "fulfilled_orders": 1951,
+          "completion_rate": 0.5255926724137931,
+          "mean_deliveries": 7.62109375,
+          "mean_team_return": 62.578125,
+          "mean_a_deliveries": 3.5390625,
+          "mean_b_deliveries": 4.08203125,
+          "mean_both_wait_steps": 22.37109375,
+          "mean_longest_joint_stationary_run": 19.87890625
+        },
+        "comparison": {
+          "difference_pp": 1.9194632664269573,
+          "environment_cluster_ci95_pp": [
+            0.6003166212128819,
+            3.2469473528253925
+          ],
+          "environment_seed_clusters": 128,
+          "bootstrap_resamples": 10000
+        }
+      },
+      {
+        "training_seed": 502,
+        "baseline": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3726,
+          "fulfilled_orders": 1992,
+          "completion_rate": 0.534621578099839,
+          "mean_deliveries": 7.78125,
+          "mean_team_return": 66.40625,
+          "mean_a_deliveries": 4.4296875,
+          "mean_b_deliveries": 3.3515625,
+          "mean_both_wait_steps": 22.84765625,
+          "mean_longest_joint_stationary_run": 18.64453125
+        },
+        "intent_net_5step": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3682,
+          "fulfilled_orders": 1932,
+          "completion_rate": 0.5247148288973384,
+          "mean_deliveries": 7.546875,
+          "mean_team_return": 59.84375,
+          "mean_a_deliveries": 4.03515625,
+          "mean_b_deliveries": 3.51171875,
+          "mean_both_wait_steps": 18.484375,
+          "mean_longest_joint_stationary_run": 18.4765625
+        },
+        "comparison": {
+          "difference_pp": -0.9906749202500564,
+          "environment_cluster_ci95_pp": [
+            -2.4307156782851194,
+            0.4058398988140921
+          ],
+          "environment_seed_clusters": 128,
+          "bootstrap_resamples": 10000
+        }
+      },
+      {
+        "training_seed": 503,
+        "baseline": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3709,
+          "fulfilled_orders": 1933,
+          "completion_rate": 0.5211647344297654,
+          "mean_deliveries": 7.55078125,
+          "mean_team_return": 59.375,
+          "mean_a_deliveries": 3.83984375,
+          "mean_b_deliveries": 3.7109375,
+          "mean_both_wait_steps": 20.71484375,
+          "mean_longest_joint_stationary_run": 18.765625
+        },
+        "intent_net_5step": {
+          "games": 256,
+          "environment_seeds": 128,
+          "arrived_orders": 3691,
+          "fulfilled_orders": 1920,
+          "completion_rate": 0.52018423191547,
+          "mean_deliveries": 7.5,
+          "mean_team_return": 58.59375,
+          "mean_a_deliveries": 3.7578125,
+          "mean_b_deliveries": 3.7421875,
+          "mean_both_wait_steps": 25.2578125,
+          "mean_longest_joint_stationary_run": 21.25390625
+        },
+        "comparison": {
+          "difference_pp": -0.09805025142953783,
+          "environment_cluster_ci95_pp": [
+            -1.326499711960295,
+            1.1495094238404182
+          ],
+          "environment_seed_clusters": 128,
+          "bootstrap_resamples": 10000
+        }
+      }
+    ],
+    "initial_policy": {
+      "games": 256,
+      "environment_seeds": 128,
+      "arrived_orders": 3671,
+      "fulfilled_orders": 1781,
+      "completion_rate": 0.4851539090166167,
+      "mean_deliveries": 6.95703125,
+      "mean_team_return": 40.3125,
+      "mean_a_deliveries": 3.50390625,
+      "mean_b_deliveries": 3.453125,
+      "mean_both_wait_steps": 27.16015625,
+      "mean_longest_joint_stationary_run": 23.98046875
+    },
+    "conditions": {
+      "baseline": {
+        "completion_rate": {
+          "mean": 0.520728117426376,
+          "sd_across_training_seeds": 0.01411683410183275
+        },
+        "mean_deliveries": {
+          "mean": 7.532552083333333,
+          "sd_across_training_seeds": 0.2582953968700775
+        },
+        "mean_team_return": {
+          "mean": 58.932291666666664,
+          "sd_across_training_seeds": 7.704857394784042
+        },
+        "mean_a_deliveries": {
+          "mean": 3.52734375,
+          "sd_across_training_seeds": 1.092640341118276
+        },
+        "mean_b_deliveries": {
+          "mean": 4.005208333333333,
+          "sd_across_training_seeds": 0.8403553432117769
+        },
+        "mean_both_wait_steps": {
+          "mean": 24.50390625,
+          "sd_across_training_seeds": 4.834851958129768
+        }
+      },
+      "intent_net_5step": {
+        "completion_rate": {
+          "mean": 0.5234972444088672,
+          "sd_across_training_seeds": 0.0029025318509707577
+        },
+        "mean_deliveries": {
+          "mean": 7.555989583333333,
+          "sd_across_training_seeds": 0.06105924004006956
+        },
+        "mean_team_return": {
+          "mean": 60.338541666666664,
+          "sd_across_training_seeds": 2.0377500166135034
+        },
+        "mean_a_deliveries": {
+          "mean": 3.77734375,
+          "sd_across_training_seeds": 0.24862291626514943
+        },
+        "mean_b_deliveries": {
+          "mean": 3.7786458333333335,
+          "sd_across_training_seeds": 0.2868989272655892
+        },
+        "mean_both_wait_steps": {
+          "mean": 22.037760416666668,
+          "sd_across_training_seeds": 3.3989994446799923
+        }
+      }
+    },
+    "mean_difference_pp": 0.276912698249121
+  },
+  "evaluation": {
+    "paired_training_seeds": [
+      {
+        "training_seed": 501,
+        "baseline": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7285,
+          "fulfilled_orders": 3684,
+          "completion_rate": 0.5056966369251887,
+          "mean_deliveries": 7.1953125,
+          "mean_team_return": 51.6796875,
+          "mean_a_deliveries": 2.263671875,
+          "mean_b_deliveries": 4.931640625,
+          "mean_both_wait_steps": 28.796875,
+          "mean_longest_joint_stationary_run": 24.4375
+        },
+        "intent_net_5step": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7411,
+          "fulfilled_orders": 3904,
+          "completion_rate": 0.5267845095128862,
+          "mean_deliveries": 7.625,
+          "mean_team_return": 63.75,
+          "mean_a_deliveries": 3.47265625,
+          "mean_b_deliveries": 4.15234375,
+          "mean_both_wait_steps": 19.91796875,
+          "mean_longest_joint_stationary_run": 17.486328125
+        },
+        "comparison": {
+          "difference_pp": 2.108787258769751,
+          "environment_cluster_ci95_pp": [
+            1.1810968018082368,
+            3.0229749976504143
+          ],
+          "environment_seed_clusters": 256,
+          "bootstrap_resamples": 10000
+        }
+      },
+      {
+        "training_seed": 502,
+        "baseline": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7418,
+          "fulfilled_orders": 3919,
+          "completion_rate": 0.5283095173901321,
+          "mean_deliveries": 7.654296875,
+          "mean_team_return": 64.5703125,
+          "mean_a_deliveries": 4.390625,
+          "mean_b_deliveries": 3.263671875,
+          "mean_both_wait_steps": 23.07421875,
+          "mean_longest_joint_stationary_run": 20.15625
+        },
+        "intent_net_5step": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7386,
+          "fulfilled_orders": 3827,
+          "completion_rate": 0.5181424316274031,
+          "mean_deliveries": 7.474609375,
+          "mean_team_return": 59.609375,
+          "mean_a_deliveries": 3.923828125,
+          "mean_b_deliveries": 3.55078125,
+          "mean_both_wait_steps": 17.876953125,
+          "mean_longest_joint_stationary_run": 18.228515625
+        },
+        "comparison": {
+          "difference_pp": -1.0167085762728956,
+          "environment_cluster_ci95_pp": [
+            -1.9393401913994295,
+            -0.09187163358182657
+          ],
+          "environment_seed_clusters": 256,
+          "bootstrap_resamples": 10000
+        }
+      },
+      {
+        "training_seed": 503,
+        "baseline": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7376,
+          "fulfilled_orders": 3872,
+          "completion_rate": 0.5249457700650759,
+          "mean_deliveries": 7.5625,
+          "mean_team_return": 62.65625,
+          "mean_a_deliveries": 3.90625,
+          "mean_b_deliveries": 3.65625,
+          "mean_both_wait_steps": 21.349609375,
+          "mean_longest_joint_stationary_run": 20.12890625
+        },
+        "intent_net_5step": {
+          "games": 512,
+          "environment_seeds": 256,
+          "arrived_orders": 7329,
+          "fulfilled_orders": 3838,
+          "completion_rate": 0.523673079547005,
+          "mean_deliveries": 7.49609375,
+          "mean_team_return": 61.40625,
+          "mean_a_deliveries": 3.876953125,
+          "mean_b_deliveries": 3.619140625,
+          "mean_both_wait_steps": 22.453125,
+          "mean_longest_joint_stationary_run": 20.169921875
+        },
+        "comparison": {
+          "difference_pp": -0.12726905180708847,
+          "environment_cluster_ci95_pp": [
+            -1.0154464811279689,
+            0.7765139969989844
+          ],
+          "environment_seed_clusters": 256,
+          "bootstrap_resamples": 10000
+        }
+      }
+    ],
+    "initial_policy": {
+      "games": 512,
+      "environment_seeds": 256,
+      "arrived_orders": 7236,
+      "fulfilled_orders": 3470,
+      "completion_rate": 0.47954671088999445,
+      "mean_deliveries": 6.77734375,
+      "mean_team_return": 36.015625,
+      "mean_a_deliveries": 3.435546875,
+      "mean_b_deliveries": 3.341796875,
+      "mean_both_wait_steps": 31.677734375,
+      "mean_longest_joint_stationary_run": 30.107421875
+    },
+    "conditions": {
+      "baseline": {
+        "completion_rate": {
+          "mean": 0.5196506414601322,
+          "sd_across_training_seeds": 0.012200999177838831
+        },
+        "mean_deliveries": {
+          "mean": 7.470703125,
+          "sd_across_training_seeds": 0.24287170238288233
+        },
+        "mean_team_return": {
+          "mean": 59.635416666666664,
+          "sd_across_training_seeds": 6.9560138544636025
+        },
+        "mean_a_deliveries": {
+          "mean": 3.5201822916666665,
+          "sd_across_training_seeds": 1.1147953200252188
+        },
+        "mean_b_deliveries": {
+          "mean": 3.9505208333333335,
+          "sd_across_training_seeds": 0.8720529973901594
+        },
+        "mean_both_wait_steps": {
+          "mean": 24.406901041666668,
+          "sd_across_training_seeds": 3.898393629460486
+        }
+      },
+      "intent_net_5step": {
+        "completion_rate": {
+          "mean": 0.5228666735624315,
+          "sd_across_training_seeds": 0.004377110405696441
+        },
+        "mean_deliveries": {
+          "mean": 7.531901041666667,
+          "sd_across_training_seeds": 0.08133853099453517
+        },
+        "mean_team_return": {
+          "mean": 61.588541666666664,
+          "sd_across_training_seeds": 2.076322840133088
+        },
+        "mean_a_deliveries": {
+          "mean": 3.7578125,
+          "sd_across_training_seeds": 0.24806225346028943
+        },
+        "mean_b_deliveries": {
+          "mean": 3.7740885416666665,
+          "sd_across_training_seeds": 0.32935695379188173
+        },
+        "mean_both_wait_steps": {
+          "mean": 20.082682291666668,
+          "sd_across_training_seeds": 2.292528117710127
+        }
+      }
+    },
+    "mean_difference_pp": 0.3216032102299223
+  },
+  "interpretation": "This comparison measures the effect of a frozen five-step IntentNet with sampled A and B managers and sampled workers throughout training and evaluation. Both arms continue the same original HA2 starting checkpoint. Confidence intervals describe evaluation uncertainty, not training-seed uncertainty."
+}

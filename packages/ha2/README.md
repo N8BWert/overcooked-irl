@@ -26,17 +26,19 @@ evaluation during training and the intent-conditioned runner. `--stochastic`
 remains an explicit alias for the default. Use `--deterministic-manager` only for
 a greedy comparison; `--deterministic-worker` can stall in narrow passages.
 
-The default baseline is the completed seed-501 endpoint of the sampled rerun.
-Its Manager receives 524,288 additional transitions from the original
-200,000-step policy, against a frozen sampled partner; its Worker is unchanged.
-Training and every evaluation use sampled Managers and Workers, 20 menu1 recipes,
-225-step order deadlines and 900-step games. Seed 501 was fixed before results.
-In 512 held-out games it fulfilled 3,684 of 7,285 orders (50.57%).
-See `checkpoints/ha2-menu20/validation.json` for counts and scope, and
-`training_provenance.json` in the same bundle for the training and coplay checks.
-These scores use the original frozen partner; running `ha2 evaluate` with two
-copies of the learned endpoint is a separate self-play evaluation. The full
-three-seed baseline / five-step IntentNet comparison is still running.
+The default baseline and `ha2-intent-both` bundles are the seed-501 endpoints of
+the [sampled baseline / five-step IntentNet comparison](../../experiments/ha2_sampled_20261213/README.md).
+Each Manager receives 524,288 additional transitions from the original
+200,000-step policy, against a frozen sampled partner. Worker and IntentNet
+weights remain fixed. Training and every evaluation use sampled Managers and
+Workers, 20 menu1 recipes, 225-step order deadlines and 900-step games.
+All six endpoints from seeds 501, 502 and 503 are included under
+`checkpoints/ha2-sampled-comparison`; the default seed was fixed before results.
+Independent evaluation averages 51.97% completion for baseline and 52.29% for
+five-step IntentNet (+0.32 percentage points), with mixed differences across seeds.
+See each bundle's `validation.json` and the experiment report for counts.
+Those scores use the original frozen partner; running `ha2 evaluate` with two
+copies of a learned endpoint is a separate self-play evaluation.
 
 ## Train
 

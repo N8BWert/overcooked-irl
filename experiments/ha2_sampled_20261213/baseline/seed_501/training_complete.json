@@ -1,0 +1,9 @@
+{
+  "additional_a_steps": 524288,
+  "cumulative_a_steps": 724288,
+  "completed_games": 576,
+  "distinct_environment_seeds": 576,
+  "frozen_parameters_verified": true,
+  "initial_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "final_sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4"
+}

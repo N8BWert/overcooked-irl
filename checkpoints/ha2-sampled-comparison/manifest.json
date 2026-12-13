@@ -1,0 +1,250 @@
+{
+  "experiment": "experiments/ha2_sampled_20261213",
+  "default_seed": 501,
+  "selection": "All six fixed endpoints; defaults preselected before results.",
+  "bundles": [
+    {
+      "path": "checkpoints/ha2-sampled-comparison/baseline/seed_501",
+      "condition": "baseline",
+      "training_seed": 501,
+      "files": {
+        "config.json": {
+          "sha256": "18c48434889629d37d0a8a534ac65c1d460a60da4f1f7c884e82e99faedeb481",
+          "bytes": 7645
+        },
+        "manager.zip": {
+          "sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+          "bytes": 1269860
+        },
+        "training_provenance.json": {
+          "sha256": "137452961466394a39beeb42c3a7b4e6a22552baa5d6fca45fbdbf408f115265",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "ceb8fe0404a2770b0d39cd9f0bbeafa39d36dbcc2f8e1045e2685068ac71d97e",
+          "bytes": 2519
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/baseline/seed_502",
+      "condition": "baseline",
+      "training_seed": 502,
+      "files": {
+        "config.json": {
+          "sha256": "d5f6d6fb83ad51c4b92c14c50a197726cdbe0194f3d8938330947da101b0b693",
+          "bytes": 7645
+        },
+        "manager.zip": {
+          "sha256": "9e7839792dc8694008e3874f57ea3858a18f1a2b634ba282761e1926751bdcbc",
+          "bytes": 1269856
+        },
+        "training_provenance.json": {
+          "sha256": "8df810432d0093868bb013edf51af415bd9ed7b9272465a5d16eff752f4c8742",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "14ebf3e8a868fb3ddce0dab94eaae68d3868a692d7fd7d04a7b298bca0955403",
+          "bytes": 2523
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/baseline/seed_503",
+      "condition": "baseline",
+      "training_seed": 503,
+      "files": {
+        "config.json": {
+          "sha256": "72aa6502f38635e5bcfbceca979373aba3c3afe414953ba6c302d3c2276ff6a8",
+          "bytes": 7645
+        },
+        "manager.zip": {
+          "sha256": "5aa497f610e7f218a55cd9b0b0b350b180c893d95c561e9255db7d6a39b12476",
+          "bytes": 1269860
+        },
+        "training_provenance.json": {
+          "sha256": "8de743e9b94b197fd34dc95e421c479a2285255a598e35018da6b94b83a1009d",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "28b30ef13f7164bea89ec615175e6777941e15fcd78c2b50b3efa65afa9af253",
+          "bytes": 2515
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/intent_net_5step/seed_501",
+      "condition": "intent_net_5step",
+      "training_seed": 501,
+      "files": {
+        "config.json": {
+          "sha256": "061ffe43971549b18805350ded2c153f4408b0aa914baa6943d2c7f5e2ec1fd1",
+          "bytes": 7896
+        },
+        "manager.zip": {
+          "sha256": "7fe337f76887d0a1e6f78d4a4e2bcdb38cfb6367df60269fbbf9abf10c8f2929",
+          "bytes": 1387981
+        },
+        "training_provenance.json": {
+          "sha256": "0906fcee02ea5e66487b8ff32f17c4b5c8fc122aba9d3e3ceb800239787145a1",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "79d08484a170d44cc6b52a77636f7284be66e26e2645184881f01096629b0390",
+          "bytes": 2529
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/intent_net_5step/seed_502",
+      "condition": "intent_net_5step",
+      "training_seed": 502,
+      "files": {
+        "config.json": {
+          "sha256": "25923818cbfeeef72072e41ab1fd7b938e69d7e93974a3eed4ece41ac6527d19",
+          "bytes": 7896
+        },
+        "manager.zip": {
+          "sha256": "15049c13201f5f16b74fd047d01e51eae7b9db21862ef489f8f7ecbd1e70f16a",
+          "bytes": 1387977
+        },
+        "training_provenance.json": {
+          "sha256": "12b3b878aba23a4653a6c95db25e3b8c3ea3145362eaf58c438e0fb0d20eca04",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "806043ee1251b61cf40623c760feab7c31dc32c6e46c1f748f2a4105d5efbaa9",
+          "bytes": 2534
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/intent_net_5step/seed_503",
+      "condition": "intent_net_5step",
+      "training_seed": 503,
+      "files": {
+        "config.json": {
+          "sha256": "181b5e5bb8d375ab6a30f2c2a50f7bf4b0c09a34a8af07bb9048a3a5f52c9c99",
+          "bytes": 7896
+        },
+        "manager.zip": {
+          "sha256": "19199c98de71bb2b6fcc81889dae4dff34178cf95f89fa30f6b928534f5270a0",
+          "bytes": 1387981
+        },
+        "training_provenance.json": {
+          "sha256": "34d4d76d7e2ca2cad4f5387b98357154b99bce70d01f0ca72e97045d26f76348",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "ce0dfa464ff171da4c6622ee4a5bf66b39599df3bd73182a33a465d669853e51",
+          "bytes": 2523
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-sampled-comparison/frozen-partner",
+      "condition": "frozen_partner",
+      "training_seed": 88,
+      "files": {
+        "config.json": {
+          "sha256": "3f2897fa2711e5cfa7728cc8b680c3e7839cd5520e3658e5ddb889ca0cad2a6c",
+          "bytes": 7661
+        },
+        "manager.zip": {
+          "sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+          "bytes": 1266473
+        },
+        "training_provenance.json": {
+          "sha256": "794f8f417236e4bd687bf914620abbcbbcb8676ad3a3075ea7cc4af17de44a3d",
+          "bytes": 639
+        },
+        "validation.json": {
+          "sha256": "0411ae804cb08173dbaeb52fb97d06c24f1861551893ee46f16ce224524ad535",
+          "bytes": 2531
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-menu20",
+      "condition": "baseline",
+      "training_seed": 501,
+      "files": {
+        "config.json": {
+          "sha256": "18c48434889629d37d0a8a534ac65c1d460a60da4f1f7c884e82e99faedeb481",
+          "bytes": 7645
+        },
+        "manager.zip": {
+          "sha256": "7e301cd2be78cc55f4ad4cef27cf3a88f63fad01b3a19092f635a192907e82d4",
+          "bytes": 1269860
+        },
+        "training_provenance.json": {
+          "sha256": "137452961466394a39beeb42c3a7b4e6a22552baa5d6fca45fbdbf408f115265",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "ceb8fe0404a2770b0d39cd9f0bbeafa39d36dbcc2f8e1045e2685068ac71d97e",
+          "bytes": 2519
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    },
+    {
+      "path": "checkpoints/ha2-intent-both",
+      "condition": "intent_net_5step",
+      "training_seed": 501,
+      "files": {
+        "config.json": {
+          "sha256": "061ffe43971549b18805350ded2c153f4408b0aa914baa6943d2c7f5e2ec1fd1",
+          "bytes": 7896
+        },
+        "manager.zip": {
+          "sha256": "7fe337f76887d0a1e6f78d4a4e2bcdb38cfb6367df60269fbbf9abf10c8f2929",
+          "bytes": 1387981
+        },
+        "training_provenance.json": {
+          "sha256": "0906fcee02ea5e66487b8ff32f17c4b5c8fc122aba9d3e3ceb800239787145a1",
+          "bytes": 645
+        },
+        "validation.json": {
+          "sha256": "79d08484a170d44cc6b52a77636f7284be66e26e2645184881f01096629b0390",
+          "bytes": 2529
+        },
+        "worker.zip": {
+          "sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+          "bytes": 492449
+        }
+      }
+    }
+  ]
+}
