@@ -31,10 +31,12 @@ class IntentSelfPlay(VecEnv):
         motion_worker=None,
         intent=None,
         fcp_pool=None,
+        feed="both",
     ):
         self.task_manager = manager
         self.motion_worker = motion_worker
         self.intent = intent
+        self.feed = feed
         self.world = World(
             layout,
             menu,
@@ -123,6 +125,7 @@ class IntentSelfPlay(VecEnv):
             manager=self.task_manager,
             worker=self.motion_worker,
             intent=self.intent,
+            feed=self.feed,
         )
         return np.concatenate([base, extra], axis=-1).astype(np.float32)
 

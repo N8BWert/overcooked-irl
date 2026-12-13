@@ -1,0 +1,116 @@
+{
+  "source": "human",
+  "people": 18,
+  "held_out_seed": 815709,
+  "epoch": 23,
+  "trunk": "ha2",
+  "task_counts": {
+    "get_onion": 1827,
+    "get_tomato": 1832,
+    "get_broccoli": 1604,
+    "get_mushroom": 1728,
+    "get_plate": 996,
+    "fill_pot_0": 2108,
+    "fill_pot_1": 1762,
+    "fill_pot_2": 1333,
+    "fill_pot_3": 254,
+    "get_soup_pot_0": 477,
+    "get_soup_pot_1": 396,
+    "get_soup_pot_2": 246,
+    "get_soup_pot_3": 33,
+    "deliver": 784,
+    "put_on_counter": 433,
+    "get_from_counter": 255,
+    "wait": 132
+  },
+  "members": [
+    {
+      "seed": 789393,
+      "agent": 0
+    },
+    {
+      "seed": 789393,
+      "agent": 1
+    },
+    {
+      "seed": 751974,
+      "agent": 0
+    },
+    {
+      "seed": 751974,
+      "agent": 1
+    },
+    {
+      "seed": 359743,
+      "agent": 0
+    },
+    {
+      "seed": 359743,
+      "agent": 1
+    },
+    {
+      "seed": 62408,
+      "agent": 0
+    },
+    {
+      "seed": 62408,
+      "agent": 1
+    },
+    {
+      "seed": 378111,
+      "agent": 0
+    },
+    {
+      "seed": 378111,
+      "agent": 1
+    },
+    {
+      "seed": 293228,
+      "agent": 0
+    },
+    {
+      "seed": 293228,
+      "agent": 1
+    },
+    {
+      "seed": 527558,
+      "agent": 0
+    },
+    {
+      "seed": 527558,
+      "agent": 1
+    },
+    {
+      "seed": 367579,
+      "agent": 0
+    },
+    {
+      "seed": 367579,
+      "agent": 1
+    },
+    {
+      "seed": 212961,
+      "agent": 0
+    },
+    {
+      "seed": 212961,
+      "agent": 1
+    },
+    {
+      "seed": 815709,
+      "agent": 0,
+      "held_out": true
+    },
+    {
+      "seed": 815709,
+      "agent": 1,
+      "held_out": true
+    }
+  ],
+  "train_loss": 1.4257771112300732,
+  "train_task": 0.8180864197530864,
+  "train_step": 0.5990740740740741,
+  "held_out_loss": 3.8259805875354345,
+  "held_out_task": 0.5133333333333333,
+  "held_out_step": 0.6027777777777777
+}

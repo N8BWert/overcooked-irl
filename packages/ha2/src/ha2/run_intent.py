@@ -34,8 +34,10 @@ def partner_settings(args, previous):
         source = None
     baseline = args.intent_baseline or previous.get("intent_baseline")
     path = args.intent_path or previous.get("intent_path")
+    feed = args.intent_feed or previous.get("intent_feed") or "both"
     return {
         "intent_source": source,
+        "intent_feed": feed,
         "intent_baseline": str(Path(baseline).resolve()) if baseline else None,
         "intent_path": str(Path(path).resolve()) if path else None,
     }
@@ -50,6 +52,7 @@ def open_game(settings, worker_path):
         motion_worker=motion_worker,
         intent=intent,
         worker=worker,
+        feed=settings.get("intent_feed") or "both",
         **plain,
     )
 
@@ -198,6 +201,7 @@ def train(args):
             "menu_recipe_mask": recipe_mask,
             "order_action_mask": order_mask,
             "intent_source": settings["intent_source"],
+            "intent_feed": settings["intent_feed"],
             "intent_baseline": settings["intent_baseline"],
             "intent_path": settings["intent_path"],
         }
@@ -259,6 +263,10 @@ def train(args):
 def evaluate(args):
     output = Path(args.output)
     config = json.loads((output / "config.json").read_text(encoding="utf-8"))
+    if args.intent_path:
+        config["intent_path"] = str(Path(args.intent_path).resolve())
+    if args.intent_feed:
+        config["intent_feed"] = args.intent_feed
     if config.get("action_repeat", 1) != 1:
         raise ValueError(
             "This temporal experiment requires its archived implementation."
@@ -311,6 +319,7 @@ def evaluate(args):
     )
     task_manager, motion_worker, intent_net = open_task_models(config)
     w.check_specification(config)
+    feed = config.get("intent_feed", "both")
     reports = []
     screen = clock = None
     if args.render:
@@ -337,6 +346,7 @@ def evaluate(args):
                     manager=task_manager,
                     worker=motion_worker,
                     intent=intent_net,
+                    feed=feed,
                 )
                 inputs = np.concatenate([base, extra], axis=-1).astype(np.float32)
                 masks = np.stack([w.mask(a) for a in range(2)])
@@ -408,11 +418,8 @@ def main():
     parser.add_argument("--layout", default="kitchen")
     parser.add_argument("--menu", default="onion")
     parser.add_argument("--output", default="checkpoints/ha2-intent")
-    parser.add_argument(
-        "--intent-source",
-        choices=["ground-truth", "intent"],
-        help="Frozen network used to generate intent features",
-    )
+    parser.add_argument("--intent-source", choices=["ground-truth", "intent"])
+    parser.add_argument("--intent-feed", choices=["task", "motion", "both"])
     parser.add_argument("--intent-baseline", help="Checkpoint whose task and next-action directions are copied")
     parser.add_argument("--intent-path", help="Trained intent network, checkpoints/.../intent.pt")
     parser.add_argument("--steps", type=int, default=100000)

@@ -6,7 +6,7 @@
   "intent_source": "intent",
   "intent_feed": "both",
   "intent_baseline": "D:\\overcooked\\checkpoints\\ha2-menu20",
-  "intent_path": "D:\\overcooked\\checkpoints\\intent-human\\intent.pt",
+  "intent_path": "D:\\overcooked\\checkpoints\\intentNet\\intent.pt",
   "intent_cluster": 0,
   "tasks": [
     "get_onion",
