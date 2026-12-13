@@ -16,6 +16,7 @@ from ha2.build_intent_vector import build_intent_vector, open_task_models
 from ha2.evaluation import OrderAudit
 from ha2.ha2_intent_training import IntentSelfPlay
 from ha2.parallel_intent import ParallelSelfPlay
+from ha2.run import load_fcp_pool
 from ha2.training import Progress, SelfPlay
 from ha2.world import World
 
@@ -29,6 +30,8 @@ def save_report(path, report):
 
 def partner_settings(args, previous):
     source = args.intent_source or previous.get("intent_source")
+    if source == "fcp":
+        source = None
     baseline = args.intent_baseline or previous.get("intent_baseline")
     path = args.intent_path or previous.get("intent_path")
     feed = args.intent_feed or previous.get("intent_feed") or "both"
@@ -57,6 +60,10 @@ def open_game(settings, worker_path):
 def train(args):
     if args.stage != "manager":
         raise ValueError("This runner trains the manager. Put the frozen worker.zip in the output directory.")
+    fcp_pool_path = (
+        Path(args.fcp_pool).expanduser().resolve() if args.fcp_pool else None
+    )
+    fcp_pool = load_fcp_pool(fcp_pool_path) if fcp_pool_path else None
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     config_path = output / "config.json"
@@ -77,6 +84,16 @@ def train(args):
                 "This temporal experiment requires its archived implementation."
             )
         if args.resume:
+            previous_fcp_pool = previous.get("fcp_pool")
+            current_fcp_pool = (
+                {"file": str(fcp_pool_path), "entries": fcp_pool}
+                if fcp_pool
+                else None
+            )
+            if previous_fcp_pool != current_fcp_pool:
+                raise ValueError(
+                    "The FCP pool differs from the saved training configuration."
+                )
             order_mask = previous.get("order_action_mask", False)
             order_shaping = previous.get("order_shaping", False)
             gamma = previous.get("gamma", 0.99)
@@ -95,6 +112,12 @@ def train(args):
         raise ValueError(
             "Use a new output directory to retrain the worker; this manager requires its fixed worker."
         )
+    intent_settings = partner_settings(args, previous)
+    if intent_settings["intent_source"] is None:
+        raise ValueError(
+            "Set --intent-source and its checkpoint path, or use an output directory "
+            "with saved intent settings."
+        )
     settings = {
         "stage": args.stage,
         "layout": args.layout,
@@ -107,7 +130,8 @@ def train(args):
         "gamma": gamma,
         "reward_scale": reward_scale,
         "order_shaping": order_shaping,
-        **partner_settings(args, previous),
+        **intent_settings,
+        "fcp_pool": fcp_pool,
     }
     worker_path = str((output / "worker.zip").resolve())
     if args.games > 1:
@@ -155,7 +179,12 @@ def train(args):
             "environment": specification,
             "parallel_games": args.games,
             "shared_parameters": True,
-            "fcp": False,
+            "fcp": fcp_pool is not None,
+            "fcp_pool": (
+                {"file": str(fcp_pool_path), "entries": fcp_pool}
+                if fcp_pool
+                else None
+            ),
             "cogrid_version": importlib.metadata.version("cogrid"),
             "gamma": model.gamma,
             "entropy_coefficient": model.ent_coef,
@@ -184,7 +213,12 @@ def train(args):
             json.dumps(metadata, indent=2), encoding="utf-8"
         )
         print(
-            f"Training {args.stage}: {args.steps} agent transitions, shared-policy self-play.",
+            f"Training {args.stage}: {args.steps} agent transitions, "
+            + (
+                "against a randomly sampled FCP partner."
+                if fcp_pool
+                else "shared-policy self-play."
+            ),
             flush=True,
         )
         if args.stage == "manager" and not args.resume:
@@ -390,7 +424,16 @@ def main():
     parser.add_argument("--intent-path", help="Trained intent network, checkpoints/.../intent.pt")
     parser.add_argument("--steps", type=int, default=100000)
     parser.add_argument(
-        "--games", type=int, default=1, help="Independent parallel self-play games"
+        "--games",
+        "--agmes",
+        dest="games",
+        type=int,
+        default=1,
+        help="Independent parallel self-play games",
+    )
+    parser.add_argument(
+        "--fcp-pool",
+        help="JSON file of FCP HistoryEntry checkpoints for manager co-play training",
     )
     parser.add_argument("--hidden-size", type=int, default=128)
     parser.add_argument("--rollout-steps", type=int, default=256)
@@ -431,6 +474,8 @@ def main():
         help="Use argmax worker actions (may deadlock in narrow passages)",
     )
     args = parser.parse_args()
+    if args.command != "train" and args.fcp_pool:
+        parser.error("--fcp-pool is only available with manager training.")
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)

@@ -1,0 +1,689 @@
+{
+  "layout": "kitchen",
+  "menu": "menu1",
+  "horizon": 900,
+  "observation": "manager features plus partner task and next-action directions",
+  "tasks": [
+    "get_onion",
+    "get_tomato",
+    "get_broccoli",
+    "get_mushroom",
+    "get_plate",
+    "fill_pot_0",
+    "fill_pot_1",
+    "fill_pot_2",
+    "fill_pot_3",
+    "get_soup_pot_0",
+    "get_soup_pot_1",
+    "get_soup_pot_2",
+    "get_soup_pot_3",
+    "deliver",
+    "put_on_counter",
+    "get_from_counter",
+    "wait"
+  ],
+  "environment": {
+    "layout": [
+      "CCCCCC CuuuuC",
+      "O    C C  + C",
+      "T    CCC    C",
+      "B           X",
+      "M    CCC    X",
+      "C    C C    C",
+      "C    C C  + C",
+      "CCCCCC C====C"
+    ],
+    "orders": {
+      "spawn_probs": {
+        "soup_broccoli_broccoli_broccoli": 0.0012,
+        "soup_broccoli_broccoli_mushroom": 0.0012,
+        "soup_broccoli_broccoli_onion": 0.0012,
+        "soup_broccoli_broccoli_tomato": 0.0012,
+        "soup_broccoli_mushroom_mushroom": 0.0012,
+        "soup_broccoli_mushroom_onion": 0.0012,
+        "soup_broccoli_mushroom_tomato": 0.0012,
+        "soup_broccoli_onion_onion": 0.0012,
+        "soup_broccoli_onion_tomato": 0.0012,
+        "soup_broccoli_tomato_tomato": 0.0012,
+        "soup_mushroom_mushroom_mushroom": 0.0012,
+        "soup_mushroom_mushroom_onion": 0.0012,
+        "soup_mushroom_mushroom_tomato": 0.0012,
+        "soup_mushroom_onion_onion": 0.0012,
+        "soup_mushroom_onion_tomato": 0.0012,
+        "soup_mushroom_tomato_tomato": 0.0012,
+        "onion_soup": 0.0012,
+        "soup_onion_onion_tomato": 0.0012,
+        "soup_onion_tomato_tomato": 0.0012,
+        "tomato_soup": 0.0012
+      },
+      "max_active": 3,
+      "time_limit": 500
+    },
+    "horizon": 900,
+    "recipes": [
+      {
+        "result": "soup_broccoli_broccoli_broccoli",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "broccoli"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_mushroom",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_onion",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_broccoli_tomato",
+        "ingredients": [
+          "broccoli",
+          "broccoli",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_mushroom",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_onion",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_mushroom_tomato",
+        "ingredients": [
+          "broccoli",
+          "mushroom",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_onion_onion",
+        "ingredients": [
+          "broccoli",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_onion_tomato",
+        "ingredients": [
+          "broccoli",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_broccoli_tomato_tomato",
+        "ingredients": [
+          "broccoli",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_mushroom",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "mushroom"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_onion",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_mushroom_tomato",
+        "ingredients": [
+          "mushroom",
+          "mushroom",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_onion_onion",
+        "ingredients": [
+          "mushroom",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_onion_tomato",
+        "ingredients": [
+          "mushroom",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_mushroom_tomato_tomato",
+        "ingredients": [
+          "mushroom",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "onion_soup",
+        "ingredients": [
+          "onion",
+          "onion",
+          "onion"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_onion_onion_tomato",
+        "ingredients": [
+          "onion",
+          "onion",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "soup_onion_tomato_tomato",
+        "ingredients": [
+          "onion",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      },
+      {
+        "result": "tomato_soup",
+        "ingredients": [
+          "tomato",
+          "tomato",
+          "tomato"
+        ],
+        "cook_time": 20
+      }
+    ],
+    "layouts_sha256": "f70c3e743e8add72fc844dcdc8130c239a7d862afa33ac6122635bceb4fbb8aa"
+  },
+  "parallel_games": 8,
+  "shared_parameters": true,
+  "fcp": true,
+  "fcp_pool": {
+    "file": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/fcp_training_checkpoints.json",
+    "entries": [
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/snapshots/260000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/1/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/2/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/snapshots/160000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/3/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/snapshots/200000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/4/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/snapshots/100000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/5/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/snapshots/120000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/6/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/7/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/snapshots/280000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/8/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/9/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/10/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/11/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/snapshots/340000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/12/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/snapshots/280000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/13/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/14/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/snapshots/240000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/15/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/16/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/snapshots/200000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/17/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/snapshots/60000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/18/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/snapshots/40000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/19/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/snapshots/100000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/20/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/21/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/snapshots/320000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/22/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/snapshots/260000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/23/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/snapshots/20000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/24/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/snapshots/360000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/25/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/snapshots/80000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/26/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/snapshots/180000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/27/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/snapshots/140000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/28/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/snapshots/120000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/29/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/snapshots/260000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/30/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/snapshots/300000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/31/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/snapshots/20000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/32/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/snapshots/180000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/33/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/snapshots/140000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/34/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/initial/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/snapshots/400000/manager.zip"
+      },
+      {
+        "worker_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/ha2/fcp/pool/35/snapshots/400000/manager.zip"
+      }
+    ]
+  },
+  "cogrid_version": "0.3.2",
+  "gamma": 0.995,
+  "entropy_coefficient": 0.02,
+  "manager_reward_scale": 0.05,
+  "order_shaping": 2,
+  "worker_inference": "sampled",
+  "task_rules": "plate demand; fallback wait; active-order compatibility and duplicate-delivery reservation",
+  "feature_version": 3,
+  "menu_recipe_mask": true,
+  "order_action_mask": true,
+  "intent_source": "intent",
+  "intent_baseline": null,
+  "intent_path": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/experiments/intent_net_supervised/seed_0/intent.pt",
+  "worker_sha256": "c899823d4d72e6d3fb596b92eaea0d7da19e866abe0cae604c2940fcf3184e86"
+}

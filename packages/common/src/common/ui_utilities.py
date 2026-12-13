@@ -6,7 +6,8 @@ import numpy as np
 import pygame
 from cogrid.cogrid_env import CoGridEnv
 from cogrid.envs.overcooked import v2_objects
-from layouts import ORDER_TIME_LIMIT
+
+from common import ORDER_TIME_LIMIT
 
 INGREDIENT_COLORS = {
     "onion": (255, 200, 50),

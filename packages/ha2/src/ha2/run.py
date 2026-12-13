@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from fcp.history import parse_history_file
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
 
@@ -25,7 +26,80 @@ def save_report(path, report):
     return path
 
 
+def load_fcp_pool(path):
+    entries = parse_history_file(str(path))
+    if not entries:
+        raise ValueError(f"FCP checkpoint pool is empty: {path}")
+    pool = []
+    for index, entry in enumerate(entries, start=1):
+        worker = Path(entry.worker_checkpoint).expanduser().resolve()
+        manager = Path(entry.manager_checkpoint).expanduser().resolve()
+        if not worker.is_file():
+            raise FileNotFoundError(
+                f"FCP pool entry {index} worker checkpoint does not exist: {worker}"
+            )
+        if not manager.is_file():
+            raise FileNotFoundError(
+                f"FCP pool entry {index} manager checkpoint does not exist: {manager}"
+            )
+        pool.append(
+            {
+                "worker_checkpoint": str(worker),
+                "manager_checkpoint": str(manager),
+            }
+        )
+    return pool
+
+
+def manager_checkpoints(output):
+    checkpoints = []
+    initial = output / "initial"
+    if (initial / "manager.zip").is_file():
+        checkpoints.append(initial)
+
+    snapshots = output / "snapshots"
+    if snapshots.is_dir():
+        checkpoints.extend(
+            sorted(
+                (
+                    path
+                    for path in snapshots.iterdir()
+                    if path.is_dir() and (path / "manager.zip").is_file()
+                ),
+                key=lambda path: (
+                    (0, int(path.name)) if path.name.isdigit() else (1, path.name)
+                ),
+            )
+        )
+
+    if (output / "manager.zip").is_file():
+        checkpoints.append(output)
+
+    if not checkpoints:
+        raise FileNotFoundError(
+            f"No manager checkpoints found under {output} (expected manager.zip, "
+            "initial/manager.zip, or snapshots/<step>/manager.zip)."
+        )
+    return checkpoints
+
+
 def train(args):
+    if args.checkpoint_every <= 0:
+        raise ValueError("--checkpoint-every must be a positive number of steps.")
+    if args.evaluate_checkpoints and args.checkpoint_eval_episodes <= 0:
+        raise ValueError("--checkpoint-eval-episodes must be a positive number.")
+    if args.evaluate_checkpoints and args.stage != "manager":
+        raise ValueError("--evaluate-checkpoints is only available for manager training.")
+    if args.fcp_pool and args.stage != "manager":
+        raise ValueError("--fcp-pool is only available for manager training.")
+
+    fcp_pool_path = (
+        Path(args.fcp_pool).expanduser().resolve() if args.fcp_pool else None
+    )
+    fcp_pool = load_fcp_pool(fcp_pool_path) if fcp_pool_path else None
+    fcp_pool_metadata = (
+        {"file": str(fcp_pool_path), "entries": fcp_pool} if fcp_pool else None
+    )
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     config_path = output / "config.json"
@@ -45,6 +119,10 @@ def train(args):
                 "This temporal experiment requires its archived implementation."
             )
         if args.resume:
+            if previous.get("fcp_pool") != fcp_pool_metadata:
+                raise ValueError(
+                    "The FCP pool differs from the saved training configuration."
+                )
             order_mask = previous.get("order_action_mask", False)
             order_shaping = previous.get("order_shaping", False)
             gamma = previous.get("gamma", 0.99)
@@ -75,6 +153,7 @@ def train(args):
         "gamma": gamma,
         "reward_scale": reward_scale,
         "order_shaping": order_shaping,
+        "fcp_pool": fcp_pool,
     }
     worker_path = (
         str((output / "worker.zip").resolve()) if args.stage == "manager" else None
@@ -93,6 +172,20 @@ def train(args):
                 "Environment differs from the saved training configuration."
             )
     try:
+        def evaluate_checkpoint(checkpoint_output):
+            print(f"Evaluating manager checkpoint: {checkpoint_output}", flush=True)
+            evaluate(
+                argparse.Namespace(
+                    output=checkpoint_output,
+                    seed=args.seed,
+                    worker_only=False,
+                    deterministic_worker=args.deterministic_worker,
+                    render=False,
+                    stochastic=False,
+                    episodes=args.checkpoint_eval_episodes,
+                )
+            )
+
         algorithm = PPO if args.stage == "worker" else MaskablePPO
         if args.resume:
             model = algorithm.load(path, env=env, device="cpu")
@@ -125,7 +218,8 @@ def train(args):
             "environment": specification,
             "parallel_games": args.games,
             "shared_parameters": True,
-            "fcp": False,
+            "fcp": fcp_pool is not None,
+            "fcp_pool": fcp_pool_metadata,
             "cogrid_version": importlib.metadata.version("cogrid"),
             "gamma": model.gamma,
             "entropy_coefficient": model.ent_coef,
@@ -150,7 +244,12 @@ def train(args):
             json.dumps(metadata, indent=2), encoding="utf-8"
         )
         print(
-            f"Training {args.stage}: {args.steps} agent transitions, shared-policy self-play.",
+            f"Training {args.stage}: {args.steps} agent transitions, "
+            + (
+                "against a randomly sampled FCP partner."
+                if fcp_pool
+                else "shared-policy self-play."
+            ),
             flush=True,
         )
         if args.stage == "manager" and not args.resume:
@@ -161,15 +260,32 @@ def train(args):
             model.save(initial / "manager")
             for name in ("worker.zip", "config.json"):
                 shutil.copy2(output / name, initial / name)
+            if args.evaluate_checkpoints:
+                evaluate_checkpoint(initial)
         started = time.monotonic()
+        progress = Progress(
+            path,
+            checkpoint_interval=args.checkpoint_every,
+            initial_timestep=model.num_timesteps,
+            checkpoint_callback=(
+                evaluate_checkpoint if args.evaluate_checkpoints else None
+            ),
+        )
         model.learn(
-            args.steps, callback=Progress(path), reset_num_timesteps=not args.resume
+            args.steps,
+            callback=progress,
+            reset_num_timesteps=not args.resume,
         )
         model.save(path)
         metadata["worker_sha256"] = hashlib.sha256(
             (output / "worker.zip").read_bytes()
         ).hexdigest()
         config_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+        if (
+            args.evaluate_checkpoints
+            and progress.last_snapshot != model.num_timesteps
+        ):
+            evaluate_checkpoint(output)
         with (output / "training_history.jsonl").open("a", encoding="utf-8") as log:
             log.write(
                 json.dumps(
@@ -194,6 +310,26 @@ def train(args):
 
 def evaluate(args):
     output = Path(args.output)
+    if getattr(args, "evaluate_checkpoints", False):
+        if args.worker_only:
+            raise ValueError("--evaluate-checkpoints requires Manager evaluation.")
+        checkpoints = manager_checkpoints(output)
+        for checkpoint in checkpoints:
+            relative_checkpoint = checkpoint.relative_to(output)
+            label = (
+                "final"
+                if relative_checkpoint == Path(".")
+                else relative_checkpoint.as_posix()
+            )
+            print(f"Evaluating manager checkpoint {label}", flush=True)
+            checkpoint_args = argparse.Namespace(**vars(args))
+            checkpoint_args.evaluate_checkpoints = False
+            checkpoint_args.manager_checkpoint = checkpoint / "manager"
+            checkpoint_args.report_directory = checkpoint
+            checkpoint_args.checkpoint_label = label
+            evaluate(checkpoint_args)
+        return
+
     config = json.loads((output / "config.json").read_text(encoding="utf-8"))
     if config.get("action_repeat", 1) != 1:
         raise ValueError(
@@ -236,7 +372,10 @@ def evaluate(args):
         print(json.dumps(report), flush=True)
         env.close()
         return
-    manager = MaskablePPO.load(output / "manager", device="cpu")
+    manager = MaskablePPO.load(
+        getattr(args, "manager_checkpoint", output / "manager"),
+        device="cpu",
+    )
     w = World(
         config["layout"],
         config["menu"],
@@ -319,10 +458,13 @@ def evaluate(args):
                 "team_return": score,
                 **audit.report(),
             }
+            if hasattr(args, "checkpoint_label"):
+                report["manager_checkpoint"] = args.checkpoint_label
             reports.append(report)
             print(json.dumps(report), flush=True)
     suffix = "_sampled" if args.stochastic else ""
-    report_path = output / f"evaluation_{args.seed}{suffix}.json"
+    report_directory = Path(getattr(args, "report_directory", output))
+    report_path = report_directory / f"evaluation_{args.seed}{suffix}.json"
     save_report(report_path, reports)
     w.env.close()
     if args.render:
@@ -337,6 +479,27 @@ def main():
     parser.add_argument("--menu", default="onion")
     parser.add_argument("--output", default="checkpoints/ha2-menu20")
     parser.add_argument("--steps", type=int, default=100000)
+    parser.add_argument(
+        "--fcp-pool",
+        help="JSON file of FCP HistoryEntry checkpoints for manager co-play training",
+    )
+    parser.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=200000,
+        help="Save numbered checkpoint snapshots every N training steps (default: 200000)",
+    )
+    parser.add_argument(
+        "--evaluate-checkpoints",
+        action="store_true",
+        help="Evaluate all manager checkpoints in the output directory using its final worker",
+    )
+    parser.add_argument(
+        "--checkpoint-eval-episodes",
+        type=int,
+        default=5,
+        help="Evaluation episodes per manager checkpoint (default: 5)",
+    )
     parser.add_argument(
         "--games", type=int, default=1, help="Independent parallel self-play games"
     )
@@ -385,6 +548,8 @@ def main():
     if args.command == "train":
         train(args)
     else:
+        if args.fcp_pool:
+            parser.error("--fcp-pool is only available with manager training.")
         evaluate(args)
 
 
