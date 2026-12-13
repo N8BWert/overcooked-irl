@@ -174,7 +174,7 @@ def train(args):
             "layout": args.layout,
             "menu": args.menu,
             "horizon": 900,
-            "observation": "manager features plus partner task and next-action directions",
+            "observation": "manager features plus partner task and five-step directions",
             "tasks": env.get_attr("tasks")[0],
             "environment": specification,
             "parallel_games": args.games,
@@ -420,7 +420,7 @@ def main():
     parser.add_argument("--output", default="checkpoints/ha2-intent")
     parser.add_argument("--intent-source", choices=["ground-truth", "intent"])
     parser.add_argument("--intent-feed", choices=["task", "motion", "both"])
-    parser.add_argument("--intent-baseline", help="Checkpoint whose task and next-action directions are copied")
+    parser.add_argument("--intent-baseline", help="Checkpoint whose task and five-step directions are copied")
     parser.add_argument("--intent-path", help="Trained intent network, checkpoints/.../intent.pt")
     parser.add_argument("--steps", type=int, default=100000)
     parser.add_argument(

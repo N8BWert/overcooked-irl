@@ -20,11 +20,7 @@ from intent_predictor.artifacts import text_sha256
 
 CARDINAL = {0, 1, 2, 3}
 LABEL_VERSION = "next-successful-interaction-v4-item-priority"
-MOTION_VERSION = "environment-offsets-0-to-0-direction-conditional"
-
-
-def motion_version(horizon=HORIZON):
-    return f"environment-offsets-0-to-{horizon - 1}-direction-conditional"
+MOTION_VERSION = f"environment-offsets-0-to-{HORIZON - 1}-direction-conditional"
 
 
 def validate_episode(episode):
@@ -44,7 +40,7 @@ def validate_episode(episode):
                 raise ValueError(f"Invalid action at {player} step {index}")
 
 
-def collect(directory, horizon=HORIZON):
+def collect(directory):
     files = sorted(Path(directory).glob("gameplay-*.json"))
     if not files:
         raise FileNotFoundError(f"No gameplay-*.json files in {directory}")
@@ -67,7 +63,7 @@ def collect(directory, horizon=HORIZON):
                 key = (episode["layout"], episode["menu"])
                 if key not in worlds:
                     worlds[key] = _world(*key)
-                traces = _episode(worlds[key], episode, horizon)
+                traces = _episode(worlds[key], episode)
                 for trace in traces:
                     trace.update(
                         source_file=path.name,
@@ -138,11 +134,11 @@ def _facing(world, agent):
     return face, int(world.state.object_type_map[face]) if inside else -1
 
 
-def _moves(actions, start, horizon=HORIZON):
+def _moves(actions, start):
     chosen = [
-        int(a) if int(a) in CARDINAL else -1 for a in actions[start : start + horizon]
+        int(a) if int(a) in CARDINAL else -1 for a in actions[start : start + HORIZON]
     ]
-    return chosen + [-1] * (horizon - len(chosen))
+    return chosen + [-1] * (HORIZON - len(chosen))
 
 
 def _task_labels(length, events):
@@ -156,7 +152,7 @@ def _task_labels(length, events):
     return tasks, deadlines
 
 
-def _episode(world, episode, horizon=HORIZON):
+def _episode(world, episode):
     validate_episode(episode)
     world.reset(seed=int(episode["seed"]))
     frames = [[], []]
@@ -208,7 +204,7 @@ def _episode(world, episode, horizon=HORIZON):
                 "task": tasks,
                 "event_step": deadlines,
                 "motion": np.asarray(
-                    [_moves(actions, i, horizon) for i in range(len(trace))], dtype=np.int64
+                    [_moves(actions, i) for i in range(len(trace))], dtype=np.int64
                 ),
                 "events": np.asarray([task for _, task in events], dtype=np.int64),
             }

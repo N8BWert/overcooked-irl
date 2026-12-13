@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from ha2.build_intent_vector import open_task_models
 from ha2.world import INGREDIENTS, World
-from intent_predictor import OBSERVATION, OBSERVATION_VERSION, TASKS
+from intent_predictor import HORIZON, MOVES, OBSERVATION, OBSERVATION_VERSION, TASKS
 from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION, _task
 
 
@@ -161,7 +161,8 @@ class ItemPriorityTests(unittest.TestCase):
                 with self.subTest(version=version, tasks=tasks):
                     torch.save(
                         {
-                            "horizon": 1,
+                            "horizon": HORIZON,
+                            "moves": MOVES,
                             "tasks": tasks,
                             "label_version": version,
                             "motion_version": MOTION_VERSION,

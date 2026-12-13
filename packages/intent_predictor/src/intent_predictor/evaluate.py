@@ -31,7 +31,7 @@ def main():
     )
     if saved.get("horizon") != HORIZON or tuple(saved.get("moves", ())) != MOVES:
         raise ValueError(
-            "Expected a one-step direction checkpoint; retrain with the current code"
+            "Expected a five-step four-direction checkpoint; train with the current code"
         )
     if saved.get("observation_version") != OBSERVATION_VERSION:
         raise ValueError("Checkpoint uses a different observation definition")

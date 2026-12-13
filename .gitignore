@@ -348,7 +348,7 @@ __pychache__/
 # API keys YAYYY
 *.env
 .env
-# Local training outputs. Tracked bundles: ha2-menu20, ha2-intent-both, intentNet.
+# Local training outputs. Reviewed model bundles can be retained explicitly.
 /checkpoints/*
 !/checkpoints/ha2-intent-both/
 !/checkpoints/intentNet/
@@ -367,12 +367,6 @@ __pychache__/
 !/checkpoints/ha2-menu20/config.json
 !/checkpoints/ha2-menu20/validation.json
 
-# IntentNet: keep the compact frozen result; diagnostic runs stay local.
+# IntentNet training outputs and experiment records stay local.
 /outputs/intent_net*/
-/experiments/intent_net_supervised/*
-!/experiments/intent_net_supervised/config.json
-!/experiments/intent_net_supervised/splits.json
-!/experiments/intent_net_supervised/results.json
-!/experiments/intent_net_supervised/seed_0/
-/experiments/intent_net_supervised/seed_0/*
-!/experiments/intent_net_supervised/seed_0/intent.pt
+/experiments/intent_net_supervised/

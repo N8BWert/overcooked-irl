@@ -1,4 +1,4 @@
-"""Partner-intent network for the HA2 manager."""
+"""Partner task and five-step direction prediction for the HA2 manager."""
 
 import numpy as np
 import torch
@@ -24,7 +24,7 @@ TASKS = (
     "wait",
 )
 MOVES = ("up", "down", "left", "right")
-HORIZON = 1
+HORIZON = 5
 OBSERVATION = 254
 OBSERVATION_VERSION = "manager-v3-original-counter-targets-254"
 FEEDS = ("task", "motion", "both")
@@ -44,19 +44,18 @@ def suffix_width(feed):
 
 
 class IntentNet(nn.Module):
-    def __init__(self, trunk="ha2", shared=True, observation=OBSERVATION, horizon=HORIZON):
+    def __init__(self, trunk="ha2", shared=True, observation=OBSERVATION):
         super().__init__()
         if trunk not in TRUNKS:
             raise ValueError(f"trunk must be one of {tuple(TRUNKS)}")
         widths = TRUNKS[trunk]
         self.shared = shared
-        self.horizon = horizon
         self.trunk = _mlp(observation, widths) if shared else None
         self.task_trunk = None if shared else _mlp(observation, widths)
         self.motion_trunk = None if shared else _mlp(observation, widths)
         feature = widths[-1]
         self.task_head = nn.Linear(feature, len(TASKS))
-        self.motion_head = nn.Linear(feature, horizon * len(MOVES))
+        self.motion_head = nn.Linear(feature, HORIZON * len(MOVES))
 
     def forward(self, observation):
         if self.shared:
@@ -66,7 +65,7 @@ class IntentNet(nn.Module):
             motion_feature = self.motion_trunk(observation)
         task = self.task_head(task_feature)
         motion = self.motion_head(motion_feature).reshape(
-            *observation.shape[:-1], self.horizon, len(MOVES)
+            *observation.shape[:-1], HORIZON, len(MOVES)
         )
         return task, motion
 

@@ -17,4 +17,4 @@ See [HA2 self-play](packages/ha2/README.md) for training and running the learned
 
 ## Supervised intent prediction
 
-See [Supervised IntentNet](packages/intent_predictor/README.md) for grouped data splits, training, checkpoint evaluation, and saved experiment statistics.
+See [Five-step IntentNet](packages/intent_predictor/README.md) for the fixed 17-task plus five-by-four-direction output, grouped data splits, training, and checkpoint evaluation.

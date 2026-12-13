@@ -72,10 +72,18 @@ Older checkpoints without a snapshot use the current environment with a warning.
 
 ## Intent-conditioned FCP manager
 
+IntentNet supplies 17 task probabilities and five groups of four direction
+probabilities. With `--intent-feed both`, the Manager input is 254 + 37 = 291
+values. The bundled `checkpoints/intentNet/intent.pt` uses this structure;
+see [Five-step IntentNet](../intent_predictor/README.md) for training and evaluation.
+The retained `ha2-intent-both` Managers also use this input width. Use
+`--intent-path` to select the feature network explicitly and override any saved
+machine-specific path.
+
 The intent-conditioned runner can train against the same `HistoryEntry` pool:
 
 ```powershell
-.\.venv\Scripts\ha2-intent.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20 --intent-source intent --intent-path experiments/intent_net_supervised/seed_0/intent.pt --fcp-pool fcp_training_checkpoints.json
+.\.venv\Scripts\ha2-intent.exe train --stage manager --menu menu1 --games 8 --steps 400000 --seed 88 --entropy-coef 0.02 --order-mask --order-shaping 2 --output checkpoints/new_menu20 --intent-source intent --intent-path checkpoints/intentNet/intent.pt --fcp-pool fcp_training_checkpoints.json
 ```
 
 It also accepts `--agmes` as an alias for `--games`. `--fcp-pool` changes the

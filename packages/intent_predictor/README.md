@@ -1,73 +1,63 @@
-# Supervised IntentNet
+# Five-step IntentNet
 
-Frozen course-project result: **49.32% +/- 0.33 pp subtask accuracy** and
-**65.66% +/- 0.67 pp next-direction accuracy** across training seeds 0, 1, 2.
-Training-majority baselines score 15.11% and 32.11%; uniform random expectations
-are 5.88% (17 tasks) and 25% (4 directions). Test macro-F1 is **0.542 +/- 0.009**
-over the 15 classes with positive support. See the
-[result record](../../experiments/intent_net_supervised/results.json) for every
-seed, per-class support/precision/recall/F1, and verification results.
+IntentNet predicts a partner's task and movement from the current 254-value
+Manager observation. Two shared 128-unit ReLU layers feed a 17-class task head
+and a 20-logit motion head, reshaped to five distributions over four directions.
+The combined intent vector has **37 probabilities: 17 + 5 x 4**.
 
-## Fixed model and labels
+## Targets
 
-- Input: the original Manager's current 254-dimensional observation, no history.
-- Model: two shared 128-unit ReLU layers, 17 task logits and 4 direction logits.
-  Inference returns probabilities; the combined partner-intent vector has 21 values.
-- Tasks: four ingredient pickups, plate pickup, four pot-filling tasks, four soup
-  pickups, delivery, counter placement, counter retrieval, and waiting.
-- The heuristic labels each segment with its next recognized successful interaction,
-  including that interaction's frame. Ingredient/plate pickups use the item-specific
-  label even from counters; `get_from_counter` means soup retrieved from a counter.
-- The Manager keeps its original overlapping pickup definitions and input features.
-  Matching class indices do not make Manager and IntentNet probabilities equivalent.
-- Unknown tails are masked (`-1`). `wait` and `get_from_counter` remain output classes
-  but have no positive examples in this dataset.
-- Motion predicts the immediate action from the current state (`s_t -> a_t`, offset 0).
-  Non-cardinal actions are masked, so direction accuracy is conditional on moving.
-  Only one-step checkpoints are supported.
+- Motion covers actions `a_t` through `a_{t+4}` from observation `s_t`, in the
+  order up, down, left, right at each offset. Five consecutive environment steps
+  are retained. Interaction, toggle, waiting and missing trajectory-tail frames
+  are masked; they do not shift later movement into an earlier offset.
+- The heuristic assigns each task segment its next recognized successful
+  interaction, including that interaction's frame. Ingredient and plate pickups
+  use item-specific labels even from counters; `get_from_counter` means soup
+  retrieved from a counter. Unresolved task tails are masked.
+- The Manager retains its original task definitions and observation features.
+  Its overlapping counter tasks differ from the item-priority intent labels.
+- Future recorded actions provide training targets only. IntentNet inference
+  uses the current observation without simulated future states or action history.
 
-## Training and evaluation
+## Train and evaluate
 
-The existing ten 900-step games yield 18,000 player-state samples, 17,846 with task
-labels. Whole recordings and repeated layout/menu/seed groups stay together; both
-players share a partition. Split seed 42 gives 6/2/2 train/validation/test games.
-The test set has 3,560 task labels and 2,850 movement labels.
-
-Training uses Adam, learning rate 0.001, batch size 256, and inverse-frequency
-task weights fitted on training data (capped before normalization). The loss adds
-weighted task cross-entropy and unweighted movement cross-entropy. Early stopping
-uses validation macro-F1 with patience 15 and a maximum of 100 epochs. Each seed
-restores its best validation epoch before test evaluation.
-
-The committed bundle contains only `config.json`, `splits.json`, `results.json`,
-and `seed_0/intent.pt` (207 KiB). Seed 0 is the fixed default, not a test-selected
-winner: its task/direction scores are 49.27%/65.02%. Other seeds' scores remain in
-the result record; full logs, predictions and extra checkpoints are local outputs.
-
-From the repository root with Python 3.12 and the locked dependencies:
+From the repository root:
 
 ```powershell
 uv sync --locked --all-packages
-uv run --package intent-predictor python -m intent_predictor.evaluate --experiment experiments/intent_net_supervised --data trajectories --seed 0 --split test
-uv run --package intent-predictor python -m intent_predictor.train_intent --data trajectories --output outputs/intent_net_reproduction --split-manifest experiments/intent_net_supervised/splits.json --seeds 0 1 2 --epochs 100 --patience 15
+uv run --package intent-predictor python -m intent_predictor.train_intent --data trajectories --output outputs/intent_net_five_step --seeds 0 1 2
+uv run --package intent-predictor python -m intent_predictor.evaluate --experiment outputs/intent_net_five_step --data trajectories --seed 0 --split test
 uv run --package intent-predictor python -m unittest discover -s packages/intent_predictor/tests -v
 ```
 
-Use an empty output directory. Training writes full diagnostic artifacts locally;
-the compact committed result was extracted from the verified final run. Hashes
-normalize Git CRLF/LF differences while rejecting substantive data changes.
-All three final checkpoints reproduced their saved test metrics and predictions;
-repeating seed 0 on the same CPU setup reproduced every trained tensor exactly.
-The checkpoint/config preserve the original training commit and source hashes.
+Use an empty output directory. Whole recordings and repeated layout/menu/seed
+groups stay in one partition, including both players. Split seed 42 assigns
+60%/20%/20% of independent groups to training, validation and test.
 
-## Interpretation
+Training uses Adam with learning rate 0.001, batch size 256, training-frequency
+task weights, and masked cross-entropy for each motion offset. Validation task
+macro-F1 selects the checkpoint, with patience 15 and a maximum of 100 epochs.
+The motion horizon is fixed at five throughout training, inference and evaluation.
 
-The model learns predictive signals above simple baselines, but agreement with
-heuristic labels is not verified human-intent accuracy or evidence of better
-cooperation. Floor placements and soup pickups from the floor create no heuristic
-boundary; changed plans can also make the next-event target ambiguous.
-Delivery is strong (mean F1 0.988), while counter placement is weak (0.003).
-The two zero-support classes are untested. Only two games form the test set,
-which was inspected during label development. Across-seed SD measures optimization
-variability, not generalization to new players; participant IDs are unavailable.
-Manager/FCP training and human co-play evaluation are separate experiments.
+Each run records its configuration, split manifest, source hashes, checkpoints
+and metrics. Motion accuracy is conditional on a cardinal movement at the
+corresponding offset; evaluation reports both pooled and per-offset accuracy.
+Heuristic task agreement does not establish human-intent accuracy or a
+cooperation benefit. Across-seed variability does not measure generalization
+to new players.
+
+## HA2 integration
+
+The bundled `checkpoints/intentNet/intent.pt` uses the five-step structure and
+current task and observation definitions. Its `train.json` records the grouped
+human-data split and supervised metrics. Pass the checkpoint path explicitly:
+
+```text
+--intent-source intent --intent-path checkpoints/intentNet/intent.pt
+```
+
+The loader checks the five-step horizon, direction order, task labels and input
+definition. With both heads, the Manager input has 291 values (254 + 37).
+Task-only and motion-only inputs add 17 and 20 values respectively. Checkpoint
+weights must match the selected input width.

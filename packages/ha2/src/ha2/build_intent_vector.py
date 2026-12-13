@@ -1,4 +1,4 @@
-"""Partner task and next-action vector appended to the manager observation."""
+"""Partner task and five-step directions appended to the manager observation."""
 
 import importlib
 from pathlib import Path
@@ -27,6 +27,8 @@ def build_intent_vector(world, manager=None, worker=None, intent=None, feed="bot
     else:
         raise ValueError("Pass the manager and worker, or the intent network.")
     vector = np.asarray(vector, dtype=np.float32)
+    if vector.shape != (2, 17 + HORIZON * 4):
+        raise ValueError("Expected two 37-value task and five-step direction vectors")
     if feed == "task":
         vector = vector[..., :17]
     elif feed == "motion":
@@ -45,20 +47,24 @@ def open_task_models(settings):
         worker = PPO.load(root / "worker", device="cpu")
         return manager, worker, None
     if kind == "intent":
-        from intent_predictor import OBSERVATION_VERSION, TASKS, IntentNet
-        from intent_predictor.samples import LABEL_VERSION, motion_version
+        from intent_predictor import MOVES, OBSERVATION_VERSION, TASKS, IntentNet
+        from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
 
+        if not settings.get("intent_path"):
+            raise ValueError(
+                "Set --intent-path to a trained five-step IntentNet checkpoint"
+            )
         saved = torch.load(
             Path(settings["intent_path"]), map_location="cpu", weights_only=True
         )
-        if saved.get("horizon") != HORIZON:
+        if saved.get("horizon") != HORIZON or tuple(saved.get("moves", ())) != MOVES:
             raise ValueError(
-                "Expected a 5-step IntentNet checkpoint; retrain with the current code"
+                "Expected a five-step four-direction checkpoint; train with the current code"
             )
         if (
             tuple(saved.get("tasks", ())) != TASKS
             or saved.get("label_version") != LABEL_VERSION
-            or saved.get("motion_version") != motion_version(HORIZON)
+            or saved.get("motion_version") != MOTION_VERSION
         ):
             raise ValueError(
                 "IntentNet checkpoint uses a different task or label definition; "
@@ -72,7 +78,6 @@ def open_task_models(settings):
         net = IntentNet(
             trunk=saved.get("trunk", "ha2"),
             shared=saved.get("shared", True),
-            horizon=HORIZON,
         )
         net.load_state_dict(saved["state_dict"])
         net.eval()
