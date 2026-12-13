@@ -1,0 +1,14 @@
+{
+  "condition": "baseline",
+  "training_seed": 502,
+  "additional_a_steps": 131072,
+  "manager_inference": "sampled",
+  "partner_manager_inference": "sampled",
+  "worker_inference": "sampled",
+  "cumulative_a_steps": 331072,
+  "frozen_intent_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+  "effective_learning_rate": 0.0003,
+  "target_kl": 0.02,
+  "completed_training_games": 144,
+  "distinct_completed_environment_seeds": 144
+}

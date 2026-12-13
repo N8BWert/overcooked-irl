@@ -1,0 +1,34 @@
+{
+  "sampled_reference_games_per_arm": 2,
+  "identical_initial_action_sequences": true,
+  "sampled_predict_calls_verified": {
+    "learner_manager": 3600,
+    "partner_manager": 3600,
+    "worker": 3600
+  },
+  "inference": {
+    "training_learner_manager": "sampled",
+    "training_partner_manager": "sampled",
+    "evaluation_learner_manager": "sampled",
+    "evaluation_partner_manager": "sampled",
+    "worker": "sampled"
+  },
+  "five_direction_distributions_normalized": true,
+  "intent_inference_preserves_rng": true,
+  "intent_checkpoint_sha256": "808e04916d9ea919a606dc3b07ec660863175341d2a681934d7d4c3ee6dc0f13",
+  "intent_label_version": "next-successful-interaction-v4-item-priority",
+  "environment_order_time_limit": 225,
+  "smoke_runs": [
+    {
+      "condition": "baseline",
+      "disposable_smoke_steps": 512,
+      "frozen_parameters_verified": true
+    },
+    {
+      "condition": "intent_net_5step",
+      "disposable_smoke_steps": 512,
+      "frozen_parameters_verified": true
+    }
+  ],
+  "formal_starting_checkpoints_unmodified": true
+}

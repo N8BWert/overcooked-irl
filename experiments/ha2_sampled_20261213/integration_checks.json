@@ -1,0 +1,20 @@
+{
+  "cli_unit_tests": 4,
+  "cli_unit_tests_passed": true,
+  "checkpoint_callback_evaluations_verified": 2,
+  "checkpoint_callback_manager_and_worker_inference": "sampled",
+  "disposable_smoke_manager_steps": 32,
+  "fresh_source_extraction_verified": true,
+  "formal_experiment_inputs_unchanged": true,
+  "runtime_compatibility": {
+    "recorded_game_seed": 30040,
+    "steps": 900,
+    "environment_specification_matches_except_source_hash": true,
+    "observations_states_masks_terminals_match": true,
+    "pinned_team_return": -100.0,
+    "current_team_return": -98.59999996423721,
+    "exact_score_reproduction_requires_pinned_environment": true
+  },
+  "native_cli_imports_verified": true,
+  "training_package_versions_unchanged": true
+}

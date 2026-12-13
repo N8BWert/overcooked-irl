@@ -1,0 +1,13 @@
+{
+  "original_manager_steps": 200000,
+  "baseline_observation_width": 254,
+  "intent_observation_width": 291,
+  "expanded_layers": [
+    "mlp_extractor.policy_net.0.weight",
+    "mlp_extractor.value_net.0.weight"
+  ],
+  "new_input_weights": "zero",
+  "optimizer": "Original Adam state, zero-padded new input moments",
+  "baseline_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "intent_sha256": "57258fdea5a8a7990ec02f26855cab3398e59f993de4bc34341c21df1e18de4a"
+}

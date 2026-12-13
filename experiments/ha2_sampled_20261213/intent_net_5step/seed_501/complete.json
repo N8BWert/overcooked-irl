@@ -1,0 +1,19 @@
+{
+  "condition": "intent_net_5step",
+  "training_seed": 501,
+  "additional_a_steps": 524288,
+  "checkpoint": "D:\\Documents\\ChatGPT\\IRL proj\\outputs\\intent_five_step_sampled_20261213\\intent_net_5step\\seed_501\\step_524288\\manager.zip",
+  "final_evaluation": {
+    "games": 512,
+    "environment_seeds": 256,
+    "arrived_orders": 7411,
+    "fulfilled_orders": 3904,
+    "completion_rate": 0.5267845095128862,
+    "mean_deliveries": 7.625,
+    "mean_team_return": 63.75,
+    "mean_a_deliveries": 3.47265625,
+    "mean_b_deliveries": 4.15234375,
+    "mean_both_wait_steps": 19.91796875,
+    "mean_longest_joint_stationary_run": 17.486328125
+  }
+}

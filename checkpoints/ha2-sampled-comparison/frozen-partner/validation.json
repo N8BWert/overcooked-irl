@@ -1,0 +1,67 @@
+{
+  "layout": "kitchen",
+  "menu": "menu1",
+  "horizon": 900,
+  "order_time_limit": 225,
+  "manager_inference": "sampled",
+  "worker_inference": "sampled",
+  "partner_manager_inference": "sampled",
+  "evaluation_scope": "One learner paired with the fixed original Manager and Worker; both roles evaluated.",
+  "partner_manager_sha256": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+  "condition": "frozen_partner",
+  "training_seed": 88,
+  "additional_manager_steps": 0,
+  "cumulative_manager_steps": 200000,
+  "worker_and_intentnet_retrained": false,
+  "checkpoint_sha256": {
+    "worker.zip": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+    "manager.zip": "b713443af656f6cfb0296359c64b1559c7472c5e6e96c1e30d45c22caa622853",
+    "config.json": "3f2897fa2711e5cfa7728cc8b680c3e7839cd5520e3658e5ddb889ca0cad2a6c"
+  },
+  "development": {
+    "games": 256,
+    "environment_seeds": 128,
+    "arrived_orders": 3628,
+    "fulfilled_orders": 1760,
+    "completion_rate": 0.48511576626240355,
+    "mean_deliveries": 6.875,
+    "mean_team_return": 38.90625,
+    "mean_a_deliveries": 3.44921875,
+    "mean_b_deliveries": 3.42578125,
+    "mean_both_wait_steps": 33.26171875,
+    "mean_longest_joint_stationary_run": 31.8828125
+  },
+  "test": {
+    "games": 256,
+    "environment_seeds": 128,
+    "arrived_orders": 3671,
+    "fulfilled_orders": 1781,
+    "completion_rate": 0.4851539090166167,
+    "mean_deliveries": 6.95703125,
+    "mean_team_return": 40.3125,
+    "mean_a_deliveries": 3.50390625,
+    "mean_b_deliveries": 3.453125,
+    "mean_both_wait_steps": 27.16015625,
+    "mean_longest_joint_stationary_run": 23.98046875
+  },
+  "heldout": {
+    "games": 512,
+    "environment_seeds": 256,
+    "arrived_orders": 7236,
+    "fulfilled_orders": 3470,
+    "completion_rate": 0.47954671088999445,
+    "mean_deliveries": 6.77734375,
+    "mean_team_return": 36.015625,
+    "mean_a_deliveries": 3.435546875,
+    "mean_b_deliveries": 3.341796875,
+    "mean_both_wait_steps": 31.677734375,
+    "mean_longest_joint_stationary_run": 30.107421875
+  },
+  "evaluation_report": "experiments/ha2_sampled_20261213/results.json",
+  "limitations": [
+    "One fixed starting checkpoint, partner and environment.",
+    "Fixed training budget; no convergence claim.",
+    "The default seed was fixed before results; no test-based model selection.",
+    "These frozen-partner scores are not learned-policy self-play or human-coplay scores."
+  ]
+}

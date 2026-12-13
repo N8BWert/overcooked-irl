@@ -1,0 +1,6 @@
+# Preserve byte-level provenance and bundle hashes across operating systems.
+/experiments/ha2_sampled_20261213/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/checkpoints/ha2-sampled-comparison/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/checkpoints/ha2-sampled-comparison/manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/checkpoints/ha2-menu20/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/checkpoints/ha2-intent-both/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
