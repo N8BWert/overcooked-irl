@@ -14,6 +14,7 @@ from common.utilities import read_layout_file, read_menu_file
 from sb3_contrib import MaskablePPO
 from stable_baselines3 import PPO
 
+from ha2.build_intent_vector import build_intent_vector, open_task_models
 from ha2.world import World
 
 ACTIONS = ["up", "down", "left", "right", "interact", "toggle", "wait"]
@@ -53,6 +54,21 @@ def environment_description(world, config):
     }
 
 
+def manager_observations(world, intent_models=None, intent_feed="both"):
+    observations = np.stack([world.manager_obs(agent) for agent in range(2)])
+    if intent_models is None:
+        return observations
+    manager, worker, intent = intent_models
+    extra = build_intent_vector(
+        world,
+        manager=manager,
+        worker=worker,
+        intent=intent,
+        feed=intent_feed,
+    )
+    return np.concatenate([observations, extra], axis=-1).astype(np.float32)
+
+
 class CoplaySession:
     """One frozen AI partner; each transition contains the next full state."""
 
@@ -65,6 +81,7 @@ class CoplaySession:
         tick_ms,
         *,
         source="human_coplay",
+        include_intent=False,
     ):
         checkpoint = Path(checkpoint)
         self.config = json.loads(
@@ -84,12 +101,23 @@ class CoplaySession:
         if human_player not in (1, 2) or tick_ms <= 0:
             raise ValueError("Choose human player 1 or 2 and a positive tick interval.")
         self.human, self.ai = human_player - 1, 2 - human_player
+        if include_intent and self.config.get("intent_source") != "intent":
+            raise ValueError(
+                "--include-intent requires intent_source='intent' in the checkpoint config."
+            )
+        self.intent_models = (
+            open_task_models(self.config) if include_intent else None
+        )
+        self.include_intent = include_intent
         self.worker = PPO.load(checkpoint / "worker", device="cpu")
         self.manager = MaskablePPO.load(checkpoint / "manager", device="cpu")
         self.world = make_world(self.config)
+        manager_input = manager_observations(
+            self.world, self.intent_models, self.config.get("intent_feed", "both")
+        )
         if (
             self.manager.observation_space.shape
-            != self.world.manager_obs(self.ai).shape
+            != manager_input[self.ai].shape
             or self.config["tasks"] != self.world.tasks
             or self.manager.action_space.n != len(self.world.tasks)
             or self.worker.action_space.n != len(ACTIONS)
@@ -116,6 +144,7 @@ class CoplaySession:
                 "participant": participant,
                 "human_agent": self.human,
                 "ai_agent": self.ai,
+                "include_intent": self.include_intent,
                 "tick_ms": tick_ms,
                 "checkpoint_config": self.config,
                 "checkpoint_sha256": hashes,
@@ -123,7 +152,12 @@ class CoplaySession:
                     name: hashlib.sha256(
                         Path(__file__).with_name(name).read_bytes()
                     ).hexdigest()
-                    for name in ("coplay.py", "recording.py", "world.py")
+                    for name in (
+                        "coplay.py",
+                        "recording.py",
+                        "world.py",
+                        "build_intent_vector.py",
+                    )
                 },
                 "manager_inference": self.config.get("manager_inference", "sampled"),
                 "worker_inference": "sampled",
@@ -172,7 +206,9 @@ class CoplaySession:
         if not self.active or human_action not in range(7):
             raise ValueError("An active episode and action in [0, 6] are required.")
         w = self.world
-        obs = np.stack([w.manager_obs(a) for a in range(2)])
+        obs = manager_observations(
+            w, self.intent_models, self.config.get("intent_feed", "both")
+        )
         masks = np.stack([w.mask(a) for a in range(2)])
         task = int(
             self.manager.predict(
@@ -240,7 +276,7 @@ class CoplaySession:
 
 def replay_records(path):
     """Verify recorded actions, inputs, rewards, and full states; no policies needed."""
-    world = None
+    world, intent_models, checkpoint_config = None, None, None
     active, steps, score = False, 0, 0.0
     try:
         with Path(path).open(encoding="utf-8") as stream:
@@ -258,14 +294,21 @@ def replay_records(path):
                 if kind == "metadata":
                     if world is not None or row["format_version"] != 1:
                         raise ValueError("Invalid recording header.")
-                    world = make_world(row["checkpoint_config"])
+                    checkpoint_config = row["checkpoint_config"]
+                    world = make_world(checkpoint_config)
                     if (
-                        environment_description(world, row["checkpoint_config"])
+                        environment_description(world, checkpoint_config)
                         != row["environment"]
                     ):
                         raise ValueError(
                             "Layout, menu, recipes, or object IDs changed since recording."
                         )
+                    if row.get("include_intent", False):
+                        if checkpoint_config.get("intent_source") != "intent":
+                            raise ValueError(
+                                "Intent-enabled recording has no intent source in its checkpoint config."
+                            )
+                        intent_models = open_task_models(checkpoint_config)
                     ai = row["ai_agent"]
                 elif world is None:
                     raise ValueError("Recording must begin with metadata.")
@@ -280,7 +323,11 @@ def replay_records(path):
                 elif kind == "transition":
                     if not active or row["step"] != steps + 1:
                         raise ValueError("Invalid transition sequence.")
-                    obs = [world.manager_obs(a).tolist() for a in range(2)]
+                    obs = manager_observations(
+                        world,
+                        intent_models,
+                        checkpoint_config.get("intent_feed", "both"),
+                    ).tolist()
                     masks = [world.mask(a).tolist() for a in range(2)]
                     if (
                         obs != row["manager_observations"]

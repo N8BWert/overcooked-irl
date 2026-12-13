@@ -174,6 +174,7 @@ def collect(args, *, source="human_coplay"):
         args.human_player,
         args.tick_ms,
         source=source,
+        include_intent=args.include_intent,
     )
     keyboard = Keyboard()
     reason, running, paused, finished = "error", True, True, False
@@ -333,6 +334,11 @@ def main(argv=None):
     play.add_argument("--episodes", type=int, default=1)
     play.add_argument(
         "--tick-ms", type=int, default=200, help="Milliseconds per game step"
+    )
+    play.add_argument(
+        "--include-intent",
+        action="store_true",
+        help="Add intent features from intent_path in the checkpoint config",
     )
     watch = commands.add_parser(
         "replay", help="Verify a recording; optionally display it"

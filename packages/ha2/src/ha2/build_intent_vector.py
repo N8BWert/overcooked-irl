@@ -1,7 +1,7 @@
 """Partner task and five-step directions appended to the manager observation."""
 
 import importlib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 import torch
@@ -55,7 +55,9 @@ def open_task_models(settings):
                 "Set --intent-path to a trained five-step IntentNet checkpoint"
             )
         saved = torch.load(
-            Path(settings["intent_path"]), map_location="cpu", weights_only=True
+            _resolve_intent_path(settings["intent_path"]),
+            map_location="cpu",
+            weights_only=True,
         )
         if saved.get("horizon") != HORIZON or tuple(saved.get("moves", ())) != MOVES:
             raise ValueError(
@@ -83,6 +85,21 @@ def open_task_models(settings):
         net.eval()
         return None, None, net
     raise ValueError(f"intent source must be ground-truth or intent, got {kind}")
+
+
+def _resolve_intent_path(value):
+    path = Path(value).expanduser()
+    if path.is_file():
+        return path
+
+    windows_path = PureWindowsPath(str(value))
+    if windows_path.is_absolute():
+        parts = windows_path.parts[1:]
+        for start in range(len(parts)):
+            candidate = Path.cwd().joinpath(*parts[start:])
+            if candidate.is_file():
+                return candidate
+    raise FileNotFoundError(f"IntentNet checkpoint not found: {value}")
 
 
 def _manager_task(world, manager):
