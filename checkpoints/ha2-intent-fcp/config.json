@@ -683,7 +683,8 @@
   "menu_recipe_mask": true,
   "order_action_mask": true,
   "intent_source": "intent",
+  "intent_feed": "both",
   "intent_baseline": null,
-  "intent_path": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/experiments/intent_net_supervised/seed_0/intent.pt",
-  "worker_sha256": "c899823d4d72e6d3fb596b92eaea0d7da19e866abe0cae604c2940fcf3184e86"
+  "intent_path": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/checkpoints/intentNet/intent.pt",
+  "worker_sha256": "d5f945e0399f77a28ff7125dd9dd01c79896794b1a6715774154ce4649b2122d"
 }
