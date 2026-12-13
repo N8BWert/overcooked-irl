@@ -1,2 +1,2 @@
-{"stage": "worker", "seed": 81, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 138.45295148703735}
-{"stage": "manager", "seed": 88, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 384.9381570799742}
+{"stage": "worker", "seed": 81, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 129.83706842904212}
+{"stage": "manager", "seed": 88, "curriculum": false, "menu_recipe_mask": true, "practice_orders": false, "resume": false, "initialization": "random", "model_steps": 401408, "seconds": 387.7144050319912}

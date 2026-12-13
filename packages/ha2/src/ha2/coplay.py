@@ -1,5 +1,6 @@
 """Collect keyboard coplay with a frozen HA2 partner, or verify a saved session."""
 
+import random
 import argparse
 import time
 from collections import deque
@@ -330,7 +331,7 @@ def main(argv=None):
         "--participant", default="anonymous", help="Participant code, e.g. p001"
     )
     play.add_argument("--human-player", type=int, choices=(1, 2), default=1)
-    play.add_argument("--seed", type=int, default=0)
+    play.add_argument("--seed", type=int, default=random.randint(0, 1000000))
     play.add_argument("--episodes", type=int, default=1)
     play.add_argument(
         "--tick-ms", type=int, default=200, help="Milliseconds per game step"
