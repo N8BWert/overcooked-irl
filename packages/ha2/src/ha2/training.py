@@ -1,9 +1,11 @@
-"""Two-player, shared-parameter PPO without a scripted partner."""
+"""PPO environments for HA2 self-play and fictitious co-play."""
 
 import shutil
 
 import numpy as np
 from gymnasium import spaces
+from sb3_contrib import MaskablePPO
+from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import VecEnv
 
@@ -11,7 +13,7 @@ from ha2.world import World
 
 
 class SelfPlay(VecEnv):
-    """Both VecEnv slots belong to the same game and supply PPO samples."""
+    """Run self-play or train against a frozen FCP partner."""
 
     def __init__(
         self,
@@ -27,6 +29,7 @@ class SelfPlay(VecEnv):
         reward_scale=1.0,
         order_shaping=False,
         order_mask=False,
+        fcp_pool=None,
     ):
         self.world = World(
             layout,
@@ -37,6 +40,13 @@ class SelfPlay(VecEnv):
         )
         self.tasks = self.world.tasks
         self.stage, self.worker = stage, worker
+        self.fcp_pool = fcp_pool
+        if self.fcp_pool and stage != "manager":
+            raise ValueError("FCP co-play is only supported for manager training.")
+        self.slots_per_game = 1 if self.fcp_pool else 2
+        self.learner_agent = 0
+        self.partner_worker = None
+        self.partner_manager = None
         self.curriculum = curriculum
         self.gamma, self.reward_scale = gamma, reward_scale
         self.order_shaping = order_shaping
@@ -49,10 +59,10 @@ class SelfPlay(VecEnv):
         self.successes = self.attempts = self.deliveries = 0
         self.deliveries_by_recipe = {r.result: 0 for r in self.world.training_recipes}
         self.reset_game()
-        example = self.observe()
+        example = self.vector_observe()
         actions = 7 if stage == "worker" else len(self.world.tasks)
         super().__init__(
-            2,
+            self.slots_per_game,
             spaces.Box(-np.inf, np.inf, shape=example.shape[1:], dtype=np.float32),
             spaces.Discrete(actions),
         )
@@ -75,6 +85,25 @@ class SelfPlay(VecEnv):
             self.world.worker_start(self.rng)
         else:
             self.world.reset(seed=int(self.rng.integers(2**31)))
+        if self.fcp_pool:
+            self.learner_agent = int(self.rng.integers(2))
+            entry = self.fcp_pool[int(self.rng.integers(len(self.fcp_pool)))]
+            self.partner_worker = PPO.load(entry["worker_checkpoint"], device="cpu")
+            self.partner_manager = MaskablePPO.load(
+                entry["manager_checkpoint"], device="cpu"
+            )
+            partner = 1 - self.learner_agent
+            if (
+                self.partner_manager.observation_space.shape
+                != self.world.manager_obs(partner).shape
+                or self.partner_manager.action_space.n != len(self.world.tasks)
+                or self.partner_worker.observation_space.shape
+                != self.world.worker_obs(partner, self.world.wait).shape
+                or self.partner_worker.action_space.n != 7
+            ):
+                raise ValueError(
+                    "FCP checkpoint observations or actions do not match this environment."
+                )
         self.ages[:] = 0
         self.returns[:] = 0
 
@@ -83,22 +112,53 @@ class SelfPlay(VecEnv):
             return np.stack([self.world.worker_obs(a, self.goals[a]) for a in range(2)])
         return np.stack([self.world.manager_obs(a) for a in range(2)])
 
+    def vector_observe(self):
+        observations = self.observe()
+        if self.fcp_pool:
+            return observations[self.learner_agent : self.learner_agent + 1]
+        return observations
+
     def reset(self):
         if hasattr(self, "_seeds") and self._seeds[0] is not None:
             self.rng = np.random.default_rng(self._seeds[0])
             self._reset_seeds()
         self.reset_game()
-        return self.observe()
+        return self.vector_observe()
 
     def step_async(self, actions):
         self.actions = np.asarray(actions, dtype=int).copy()
 
     def step_wait(self):
         w = self.world
+        learner_agent = self.learner_agent
         if self.stage == "manager":
-            self.goals = self.actions.copy()
-            inputs = np.stack([w.worker_obs(a, self.goals[a]) for a in range(2)])
-            primitives = self.worker.predict(inputs, deterministic=False)[0]
+            if self.fcp_pool:
+                partner_agent = 1 - learner_agent
+                self.goals = np.empty(2, dtype=int)
+                self.goals[learner_agent] = self.actions[0]
+                partner_task = self.partner_manager.predict(
+                    w.manager_obs(partner_agent),
+                    deterministic=False,
+                    action_masks=w.mask(partner_agent),
+                )[0]
+                self.goals[partner_agent] = int(np.asarray(partner_task).item())
+                primitives = np.empty(2, dtype=int)
+                learner_input = w.worker_obs(
+                    learner_agent, self.goals[learner_agent]
+                )[None, :]
+                partner_input = w.worker_obs(
+                    partner_agent, self.goals[partner_agent]
+                )[None, :]
+                primitives[learner_agent] = self.worker.predict(
+                    learner_input, deterministic=False
+                )[0][0]
+                primitives[partner_agent] = self.partner_worker.predict(
+                    partner_input, deterministic=False
+                )[0][0]
+            else:
+                self.goals = self.actions.copy()
+                inputs = np.stack([w.worker_obs(a, self.goals[a]) for a in range(2)])
+                primitives = self.worker.predict(inputs, deterministic=False)[0]
             invalid = [not w.targets(a, self.goals[a]) for a in range(2)]
             primitives[(self.goals == w.wait) | np.asarray(invalid)] = 6
         else:
@@ -177,13 +237,21 @@ class SelfPlay(VecEnv):
         if game_done:
             self.reset_game()
         obs = self.observe() if done.any() else terminal
+        if self.fcp_pool:
+            return (
+                obs[self.learner_agent : self.learner_agent + 1],
+                rewards[learner_agent : learner_agent + 1].astype(np.float32),
+                done[learner_agent : learner_agent + 1],
+                [infos[learner_agent]],
+            )
         return obs, rewards.astype(np.float32), done, infos
 
     def specification(self):
         return self.world.specification()
 
     def action_masks(self):
-        return np.stack([self.world.mask(a) for a in range(2)])
+        agents = [self.learner_agent] if self.fcp_pool else range(2)
+        return np.stack([self.world.mask(a) for a in agents])
 
     def close(self):
         self.world.env.close()
@@ -196,7 +264,12 @@ class SelfPlay(VecEnv):
 
     def env_method(self, name, *args, indices=None, **kwargs):
         if name == "action_masks":
-            return [self.world.mask(a) for a in self._get_indices(indices)]
+            agents = (
+                [self.learner_agent]
+                if self.fcp_pool
+                else self._get_indices(indices)
+            )
+            return [self.world.mask(a) for a in agents]
         return [
             getattr(self, name)(*args, **kwargs) for _ in self._get_indices(indices)
         ]
@@ -206,17 +279,27 @@ class SelfPlay(VecEnv):
 
 
 class Progress(BaseCallback):
-    def __init__(self, output, interval=20000):
+    def __init__(
+        self,
+        output,
+        interval=20000,
+        checkpoint_interval=200000,
+        initial_timestep=0,
+        checkpoint_callback=None,
+    ):
         super().__init__()
         self.output, self.interval, self.last = output, interval, 0
-        self.last_snapshot = 0
+        self.checkpoint_interval = checkpoint_interval
+        self.last_snapshot = initial_timestep
+        self.checkpoint_callback = checkpoint_callback
 
     def _on_step(self):
         if self.num_timesteps - self.last >= self.interval:
             env = self.training_env
-            successes = sum(env.get_attr("successes")[::2])
-            attempts = sum(env.get_attr("attempts")[::2])
-            deliveries = sum(env.get_attr("deliveries")[::2])
+            slots_per_game = getattr(env, "slots_per_game", 2)
+            successes = sum(env.get_attr("successes")[::slots_per_game])
+            attempts = sum(env.get_attr("attempts")[::slots_per_game])
+            deliveries = sum(env.get_attr("deliveries")[::slots_per_game])
             print(
                 f"steps={self.num_timesteps} worker_success={successes}/{attempts} "
                 f"delivery_events={deliveries}",
@@ -224,13 +307,17 @@ class Progress(BaseCallback):
             )
             self.model.save(self.output)
             self.last = self.num_timesteps
-            if (
-                self.output.name == "manager"
-                and self.num_timesteps - self.last_snapshot >= 200000
-            ):
-                snapshot = self.output.parent / "snapshots" / str(self.num_timesteps)
-                snapshot.mkdir(parents=True, exist_ok=True)
-                for name in ("worker.zip", "manager.zip", "config.json"):
-                    shutil.copy2(self.output.parent / name, snapshot / name)
-                self.last_snapshot = self.num_timesteps
+
+        if self.num_timesteps - self.last_snapshot >= self.checkpoint_interval:
+            snapshot = self.output.parent / "snapshots" / str(self.num_timesteps)
+            snapshot.mkdir(parents=True, exist_ok=True)
+            self.model.save(self.output)
+            checkpoint_files = ["worker.zip", "config.json"]
+            if self.output.name == "manager":
+                checkpoint_files.append("manager.zip")
+            for name in checkpoint_files:
+                shutil.copy2(self.output.parent / name, snapshot / name)
+            self.last_snapshot = self.num_timesteps
+            if self.checkpoint_callback is not None:
+                self.checkpoint_callback(snapshot)
         return True

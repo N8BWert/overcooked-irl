@@ -7,12 +7,13 @@ from dataclasses import replace
 from functools import wraps
 from pathlib import Path
 
-import layouts
+import common.layout as layouts
 import numpy as np
 from cogrid.core.objects.registry import object_to_idx
 from cogrid.envs import _make_v2_env, registry
 from cogrid.envs.overcooked.v2_objects import OPEN_POT_RECIPES
-from layouts import read_layout_file, read_menu_file, register_layouts
+from common.layout import register_layout
+from common.utilities import read_layout_file, read_menu_file
 
 INGREDIENTS = ("onion", "tomato", "broccoli", "mushroom")
 MOVES = np.array([[-1, 0], [1, 0], [0, -1], [0, 1]])
@@ -51,7 +52,7 @@ class World:
         self.order_mask = order_mask
         name = f"OvercookedV2-{layout}-{menu}"
         if name not in registry.ENVIRONMENT_REGISTRY:
-            register_layouts(layout, menu)
+            register_layout(layout, menu)
         config = deepcopy(registry.ENVIRONMENT_REGISTRY[name].keywords["config"])
         config.update(
             features=["order_observation"],

@@ -1,0 +1,632 @@
+[
+    {
+        "update": 0,
+        "episode_return": -59.79999999701977,
+        "worker_checkpoint": "ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/1/initial/manager.zip"
+    },
+    {
+        "update": 260000,
+        "episode_return": 82.40000043809414,
+        "worker_checkpoint": "ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/1/snapshots/260000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 223.900000102818,
+        "worker_checkpoint": "ha2/fcp/pool/1/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/1/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -39.3999999910593,
+        "worker_checkpoint": "ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/2/initial/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 21.60000003874302,
+        "worker_checkpoint": "ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/2/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 21.60000003874302,
+        "worker_checkpoint": "ha2/fcp/pool/2/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/2/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.29999998956919,
+        "worker_checkpoint": "ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/3/initial/manager.zip"
+    },
+    {
+        "update": 160000,
+        "episode_return": 1.4000000357627869,
+        "worker_checkpoint": "ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/3/snapshots/160000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 41.60000003874302,
+        "worker_checkpoint": "ha2/fcp/pool/3/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/3/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.49999999254942,
+        "worker_checkpoint": "ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/4/initial/manager.zip"
+    },
+    {
+        "update": 200000,
+        "episode_return": 41.50000040978193,
+        "worker_checkpoint": "ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/4/snapshots/200000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.600000038743019,
+        "worker_checkpoint": "ha2/fcp/pool/4/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/4/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/5/initial/manager.zip"
+    },
+    {
+        "update": 100000,
+        "episode_return": -19.099999979138374,
+        "worker_checkpoint": "ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/5/snapshots/100000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -39.69999999552965,
+        "worker_checkpoint": "ha2/fcp/pool/5/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/5/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -18.799999974668026,
+        "worker_checkpoint": "ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/6/initial/manager.zip"
+    },
+    {
+        "update": 120000,
+        "episode_return": 82.30000005662441,
+        "worker_checkpoint": "ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/6/snapshots/120000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 142.800000064075,
+        "worker_checkpoint": "ha2/fcp/pool/6/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/6/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.49999999254942,
+        "worker_checkpoint": "ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/7/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 21.400000035762787,
+        "worker_checkpoint": "ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/7/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 41.400000028312206,
+        "worker_checkpoint": "ha2/fcp/pool/7/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/7/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/8/initial/manager.zip"
+    },
+    {
+        "update": 280000,
+        "episode_return": 21.100000396370888,
+        "worker_checkpoint": "ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/8/snapshots/280000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 62.40000043809414,
+        "worker_checkpoint": "ha2/fcp/pool/8/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/8/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -39.29999998956919,
+        "worker_checkpoint": "ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/9/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 42.000000052154064,
+        "worker_checkpoint": "ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/9/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 82.60000006109476,
+        "worker_checkpoint": "ha2/fcp/pool/9/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/9/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -19.299999989569187,
+        "worker_checkpoint": "ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/10/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 21.200000025331974,
+        "worker_checkpoint": "ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/10/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 81.6000000461936,
+        "worker_checkpoint": "ha2/fcp/pool/10/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/10/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/11/initial/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -18.799999967217445,
+        "worker_checkpoint": "ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/11/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -18.799999967217445,
+        "worker_checkpoint": "ha2/fcp/pool/11/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/11/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -18.499999962747097,
+        "worker_checkpoint": "ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/12/initial/manager.zip"
+    },
+    {
+        "update": 340000,
+        "episode_return": 62.30000006407499,
+        "worker_checkpoint": "ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/12/snapshots/340000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 203.20000008493662,
+        "worker_checkpoint": "ha2/fcp/pool/12/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/12/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/13/initial/manager.zip"
+    },
+    {
+        "update": 280000,
+        "episode_return": 62.000000052154064,
+        "worker_checkpoint": "ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/13/snapshots/280000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 203.30000045895576,
+        "worker_checkpoint": "ha2/fcp/pool/13/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/13/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.69999999552965,
+        "worker_checkpoint": "ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/14/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 81.40000003576279,
+        "worker_checkpoint": "ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/14/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 264.00000047683716,
+        "worker_checkpoint": "ha2/fcp/pool/14/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/14/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.79999999701977,
+        "worker_checkpoint": "ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/15/initial/manager.zip"
+    },
+    {
+        "update": 240000,
+        "episode_return": 22.10000006109476,
+        "worker_checkpoint": "ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/15/snapshots/240000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -19.299999982118607,
+        "worker_checkpoint": "ha2/fcp/pool/15/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/15/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/16/initial/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.600000038743019,
+        "worker_checkpoint": "ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/16/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.600000038743019,
+        "worker_checkpoint": "ha2/fcp/pool/16/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/16/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.29999998956919,
+        "worker_checkpoint": "ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/17/initial/manager.zip"
+    },
+    {
+        "update": 200000,
+        "episode_return": 42.30000005662441,
+        "worker_checkpoint": "ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/17/snapshots/200000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 21.900000050663948,
+        "worker_checkpoint": "ha2/fcp/pool/17/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/17/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.69999999552965,
+        "worker_checkpoint": "ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/18/initial/manager.zip"
+    },
+    {
+        "update": 60000,
+        "episode_return": 21.400000035762787,
+        "worker_checkpoint": "ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/18/snapshots/60000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 21.200000025331974,
+        "worker_checkpoint": "ha2/fcp/pool/18/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/18/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/19/initial/manager.zip"
+    },
+    {
+        "update": 40000,
+        "episode_return": 61.80000004172325,
+        "worker_checkpoint": "ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/19/snapshots/40000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 163.4000004529953,
+        "worker_checkpoint": "ha2/fcp/pool/19/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/19/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/20/initial/manager.zip"
+    },
+    {
+        "update": 100000,
+        "episode_return": 41.50000002980232,
+        "worker_checkpoint": "ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/20/snapshots/100000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 264.4000004976988,
+        "worker_checkpoint": "ha2/fcp/pool/20/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/20/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -39.3999999910593,
+        "worker_checkpoint": "ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/21/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 21.90000005811453,
+        "worker_checkpoint": "ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/21/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -18.799999967217445,
+        "worker_checkpoint": "ha2/fcp/pool/21/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/21/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/22/initial/manager.zip"
+    },
+    {
+        "update": 320000,
+        "episode_return": 1.0000000223517418,
+        "worker_checkpoint": "ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/22/snapshots/320000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.4000000283122063,
+        "worker_checkpoint": "ha2/fcp/pool/22/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/22/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -38.99999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/23/initial/manager.zip"
+    },
+    {
+        "update": 260000,
+        "episode_return": 41.400000028312206,
+        "worker_checkpoint": "ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/23/snapshots/260000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 163.40000008791685,
+        "worker_checkpoint": "ha2/fcp/pool/23/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/23/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/24/initial/manager.zip"
+    },
+    {
+        "update": 20000,
+        "episode_return": 103.0000000745058,
+        "worker_checkpoint": "ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/24/snapshots/20000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 143.900000102818,
+        "worker_checkpoint": "ha2/fcp/pool/24/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/24/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": 1.5000004097819328,
+        "worker_checkpoint": "ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/25/initial/manager.zip"
+    },
+    {
+        "update": 360000,
+        "episode_return": 82.20000042766333,
+        "worker_checkpoint": "ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/25/snapshots/360000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 203.9000001102686,
+        "worker_checkpoint": "ha2/fcp/pool/25/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/25/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.79999999701977,
+        "worker_checkpoint": "ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/26/initial/manager.zip"
+    },
+    {
+        "update": 80000,
+        "episode_return": 62.30000043660402,
+        "worker_checkpoint": "ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/26/snapshots/80000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 183.40000046789646,
+        "worker_checkpoint": "ha2/fcp/pool/26/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/26/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.899999998509884,
+        "worker_checkpoint": "ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/27/initial/manager.zip"
+    },
+    {
+        "update": 180000,
+        "episode_return": 1.900000050663948,
+        "worker_checkpoint": "ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/27/snapshots/180000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 62.30000006407499,
+        "worker_checkpoint": "ha2/fcp/pool/27/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/27/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": 43.40000007301569,
+        "worker_checkpoint": "ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/28/initial/manager.zip"
+    },
+    {
+        "update": 140000,
+        "episode_return": 81.50000004470348,
+        "worker_checkpoint": "ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/28/snapshots/140000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 264.00000048428774,
+        "worker_checkpoint": "ha2/fcp/pool/28/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/28/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/29/initial/manager.zip"
+    },
+    {
+        "update": 120000,
+        "episode_return": 21.200000032782555,
+        "worker_checkpoint": "ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/29/snapshots/120000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.3000000342726707,
+        "worker_checkpoint": "ha2/fcp/pool/29/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/29/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.69999999552965,
+        "worker_checkpoint": "ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/30/initial/manager.zip"
+    },
+    {
+        "update": 260000,
+        "episode_return": 82.10000042617321,
+        "worker_checkpoint": "ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/30/snapshots/260000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 183.30000007897615,
+        "worker_checkpoint": "ha2/fcp/pool/30/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/30/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": 42.500000067055225,
+        "worker_checkpoint": "ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/31/initial/manager.zip"
+    },
+    {
+        "update": 300000,
+        "episode_return": 81.70000004768372,
+        "worker_checkpoint": "ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/31/snapshots/300000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 163.00000008940697,
+        "worker_checkpoint": "ha2/fcp/pool/31/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/31/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.49999999254942,
+        "worker_checkpoint": "ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/32/initial/manager.zip"
+    },
+    {
+        "update": 20000,
+        "episode_return": 61.90000005066395,
+        "worker_checkpoint": "ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/32/snapshots/20000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 204.19999934732914,
+        "worker_checkpoint": "ha2/fcp/pool/32/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/32/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -60.0,
+        "worker_checkpoint": "ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/33/initial/manager.zip"
+    },
+    {
+        "update": 180000,
+        "episode_return": 61.90000042319298,
+        "worker_checkpoint": "ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/33/snapshots/180000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 82.00000005215406,
+        "worker_checkpoint": "ha2/fcp/pool/33/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/33/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.599999994039536,
+        "worker_checkpoint": "ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/34/initial/manager.zip"
+    },
+    {
+        "update": 140000,
+        "episode_return": 81.80000042915344,
+        "worker_checkpoint": "ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/34/snapshots/140000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": -19.099999979138374,
+        "worker_checkpoint": "ha2/fcp/pool/34/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/34/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 0,
+        "episode_return": -59.69999999552965,
+        "worker_checkpoint": "ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/35/initial/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.4000000283122063,
+        "worker_checkpoint": "ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/35/snapshots/400000/manager.zip"
+    },
+    {
+        "update": 400000,
+        "episode_return": 1.4000000283122063,
+        "worker_checkpoint": "ha2/fcp/pool/35/worker.zip",
+        "manager_checkpoint": "ha2/fcp/pool/35/snapshots/400000/manager.zip"
+    }
+]

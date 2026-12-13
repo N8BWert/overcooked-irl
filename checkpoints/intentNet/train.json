@@ -1,0 +1,153 @@
+{
+  "source": "human",
+  "sessions": 10,
+  "training_seed": 0,
+  "split_seed": 42,
+  "epoch": 5,
+  "epochs_run": 20,
+  "trunk": "ha2",
+  "horizon": 5,
+  "moves": [
+    "up",
+    "down",
+    "left",
+    "right"
+  ],
+  "motion_version": "environment-offsets-0-to-4-direction-conditional",
+  "label_version": "next-successful-interaction-v4-item-priority",
+  "observation_version": "manager-v3-original-counter-targets-254",
+  "task_counts": {
+    "get_onion": 1320,
+    "get_tomato": 1241,
+    "get_broccoli": 1027,
+    "get_mushroom": 1268,
+    "get_plate": 687,
+    "fill_pot_0": 1402,
+    "fill_pot_1": 1076,
+    "fill_pot_2": 878,
+    "fill_pot_3": 254,
+    "get_soup_pot_0": 326,
+    "get_soup_pot_1": 248,
+    "get_soup_pot_2": 148,
+    "get_soup_pot_3": 33,
+    "deliver": 538,
+    "put_on_counter": 280,
+    "get_from_counter": 0,
+    "wait": 0
+  },
+  "members": [
+    {
+      "seed": 789393,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 789393,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 815709,
+      "agent": 0,
+      "split": "test"
+    },
+    {
+      "seed": 815709,
+      "agent": 1,
+      "split": "test"
+    },
+    {
+      "seed": 751974,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 751974,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 359743,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 359743,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 62408,
+      "agent": 0,
+      "split": "validation"
+    },
+    {
+      "seed": 62408,
+      "agent": 1,
+      "split": "validation"
+    },
+    {
+      "seed": 378111,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 378111,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 293228,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 293228,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 527558,
+      "agent": 0,
+      "split": "train"
+    },
+    {
+      "seed": 527558,
+      "agent": 1,
+      "split": "train"
+    },
+    {
+      "seed": 367579,
+      "agent": 0,
+      "split": "test"
+    },
+    {
+      "seed": 367579,
+      "agent": 1,
+      "split": "test"
+    },
+    {
+      "seed": 212961,
+      "agent": 0,
+      "split": "validation"
+    },
+    {
+      "seed": 212961,
+      "agent": 1,
+      "split": "validation"
+    }
+  ],
+  "train_task": 0.6187768040275965,
+  "train_motion": 0.5658711384874816,
+  "validation_task": 0.5224719101123596,
+  "validation_motion": 0.5576056044946938,
+  "test_task": 0.5087078651685393,
+  "test_motion": 0.5624254333637448,
+  "test_motion_by_offset": [
+    0.6375438596491229,
+    0.6066666666666667,
+    0.5705263157894737,
+    0.5210526315789473,
+    0.47630747630747633
+  ]
+}

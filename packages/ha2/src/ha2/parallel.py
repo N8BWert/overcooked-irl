@@ -18,7 +18,22 @@ def serve(pipe, worker_path, settings):
     env = None
     try:
         worker = PPO.load(worker_path, device="cpu") if worker_path else None
-        env = SelfPlay(worker=worker, **settings)
+        if settings.get("intent_source"):
+            from ha2.build_intent_vector import open_task_models
+            from ha2.ha2_intent_training import IntentSelfPlay
+
+            task_manager, motion_worker, intent = open_task_models(settings)
+            plain = {k: v for k, v in settings.items() if not k.startswith("intent_")}
+            env = IntentSelfPlay(
+                manager=task_manager,
+                motion_worker=motion_worker,
+                intent=intent,
+                worker=worker,
+                feed=settings.get("intent_feed") or "both",
+                **plain,
+            )
+        else:
+            env = SelfPlay(worker=worker, **settings)
         pipe.send((env.observation_space, env.action_space))
         while True:
             command, value = pipe.recv()
@@ -57,6 +72,7 @@ class ParallelSelfPlay(VecEnv):
     def __init__(self, games, worker_path, settings):
         if games < 1:
             raise ValueError("games must be positive")
+        self.slots_per_game = 1 if settings.get("fcp_pool") else 2
         self.pipes, self.processes = [], []
         self.waiting = self.closed = False
         context = mp.get_context("spawn")
@@ -72,7 +88,7 @@ class ParallelSelfPlay(VecEnv):
                 self.pipes.append(parent)
                 self.processes.append(process)
             spaces = [self.receive(pipe) for pipe in self.pipes]
-            super().__init__(2 * games, *spaces[0])
+            super().__init__(self.slots_per_game * games, *spaces[0])
         except BaseException:
             self.close()
             raise
@@ -86,14 +102,15 @@ class ParallelSelfPlay(VecEnv):
 
     def reset(self):
         for game, pipe in enumerate(self.pipes):
-            pipe.send(("reset", self._seeds[2 * game]))
+            pipe.send(("reset", self._seeds[self.slots_per_game * game]))
         obs = np.concatenate([self.receive(p) for p in self.pipes])
         self._reset_seeds()
         return obs
 
     def step_async(self, actions):
         for game, pipe in enumerate(self.pipes):
-            pipe.send(("step", actions[2 * game : 2 * game + 2]))
+            start = self.slots_per_game * game
+            pipe.send(("step", actions[start : start + self.slots_per_game]))
         self.waiting = True
 
     def step_wait(self):
@@ -117,10 +134,14 @@ class ParallelSelfPlay(VecEnv):
         for pipe in self.pipes:
             pipe.send(("get", name))
         results = [self.receive(p) for p in self.pipes]
-        return [results[i // 2] for i in self._get_indices(indices)]
+        return [
+            results[i // self.slots_per_game] for i in self._get_indices(indices)
+        ]
 
     def set_attr(self, name, value, indices=None):
-        games = sorted({i // 2 for i in self._get_indices(indices)})
+        games = sorted(
+            {i // self.slots_per_game for i in self._get_indices(indices)}
+        )
         for game in games:
             self.pipes[game].send(("set", (name, value)))
         for game in games:

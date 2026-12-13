@@ -1,10 +1,7 @@
 """
-Play Overcooked with two human players.
+Useful constants for the human-cooperation package.
 """
 
-import argparse
-import random
-from dataclasses import replace
 
 import numpy as np
 import pygame

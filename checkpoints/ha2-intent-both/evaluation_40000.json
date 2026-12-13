@@ -1,0 +1,3282 @@
+[
+  {
+    "seed": 40000,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 8,
+    "deliveries_by_player": [
+      4,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 2,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 16,
+    "fulfilled_orders": 8,
+    "expired_orders": 6,
+    "active_orders": 2,
+    "physical_deliveries": 8,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5,
+    "resolved_completion_rate": 0.5714285714285714,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40001,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -100.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 2,
+    "deliveries_by_player": [
+      2,
+      0
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 12,
+    "fulfilled_orders": 2,
+    "expired_orders": 7,
+    "active_orders": 3,
+    "physical_deliveries": 2,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.16666666666666666,
+    "resolved_completion_rate": 0.2222222222222222,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40002,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 120.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 4,
+        "fulfilled": 4,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 10,
+    "deliveries_by_player": [
+      4,
+      6
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 2,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 4,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 17,
+    "fulfilled_orders": 10,
+    "expired_orders": 4,
+    "active_orders": 3,
+    "physical_deliveries": 10,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5882352941176471,
+    "resolved_completion_rate": 0.7142857142857143,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40003,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -60.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 5,
+    "deliveries_by_player": [
+      2,
+      3
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 1,
+      "soup_mushroom_mushroom_tomato": 1,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 1,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 14,
+    "fulfilled_orders": 5,
+    "expired_orders": 8,
+    "active_orders": 1,
+    "physical_deliveries": 5,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.35714285714285715,
+    "resolved_completion_rate": 0.38461538461538464,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40004,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 180.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 4,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 2
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 3,
+        "fulfilled": 3,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 11,
+    "deliveries_by_player": [
+      8,
+      3
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 1,
+      "soup_broccoli_broccoli_tomato": 2,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 1,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 2,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 3
+    },
+    "arrived_orders": 15,
+    "fulfilled_orders": 11,
+    "expired_orders": 2,
+    "active_orders": 2,
+    "physical_deliveries": 11,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.7333333333333333,
+    "resolved_completion_rate": 0.8461538461538461,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40005,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 20.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 2
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 7,
+    "deliveries_by_player": [
+      5,
+      2
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 1,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 1,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 2,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 1,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 16,
+    "fulfilled_orders": 7,
+    "expired_orders": 6,
+    "active_orders": 3,
+    "physical_deliveries": 7,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.4375,
+    "resolved_completion_rate": 0.5384615384615384,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40006,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -120.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 1
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      }
+    },
+    "deliveries": 2,
+    "deliveries_by_player": [
+      2,
+      0
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 2,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 13,
+    "fulfilled_orders": 2,
+    "expired_orders": 8,
+    "active_orders": 3,
+    "physical_deliveries": 2,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.15384615384615385,
+    "resolved_completion_rate": 0.2,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40007,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 3,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 1
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 3,
+        "fulfilled": 2,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      }
+    },
+    "deliveries": 7,
+    "deliveries_by_player": [
+      3,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 1,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 2,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 1,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 14,
+    "fulfilled_orders": 7,
+    "expired_orders": 5,
+    "active_orders": 2,
+    "physical_deliveries": 7,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5,
+    "resolved_completion_rate": 0.5833333333333334,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40008,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 120.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 3,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 1
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 9,
+    "deliveries_by_player": [
+      5,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 2,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 2,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 1,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 1,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 1,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 13,
+    "fulfilled_orders": 9,
+    "expired_orders": 3,
+    "active_orders": 1,
+    "physical_deliveries": 9,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.6923076923076923,
+    "resolved_completion_rate": 0.75,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40009,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 5,
+    "deliveries_by_player": [
+      3,
+      2
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 1,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 1,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 13,
+    "fulfilled_orders": 5,
+    "expired_orders": 7,
+    "active_orders": 1,
+    "physical_deliveries": 5,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.38461538461538464,
+    "resolved_completion_rate": 0.4166666666666667,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40010,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 80.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 2
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      }
+    },
+    "deliveries": 8,
+    "deliveries_by_player": [
+      4,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 1,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 1,
+      "soup_mushroom_onion_onion": 2,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 14,
+    "fulfilled_orders": 8,
+    "expired_orders": 4,
+    "active_orders": 2,
+    "physical_deliveries": 8,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5714285714285714,
+    "resolved_completion_rate": 0.6666666666666666,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40011,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 100.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      }
+    },
+    "deliveries": 10,
+    "deliveries_by_player": [
+      4,
+      6
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 2,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 1,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 2,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 1,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 17,
+    "fulfilled_orders": 10,
+    "expired_orders": 5,
+    "active_orders": 2,
+    "physical_deliveries": 10,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5882352941176471,
+    "resolved_completion_rate": 0.6666666666666666,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40012,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      }
+    },
+    "deliveries": 5,
+    "deliveries_by_player": [
+      2,
+      3
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 1,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 14,
+    "fulfilled_orders": 5,
+    "expired_orders": 7,
+    "active_orders": 2,
+    "physical_deliveries": 5,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.35714285714285715,
+    "resolved_completion_rate": 0.4166666666666667,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40013,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 3,
+        "fulfilled": 1,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 1
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 7,
+    "deliveries_by_player": [
+      5,
+      2
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 1,
+      "soup_broccoli_broccoli_mushroom": 2,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 1,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 15,
+    "fulfilled_orders": 7,
+    "expired_orders": 5,
+    "active_orders": 3,
+    "physical_deliveries": 7,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.4666666666666667,
+    "resolved_completion_rate": 0.5833333333333334,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40014,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 120.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 3,
+        "fulfilled": 3,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 10,
+    "deliveries_by_player": [
+      6,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 3,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 1,
+      "soup_broccoli_tomato_tomato": 2,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 1,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 16,
+    "fulfilled_orders": 10,
+    "expired_orders": 4,
+    "active_orders": 2,
+    "physical_deliveries": 10,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.625,
+    "resolved_completion_rate": 0.7142857142857143,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40015,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 140.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 4,
+        "fulfilled": 3,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 2,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      }
+    },
+    "deliveries": 11,
+    "deliveries_by_player": [
+      7,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 1,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 3,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 1,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 18,
+    "fulfilled_orders": 11,
+    "expired_orders": 4,
+    "active_orders": 3,
+    "physical_deliveries": 11,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.6111111111111112,
+    "resolved_completion_rate": 0.7333333333333333,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40016,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 100.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 9,
+    "deliveries_by_player": [
+      6,
+      3
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 1,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 1,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 1,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 1,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 1,
+      "soup_onion_tomato_tomato": 1,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 15,
+    "fulfilled_orders": 9,
+    "expired_orders": 4,
+    "active_orders": 2,
+    "physical_deliveries": 9,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.6,
+    "resolved_completion_rate": 0.6923076923076923,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40017,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 160.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 3,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 4,
+        "fulfilled": 2,
+        "expired": 2,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 11,
+    "deliveries_by_player": [
+      7,
+      4
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 2,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 2,
+      "soup_mushroom_mushroom_mushroom": 1,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 2,
+      "soup_mushroom_onion_onion": 2,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 1,
+      "tomato_soup": 1
+    },
+    "arrived_orders": 16,
+    "fulfilled_orders": 11,
+    "expired_orders": 3,
+    "active_orders": 2,
+    "physical_deliveries": 11,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.6875,
+    "resolved_completion_rate": 0.7857142857142857,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40018,
+    "feed": "both",
+    "steps": 900,
+    "team_return": 40.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 2,
+        "fulfilled": 2,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 1
+      },
+      "tomato_soup": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      }
+    },
+    "deliveries": 8,
+    "deliveries_by_player": [
+      2,
+      6
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 2,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 1,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 0,
+      "soup_broccoli_mushroom_tomato": 0,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 1,
+      "soup_mushroom_mushroom_mushroom": 2,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 2,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 0,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 16,
+    "fulfilled_orders": 8,
+    "expired_orders": 6,
+    "active_orders": 2,
+    "physical_deliveries": 8,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.5,
+    "resolved_completion_rate": 0.5714285714285714,
+    "delivery_accuracy": 1.0
+  },
+  {
+    "seed": 40019,
+    "feed": "both",
+    "steps": 900,
+    "team_return": -60.0,
+    "orders": {
+      "soup_broccoli_broccoli_broccoli": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_broccoli_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_mushroom": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_mushroom_tomato": {
+        "arrived": 1,
+        "fulfilled": 1,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_broccoli_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_mushroom": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_mushroom_onion": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "soup_mushroom_mushroom_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_onion": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_mushroom_onion_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 1,
+        "active": 0
+      },
+      "soup_mushroom_tomato_tomato": {
+        "arrived": 1,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 1
+      },
+      "onion_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_onion_tomato": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      },
+      "soup_onion_tomato_tomato": {
+        "arrived": 2,
+        "fulfilled": 1,
+        "expired": 1,
+        "active": 0
+      },
+      "tomato_soup": {
+        "arrived": 0,
+        "fulfilled": 0,
+        "expired": 0,
+        "active": 0
+      }
+    },
+    "deliveries": 3,
+    "deliveries_by_player": [
+      0,
+      3
+    ],
+    "deliveries_by_recipe": {
+      "soup_broccoli_broccoli_broccoli": 0,
+      "soup_broccoli_broccoli_mushroom": 0,
+      "soup_broccoli_broccoli_onion": 0,
+      "soup_broccoli_broccoli_tomato": 0,
+      "soup_broccoli_mushroom_mushroom": 0,
+      "soup_broccoli_mushroom_onion": 1,
+      "soup_broccoli_mushroom_tomato": 1,
+      "soup_broccoli_onion_onion": 0,
+      "soup_broccoli_onion_tomato": 0,
+      "soup_broccoli_tomato_tomato": 0,
+      "soup_mushroom_mushroom_mushroom": 0,
+      "soup_mushroom_mushroom_onion": 0,
+      "soup_mushroom_mushroom_tomato": 0,
+      "soup_mushroom_onion_onion": 0,
+      "soup_mushroom_onion_tomato": 0,
+      "soup_mushroom_tomato_tomato": 0,
+      "onion_soup": 0,
+      "soup_onion_onion_tomato": 0,
+      "soup_onion_tomato_tomato": 1,
+      "tomato_soup": 0
+    },
+    "arrived_orders": 11,
+    "fulfilled_orders": 3,
+    "expired_orders": 6,
+    "active_orders": 2,
+    "physical_deliveries": 3,
+    "incorrect_deliveries": 0,
+    "completion_rate": 0.2727272727272727,
+    "resolved_completion_rate": 0.3333333333333333,
+    "delivery_accuracy": 1.0
+  }
+]
