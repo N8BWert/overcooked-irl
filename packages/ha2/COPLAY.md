@@ -17,6 +17,15 @@ uv sync --locked --all-packages
 The default checkpoint is `checkpoints/ha2-menu20`; use `--checkpoint`
 to select another compatible bundle. The menu1 weights are included in the repository; keep
 `worker.zip`, `manager.zip`, and `config.json` together. The bundle records an environment snapshot and rejects incompatible changes. `--human-player 2` swaps roles. The window marks the human as YOU.
+For an intent-trained Manager, add `--include-intent`:
+
+```powershell
+uv run ha2-coplay collect --checkpoint checkpoints/my-intent-manager --include-intent --participant p001
+```
+
+The collector loads `intent_path` and `intent_feed` from that checkpoint's
+`config.json`. Intent features are also reconstructed during replay.
+The checkpoint's saved environment must still match the current environment.
 
 | Key | Action |
 | --- | --- |

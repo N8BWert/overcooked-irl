@@ -57,7 +57,7 @@
         "tomato_soup": 0.0012
       },
       "max_active": 3,
-      "time_limit": 500
+      "time_limit": 1125
     },
     "horizon": 900,
     "recipes": [
@@ -682,5 +682,5 @@
   "feature_version": 3,
   "menu_recipe_mask": true,
   "order_action_mask": true,
-  "worker_sha256": "1fcde23bfcf1410b574bbcd73ae7c507c7d2eed11e97214f20b29f28532d25ea"
+  "worker_sha256": "e38238385313c951b87424c828e50239d6423a71679e0763563184ea1cdce573"
 }

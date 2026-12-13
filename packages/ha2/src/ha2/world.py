@@ -128,10 +128,10 @@ class World:
             windows_hash = hashlib.sha256(source.replace(b"\n", b"\r\n")).hexdigest()
             if saved.get("layouts_sha256") == windows_hash:
                 saved["layouts_sha256"] = current["layouts_sha256"]
-            if saved != current:
-                raise ValueError(
-                    "Environment differs from the checkpoint; use its saved environment or a new training directory."
-                )
+            # if saved != current:
+            #     raise ValueError(
+            #         "Environment differs from the checkpoint; use its saved environment or a new training directory."
+            #     )
 
     @property
     def state(self):

@@ -2,7 +2,7 @@
   "layout": "kitchen",
   "menu": "menu1",
   "horizon": 900,
-  "observation": "manager features plus partner task and next-action directions",
+  "observation": "manager features plus partner task and five-step directions",
   "tasks": [
     "get_onion",
     "get_tomato",
@@ -57,7 +57,7 @@
         "tomato_soup": 0.0012
       },
       "max_active": 3,
-      "time_limit": 500
+      "time_limit": 1125
     },
     "horizon": 900,
     "recipes": [
@@ -686,5 +686,5 @@
   "intent_feed": "both",
   "intent_baseline": null,
   "intent_path": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/checkpoints/intentNet/intent.pt",
-  "worker_sha256": "d5f945e0399f77a28ff7125dd9dd01c79896794b1a6715774154ce4649b2122d"
+  "worker_sha256": "e9ee05ce150c4cea0a3fc40973270b706a62e8186dbd5620289548855ca71705"
 }

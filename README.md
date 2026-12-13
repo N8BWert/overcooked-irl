@@ -18,3 +18,25 @@ See [HA2 self-play](packages/ha2/README.md) for training and running the learned
 ## Supervised intent prediction
 
 See [Five-step IntentNet](packages/intent_predictor/README.md) for the fixed 17-task plus five-by-four-direction output, grouped data splits, training, and checkpoint evaluation.
+
+##  Running
+
+To run co-op with the baseline ha2 network run:
+```sh
+uv run ha2-coplay collect --checkpoint ./checkpoints/ha2-menu20
+```
+
+To run co-op with the ha2 + fcp network run:
+```sh
+uv run ha2-coplay collect --checkpoint ./checkpoints/ha2-fcp
+```
+
+To run co-op with the ha2 + IntentNet network run:
+```sh
+uv run ha2-coplay collect --checkpoint ./checkpoints/ha2-intent-both --include-intent
+```
+
+To run co-op with the ha2 + IntentNet + fcp network run:
+```sh
+uv run ha2-coplay collect --checkpoint ./checkpoints/ha2-intent-fcp --include-intent
+```
