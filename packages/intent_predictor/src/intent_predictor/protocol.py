@@ -8,7 +8,11 @@ import numpy as np
 
 from intent_predictor import HORIZON, OBSERVATION_VERSION, TASKS
 from intent_predictor.artifacts import TEXT_HASH_VERSION
-from intent_predictor.samples import LABEL_VERSION, MOTION_VERSION
+from intent_predictor.samples import (
+    LABEL_VERSION,
+    MOTION_VERSION,
+    REPLAY_ORDER_TIME_LIMIT,
+)
 
 
 def write_json(path, value):
@@ -91,6 +95,7 @@ def make_split(people, seed=42, validation_fraction=0.2, test_fraction=0.2):
         "observation_version": OBSERVATION_VERSION,
         "motion_version": MOTION_VERSION,
         "horizon": HORIZON,
+        "replay_order_time_limit": REPLAY_ORDER_TIME_LIMIT,
         "grouping": "source file plus shared layout/menu/seed",
         "groups": partitions,
         "members": records,
@@ -111,6 +116,8 @@ def partition(people, manifest):
         or manifest.get("horizon") != HORIZON
     ):
         raise ValueError("Label definitions differ from the split manifest")
+    if manifest.get("replay_order_time_limit") != REPLAY_ORDER_TIME_LIMIT:
+        raise ValueError("Order deadline differs from the recorded-game replay")
     if manifest.get("observation_version") != OBSERVATION_VERSION:
         raise ValueError("Observation definition differs from the split manifest")
     membership = {

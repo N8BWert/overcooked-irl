@@ -34,6 +34,7 @@ uv run --package intent-predictor python -m unittest discover -s packages/intent
 Use an empty output directory. Whole recordings and repeated layout/menu/seed
 groups stay in one partition, including both players. Split seed 42 assigns
 60%/20%/20% of independent groups to training, validation and test.
+The bundled human recordings are replayed with a fixed 225-step order deadline.
 
 Training uses Adam with learning rate 0.001, batch size 256, training-frequency
 task weights, and masked cross-entropy for each motion offset. Validation task
@@ -46,6 +47,34 @@ corresponding offset; evaluation reports both pooled and per-offset accuracy.
 Heuristic task agreement does not establish human-intent accuracy or a
 cooperation benefit. Across-seed variability does not measure generalization
 to new players.
+
+## Supervised results
+
+The fixed split contains 6/2/2 games (18,000 player frames in total). Across seeds
+0, 1 and 2, test results are mean +/- sample SD:
+
+| Predictor | Task accuracy | Five-step motion accuracy |
+|---|---:|---:|
+| Uniform random (expected) | 5.88% | 25.00% |
+| Training-majority class | 15.11% | 32.11% |
+| IntentNet | **50.02% +/- 0.74 pp** | **56.22% +/- 0.05 pp** |
+
+Test macro-F1 is **0.555 +/- 0.021** over 15 supported classes.
+`get_from_counter` and `wait` have no positive examples. These empirical results
+support learning heuristic subtask predictions from human gameplay. The fixed
+test set contains only two games and was inspected during label development.
+
+`checkpoints/intentNet/` retains one seed-0 model, `splits.json` with exact game
+membership, and `train.json` with settings, all three runs, per-class metrics and
+reproduction checks. Seed 0 is the fixed deployment model, not the best test run.
+All three checkpoints reproduced their saved metrics; a repeated seed-0 training
+run matched every weight, epoch-history row and test prediction exactly.
+
+Evaluate the retained model with:
+
+```powershell
+uv run --package intent-predictor python -m intent_predictor.evaluate --experiment checkpoints/intentNet --checkpoint checkpoints/intentNet/intent.pt --data trajectories
+```
 
 ## HA2 integration
 

@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--data", type=Path, default=Path("trajectories"))
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--checkpoint", type=Path, help="Explicit checkpoint path")
     parser.add_argument(
         "--split", choices=("train", "validation", "test"), default="test"
     )
@@ -25,7 +26,7 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(1)
     saved = torch.load(
-        args.experiment / f"seed_{args.seed}" / "intent.pt",
+        args.checkpoint or args.experiment / f"seed_{args.seed}" / "intent.pt",
         map_location="cpu",
         weights_only=True,
     )

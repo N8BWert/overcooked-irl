@@ -217,7 +217,7 @@ def provenance():
             return None
 
     sources = {}
-    for name in ("intent_predictor", "ha2", "layouts"):
+    for name in ("intent_predictor", "ha2", "common"):
         folder = root / "packages" / name / "src" / name
         for path in sorted(folder.glob("*.py")):
             sources[path.relative_to(root).as_posix()] = text_sha256(path.read_bytes())

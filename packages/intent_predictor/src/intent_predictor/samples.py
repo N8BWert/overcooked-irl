@@ -4,21 +4,27 @@ Task labels describe the next recognized successful interaction, not verified
 mental intentions. Unresolved episode tails have target -1 and are not scored.
 Pickup labels prioritize the item even on counters. Manager task targets retain
 legacy meanings and are used only to construct the input observation.
-Motion targets are the next executed action (offset 0), with non-moves masked.
+Motion targets cover the next five environment steps, with non-moves masked.
 """
 
 import hashlib
 import json
+from copy import deepcopy
+from functools import partial
 from pathlib import Path
 
 import numpy as np
-from cogrid.envs import registry
+from cogrid.envs import _make_v2_env, registry
+from cogrid.envs.overcooked.config import build_order_extra_state, build_order_hud_fn
+from common.layout import build_order_tick
 from ha2.world import DIRECTIONS, INGREDIENTS, World
 
 from intent_predictor import HORIZON, OBSERVATION, TASKS
 from intent_predictor.artifacts import text_sha256
 
 CARDINAL = {0, 1, 2, 3}
+# Fixed replay setting for the bundled human dataset.
+REPLAY_ORDER_TIME_LIMIT = 225
 LABEL_VERSION = "next-successful-interaction-v4-item-priority"
 MOTION_VERSION = f"environment-offsets-0-to-{HORIZON - 1}-direction-conditional"
 
@@ -87,7 +93,18 @@ def collect(directory):
 def _world(layout, menu):
     world = World(layout, menu, feature_version=3)
     world.env.close()
-    world.env = registry.make(f"OvercookedV2-{layout}-{menu}")
+    name = f"OvercookedV2-{layout}-{menu}"
+    config = deepcopy(registry.ENVIRONMENT_REGISTRY[name].keywords["config"])
+    config["orders"]["time_limit"] = REPLAY_ORDER_TIME_LIMIT
+    config["tick_fn"] = build_order_tick(
+        config["orders"], [recipe.result for recipe in world.recipes]
+    )
+    config["extra_state_init_fn"] = partial(build_order_extra_state, config["orders"])
+    config["render_hud_fn"] = build_order_hud_fn(config["orders"])
+    for reward in config["rewards"]:
+        if hasattr(reward, "order_time_limit"):
+            reward.order_time_limit = REPLAY_ORDER_TIME_LIMIT
+    world.env = _make_v2_env(config)
     world.reset(seed=0)
     world.pots = world.extra("open_pot_positions").copy()
     return world
