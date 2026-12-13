@@ -167,6 +167,29 @@ class View:
         pygame.display.flip()
 
 
+class VideoRecorder:
+    def __init__(self, path, fps, size):
+        import cv2
+
+        self.cv2 = cv2
+        self.writer = cv2.VideoWriter(
+            str(path),
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            fps,
+            size,
+        )
+        if not self.writer.isOpened():
+            self.writer.release()
+            raise RuntimeError(f"Could not open replay video output: {path}")
+
+    def write(self, surface):
+        rgb = pygame.surfarray.array3d(surface).transpose(1, 0, 2)
+        self.writer.write(self.cv2.cvtColor(rgb, self.cv2.COLOR_RGB2BGR))
+
+    def close(self):
+        self.writer.release()
+
+
 def collect(args, *, source="human_coplay"):
     session = CoplaySession(
         args.checkpoint,
@@ -269,7 +292,11 @@ def collect(args, *, source="human_coplay"):
 
 def replay(args):
     view = None
+    video = None
     steps, episodes, score, paused = 0, 0, 0.0, False
+    done = []
+    prev = None
+    pot_items, in_hand, on_counter = [], [None, None], {}
     try:
         with closing(replay_records(args.path)) as records:
             for world, row in records:
@@ -277,14 +304,38 @@ def replay(args):
                     human = row["human_agent"]
                 elif row["type"] == "reset":
                     score = 0.0
-                    if args.render and view is None:
+                    prev = get_state(world.env)
+                    pot_items = [[] for _ in prev["pot_pos"]]
+                    in_hand, on_counter = [None, None], {}
+                    if (args.render or args.video) and view is None:
                         view = View(world, human)
                         pygame.display.set_caption("HA2 Coplay Replay")
+                        if args.video:
+                            video = VideoRecorder(
+                                args.video,
+                                args.fps,
+                                view.screen.get_size(),
+                            )
+                            print(f"Saving replay video to: {args.video}", flush=True)
                 elif row["type"] == "episode_end":
                     episodes += 1
                 elif row["type"] == "transition":
                     steps += 1
                     score += row["rewards"][0]
+                    if prev is None:
+                        raise ValueError("Replay transition occurred before reset.")
+                    rewards = dict(enumerate(row["rewards"]))
+                    done.extend(
+                        subtasks(
+                            prev,
+                            world.env,
+                            rewards,
+                            pot_items,
+                            in_hand,
+                            on_counter,
+                        )
+                    )
+                    prev = get_state(world.env)
                     if view:
                         deadline = time.perf_counter() + 1 / args.fps
                         while True:
@@ -313,10 +364,16 @@ def replay(args):
                             if not paused and time.perf_counter() >= deadline:
                                 break
                             view.clock.tick(60)
+                        if video:
+                            video.write(view.screen)
         print(f"Verified {steps} transitions and {episodes} episode endings.")
     finally:
+        if video:
+            video.close()
         if view:
             pygame.quit()
+        for a, b in done:
+            print(f"player 1: {a}  player 2: {b}  score {a}{b}")
 
 
 def main(argv=None):
@@ -347,6 +404,11 @@ def main(argv=None):
     watch.add_argument("path")
     watch.add_argument("--render", action="store_true")
     watch.add_argument("--fps", type=float, default=5)
+    watch.add_argument(
+        "--video",
+        metavar="OUTPUT.mp4",
+        help="Save rendered replay frames to an MP4 file (also enables rendering)",
+    )
     args = parser.parse_args(argv)
     if args.command == "collect" and (
         args.episodes < 1 or args.tick_ms < 1 or args.seed < 0
@@ -354,6 +416,12 @@ def main(argv=None):
         parser.error("Episodes and tick-ms must be positive; seed must be nonnegative.")
     if args.command == "replay" and args.fps <= 0:
         parser.error("FPS must be positive.")
+    if (
+        args.command == "replay"
+        and args.video
+        and not args.video.lower().endswith(".mp4")
+    ):
+        parser.error("--video output must use the .mp4 extension.")
     torch.set_num_threads(1)
     if args.command == "collect":
         collect(args)

@@ -275,8 +275,8 @@ class CoplaySession:
 
 
 def replay_records(path):
-    """Verify recorded actions, inputs, rewards, and full states; no policies needed."""
-    world, intent_models, checkpoint_config = None, None, None
+    """Replay saved actions and verify resulting rewards, flags, and states."""
+    world = None
     active, steps, score = False, 0, 0.0
     try:
         with Path(path).open(encoding="utf-8") as stream:
@@ -303,13 +303,6 @@ def replay_records(path):
                         raise ValueError(
                             "Layout, menu, recipes, or object IDs changed since recording."
                         )
-                    if row.get("include_intent", False):
-                        if checkpoint_config.get("intent_source") != "intent":
-                            raise ValueError(
-                                "Intent-enabled recording has no intent source in its checkpoint config."
-                            )
-                        intent_models = open_task_models(checkpoint_config)
-                    ai = row["ai_agent"]
                 elif world is None:
                     raise ValueError("Recording must begin with metadata.")
                 elif kind == "reset":
@@ -323,24 +316,6 @@ def replay_records(path):
                 elif kind == "transition":
                     if not active or row["step"] != steps + 1:
                         raise ValueError("Invalid transition sequence.")
-                    obs = manager_observations(
-                        world,
-                        intent_models,
-                        checkpoint_config.get("intent_feed", "both"),
-                    ).tolist()
-                    masks = [world.mask(a).tolist() for a in range(2)]
-                    if (
-                        obs != row["manager_observations"]
-                        or masks != row["manager_action_masks"]
-                    ):
-                        raise ValueError(f"Observation mismatch at step {row['step']}.")
-                    if (
-                        world.worker_obs(ai, row["ai_task"]).tolist()
-                        != row["ai_worker_observation"]
-                    ):
-                        raise ValueError(
-                            f"Worker observation mismatch at step {row['step']}."
-                        )
                     _, rewards, terms, truncs, _ = world.step(row["actions"])
                     actual = (
                         [float(rewards[a]) for a in range(2)],

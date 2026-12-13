@@ -7,7 +7,13 @@ authors = [
     { name = "N8BWert", email = "n8.wert.b@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "scikit-posthocs>=0.19.0",
+    "scipy>=1.18.1",
+]
 
 [tool.uv.sources]
 layouts = { workspace = true }
@@ -18,5 +24,10 @@ ha2 = { workspace = true }
 [tool.uv.workspace]
 members = [
     "packages/*",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
 ]
 

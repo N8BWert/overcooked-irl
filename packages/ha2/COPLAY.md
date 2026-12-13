@@ -24,7 +24,8 @@ uv run ha2-coplay collect --checkpoint checkpoints/my-intent-manager --include-i
 ```
 
 The collector loads `intent_path` and `intent_feed` from that checkpoint's
-`config.json`. Intent features are also reconstructed during replay.
+`config.json`. Replay uses the recorded actions and does not reload the intent
+network.
 The checkpoint's saved environment must still match the current environment.
 
 | Key | Action |
@@ -88,13 +89,18 @@ human_observations = [row["manager_observations"][human] for row in steps]
 $recording = (Get-ChildItem trajectories/ha2-coplay/*.jsonl | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
 .\.venv\Scripts\ha2-coplay.exe replay $recording
 .\.venv\Scripts\ha2-coplay.exe replay $recording --render --fps 5
+.\.venv\Scripts\ha2-coplay.exe replay $recording --video replay.mp4 --fps 5
 ```
 
-Replay uses saved joint actions, not new policy samples, and checks observations,
-rewards, terminal flags, and complete next states. It does not need the checkpoint
-weights. It requires compatible environment code and unchanged layout/menu/recipe
-definitions. A mismatched state raises an error. An interrupted file can still be
-verified through its last complete record; an incomplete final line is reported.
+`--video` saves the rendered replay as an MP4 and opens the replay window; `--fps`
+sets both the playback and video frame rate.
+
+Replay uses saved joint actions, not new policy samples, and checks rewards,
+terminal flags, and complete next states. It does not need HA2 or intent model
+weights and does not regenerate or compare recorded observations. Replay requires
+compatible environment code and unchanged layout/menu/recipe definitions. A
+mismatched state raises an error. An interrupted file can still be verified
+through its last complete record; an incomplete final line is reported.
 In the replay window, Space pauses and Esc closes.
 
 `coplay.py` handles keyboard input, the window, and CLI. `recording.py` handles the
