@@ -21,14 +21,22 @@ uv sync --locked --all-packages
 
 The default bundle is `checkpoints/ha2-menu20` (included weights). Keep `worker.zip`,
 `manager.zip`, and `config.json` together. Omit `--render` for headless evaluation.
-Use a greedy Manager and sampled Worker, the defaults. `--stochastic` samples the
-Manager too; `--deterministic-worker` can stall in narrow passages.
+The Manager and Worker both sample actions by default, including checkpoint
+evaluation during training and the intent-conditioned runner. `--stochastic`
+remains an explicit alias for the default. Use `--deterministic-manager` only for
+a greedy comparison; `--deterministic-worker` can stall in narrow passages.
 
-The selected model uses teammate environment revision `ef130aa`: 20 menu1 recipes,
-225-step order deadlines, 900-step games. In 40 held-out games it fulfilled 335/608
-orders (55.1%), made zero incorrect deliveries, and delivered all 20 recipe types.
-Each game delivered at least five orders. Pure mushroom soup is still weak (1/28).
-See `checkpoints/ha2-menu20/validation.json` for counts and limitations.
+The default baseline is the completed seed-501 endpoint of the sampled rerun.
+Its Manager receives 524,288 additional transitions from the original
+200,000-step policy, against a frozen sampled partner; its Worker is unchanged.
+Training and every evaluation use sampled Managers and Workers, 20 menu1 recipes,
+225-step order deadlines and 900-step games. Seed 501 was fixed before results.
+In 512 held-out games it fulfilled 3,684 of 7,285 orders (50.57%).
+See `checkpoints/ha2-menu20/validation.json` for counts and scope, and
+`training_provenance.json` in the same bundle for the training and coplay checks.
+These scores use the original frozen partner; running `ha2 evaluate` with two
+copies of the learned endpoint is a separate self-play evaluation. The full
+three-seed baseline / five-step IntentNet comparison is still running.
 
 ## Train
 
@@ -106,5 +114,6 @@ as in standard Manager training.
 
 For keyboard collection with this frozen agent, run
 `.\.venv\Scripts\ha2-coplay.exe collect --participant p001 --episodes 3`.
-See [COPLAY.md](COPLAY.md) for controls and replay. The new weights have been tested
-in self-play; the collection checks use synthetic input, not human study data.
+See [COPLAY.md](COPLAY.md) for controls and replay. The bundled comparison reports
+use a frozen agent partner. Collection smoke checks use synthetic input; they do
+not replace a human study of the new sampled checkpoints.

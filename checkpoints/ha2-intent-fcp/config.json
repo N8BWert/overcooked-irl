@@ -686,5 +686,6 @@
   "intent_feed": "both",
   "intent_baseline": null,
   "intent_path": "/home/n8w3rt/Documents/fall-2026/robot_learning/overcooked-irl/checkpoints/intentNet/intent.pt",
-  "worker_sha256": "b530b561ddd8590d34fec6122f0247de16b4936d00ad8e015ef2033348a69600"
+  "worker_sha256": "b530b561ddd8590d34fec6122f0247de16b4936d00ad8e015ef2033348a69600",
+  "manager_inference": "sampled"
 }

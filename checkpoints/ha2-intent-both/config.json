@@ -262,5 +262,6 @@
   "feature_version": 3,
   "menu_recipe_mask": true,
   "order_action_mask": true,
-  "worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18"
+  "worker_sha256": "ec048782a7bd1b0ccbde05617a023732aed0cba36a8b0eb9e82a353fcc701c18",
+  "manager_inference": "sampled"
 }
