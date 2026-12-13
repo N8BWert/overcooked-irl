@@ -214,7 +214,7 @@ class CoplaySession:
         done = any(terms.values()) or any(truncs.values())
         if done:
             self.finish("terminated" if any(terms.values()) else "horizon")
-        return done
+        return done, rewards
 
     def finish(self, reason):
         if self.active:

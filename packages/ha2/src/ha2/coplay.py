@@ -5,8 +5,11 @@ import time
 from collections import deque
 from contextlib import closing
 
+import numpy as np
 import pygame
 import torch
+from cogrid.cogrid_env import CoGridEnv
+from cogrid.core.objects import idx_to_object
 from common.ui_utilities import draw_orders
 
 from ha2.recording import CoplaySession, replay_records
@@ -23,6 +26,9 @@ MOVE_KEYS = {
 }
 ACTION_KEYS = {**MOVE_KEYS, pygame.K_e: 4, pygame.K_RETURN: 4, pygame.K_q: 5}
 HEADER = 176
+# Right, down, left, up. Matches the environment direction ids.
+DIRS = ((0, 1), (1, 0), (0, -1), (-1, 0))
+INGREDIENTS = {"onion", "tomato", "broccoli", "mushroom"}
 
 
 class Keyboard:
@@ -60,6 +66,60 @@ class Keyboard:
             if key in MOVE_KEYS:
                 return MOVE_KEYS[key], {"source": "held", "key": pygame.key.name(key)}
         return 6, {"source": "idle"}
+
+
+def get_object(type_id: int) -> str:
+    if int(type_id) == -1:
+        return ""
+    return idx_to_object(int(type_id), scope="overcooked")
+
+def get_state(env: CoGridEnv) -> dict:
+    state = env._env_state
+    return {
+        "inv": np.array(state.agent_inv[:, 0]),
+        "pos": np.array(state.agent_pos),
+        "dir": np.array(state.agent_dir),
+        "pot_pos": np.array(state.extra_state["overcooked.open_pot_positions"]),
+        "map": np.array(state.object_type_map),
+    }
+
+def subtasks(prev: dict, env: CoGridEnv, rewards: dict, pots: list, hands: list, counter: dict) -> list:
+    in_hand = np.array(env._env_state.agent_inv[:, 0])
+    pot_locations = {tuple(map(int, pos)): i for i, pos in enumerate(prev["pot_pos"])}
+    height, width = prev["map"].shape
+    served = []
+    for player in range(2):
+        prev_item = get_object(int(prev["inv"][player]))
+        now = get_object(int(in_hand[player]))
+        row, col = (int(v) for v in prev["pos"][player])
+        dr, dc = DIRS[int(prev["dir"][player])]
+        ahead = (row + dr, col + dc)
+        if not (0 <= ahead[0] < height and 0 <= ahead[1] < width):
+            continue
+        pot = pot_locations.get(ahead)
+        item = hands[player]
+        if prev_item in INGREDIENTS and now == "" and pot is not None:
+            pots[pot].append(player if item is None else item)
+            hands[player] = None
+        elif prev_item == "plate" and "soup" in now and not now.endswith("stack") and pot is not None:
+            hands[player] = pots[pot][:]
+            pots[pot] = []
+        elif now == "" and isinstance(item, list):
+            zone = get_object(prev["map"][ahead])
+            if zone in ("delivery_zone", "open_delivery_zone") and max(rewards.values()) > 0:
+                counts = [item.count(0), item.count(1)]
+                counts[player] += 1
+                served.append(counts)
+            else:
+                counter[ahead] = item
+            hands[player] = None
+        elif now == "" and item is not None:
+            counter[ahead] = item
+            hands[player] = None
+        elif prev_item == "" and now != "":
+            found = counter.pop(ahead, None)
+            hands[player] = found if isinstance(found, list) else player
+    return served
 
 
 class View:
@@ -117,9 +177,13 @@ def collect(args, *, source="human_coplay"):
     )
     keyboard = Keyboard()
     reason, running, paused, finished = "error", True, True, False
+    done = []
     try:
         view = View(session.world, session.human)
         session.start(args.seed)
+        prev = get_state(session.world.env)
+        pot_items = [[] for _ in prev["pot_pos"]]
+        in_hand, on_counter = [None, None], {}
         next_tick = time.perf_counter() + args.tick_ms / 1000
         print(f"Recording: {session.path}", flush=True)
         while running:
@@ -165,15 +229,20 @@ def collect(args, *, source="human_coplay"):
             if not paused and not finished and time.perf_counter() >= next_tick:
                 tick_started = time.perf_counter()
                 action, details = keyboard.action(session.elapsed_ms())
-                done = session.step(action, details)
+                ended, rewards = session.step(action, details)
+                done.extend(subtasks(prev, session.world.env, rewards, pot_items, in_hand, on_counter))
+                prev = get_state(session.world.env)
                 next_tick = max(tick_started + args.tick_ms / 1000, time.perf_counter())
-                if done:
+                if ended:
                     keyboard.clear()
                     paused = True
                     if session.episode >= args.episodes:
                         finished = True
                     else:
                         session.start(args.seed + session.episode)
+                        prev = get_state(session.world.env)
+                        pot_items = [[] for _ in prev["pot_pos"]]
+                        in_hand, on_counter = [None, None], {}
             status = (
                 "Finished - data saved"
                 if finished
@@ -190,6 +259,8 @@ def collect(args, *, source="human_coplay"):
             session.close(reason)
         finally:
             pygame.quit()
+        for a, b in done:
+            print(f"player 1: {a}  player 2: {b}  score {a}{b}")
         print(f"Saved: {session.path}", flush=True)
     return session.path
 
