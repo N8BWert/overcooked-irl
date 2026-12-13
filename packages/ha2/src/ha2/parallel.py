@@ -29,6 +29,7 @@ def serve(pipe, worker_path, settings):
                 motion_worker=motion_worker,
                 intent=intent,
                 worker=worker,
+                feed=settings.get("intent_feed") or "both",
                 **plain,
             )
         else:
